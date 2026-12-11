@@ -18,8 +18,8 @@ test('logo wall uses checked-in SVG assets and no fabricated inline marks', asyn
     if (item.logo) {
       assert.ok(html.includes(item.logo));
       const svg = await readFile(new URL('../public' + item.logo, import.meta.url), 'utf8');
-      assert.match(svg, /<svg\\b/);
-      assert.doesNotMatch(svg, /<script\\b|<foreignObject\\b|\\son\\w+\\s*=/i);
+      assert.match(svg, /<svg\b/);
+      assert.doesNotMatch(svg, /<script\b|<foreignObject\b|\son\w+\s*=/i);
     } else {
       assert.ok(!html.includes('<img'));
       assert.ok(html.includes('glw-name'));
