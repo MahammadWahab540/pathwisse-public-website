@@ -8,47 +8,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!--META-->
 <title>Pathwisse — Find your career path</title>
-<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/header.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="header">
-  <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="/" aria-label="Pathwisse home">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path fill="#132B4F" d="M15.5 6H33.8A1.2 1.2 0 0 1 35 7.2V10.8A1.2 1.2 0 0 1 33.8 12H20.5A1.5 1.5 0 0 0 19 13.5V19.8A1.2 1.2 0 0 1 17.8 21H14.2A1.2 1.2 0 0 1 13 19.8V8.5A2.5 2.5 0 0 1 15.5 6Z"/>
-        <path fill="#132B4F" fill-rule="evenodd" d="M25.5 18H37.5A1.5 1.5 0 0 0 39 16.5V16.2A1.2 1.2 0 0 1 40.2 15H43.8A1.2 1.2 0 0 1 45 16.2V21.5A2.5 2.5 0 0 1 42.5 24H29V38.5A2.5 2.5 0 0 1 26.5 41H5.5A2.5 2.5 0 0 1 3 38.5V27.5A2.5 2.5 0 0 1 5.5 25H21.5A1.5 1.5 0 0 0 23 23.5V20.5A2.5 2.5 0 0 1 25.5 18ZM10 31A1 1 0 0 0 9 32V34A1 1 0 0 0 10 35H22A1 1 0 0 0 23 34V32A1 1 0 0 0 22 31H10Z"/>
-        <circle fill="#E8A13A" cx="42" cy="9" r="3.5"/>
-      </svg>
-      <span>Path<span class="brand-accent">wisse</span></span>
-    </a>
-    <div class="navlinks">
-      <button class="navitem" data-menu="career" aria-expanded="false" aria-controls="mega">Career Paths <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button class="navitem" data-menu="skills" aria-expanded="false" aria-controls="mega">Skills <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button class="navitem" data-menu="practice" aria-expanded="false" aria-controls="mega">Practice <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button class="navitem" data-menu="resources" aria-expanded="false" aria-controls="mega">Resources <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <a class="navitem" href="/pricing">Pricing</a>
-    </div>
-    <div class="actions">
-      <a class="login" href="/login">Log in</a>
-      <button class="pill dark" data-start>Get started <span aria-hidden="true">↗</span></button>
-      <button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobilepanel">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-  </nav>
-  <div class="mobilepanel" id="mobilepanel" hidden>
-    <button class="navitem" data-menu="career" aria-expanded="false" aria-controls="mega">Career Paths <span>⌄</span></button>
-    <button class="navitem" data-menu="skills" aria-expanded="false" aria-controls="mega">Skills <span>⌄</span></button>
-    <button class="navitem" data-menu="practice" aria-expanded="false" aria-controls="mega">Practice <span>⌄</span></button>
-    <button class="navitem" data-menu="resources" aria-expanded="false" aria-controls="mega">Resources <span>⌄</span></button>
-    <a class="navitem" href="/pricing">Pricing</a>
-    <a class="navitem" href="/login">Log in</a>
-    <button class="pill dark" data-start>Get started ↗</button>
-  </div>
-  <div id="mega" class="mega" hidden></div>
-</header>
+<!--HEADER-->
 
 <main id="main">
   <section class="hero" aria-labelledby="headline">
@@ -413,7 +376,7 @@
         <p>Start with two flagship programs designed around production architecture, live trade-offs, and reviewed proof.</p>
       </div>
       <div class="prog-bento">
-        <article class="prog-card prog-primary">
+        <article class="prog-card prog-primary" id="program-fde">
           <div class="prog-copy">
             <span class="prog-badge">FLAGSHIP TRACK · 01</span>
             <h3>Forward Deployed Engineer</h3>
@@ -436,7 +399,7 @@
           </div>
         </article>
 
-        <article class="prog-card prog-secondary">
+        <article class="prog-card prog-secondary" id="program-system-design">
           <div class="prog-copy">
             <span class="prog-badge teal">CORE ARCHITECTURE · 02</span>
             <h3>System Design</h3>
@@ -461,37 +424,61 @@
       </div>
     </section>
 
-    <!-- 06. Career Discovery (45 Left Text / 55 Right Interactive Branching SVG) -->
+    <!-- 06. Career Discovery (45 Left Text / 55 Right Interactive Route Explorer) -->
     <section class="story-band" id="career-discovery-story" aria-labelledby="discTitle" data-reveal>
       <div class="story-copy">
         <span class="eyebrow"><span class="dot"></span> 06 · Career Discovery</span>
         <h2 id="discTitle">Find the work you are meant to do.</h2>
-        <p>Explore how different roles frame problems, make trade-offs, and ship outcomes—so you choose direction from experience, not guesswork.</p>
-        <div class="story-controls" role="group" aria-label="Preview career branches">
-          <button type="button" class="story-chip" data-branch="product" aria-pressed="true">Product</button>
-          <button type="button" class="story-chip" data-branch="growth" aria-pressed="false">Growth</button>
-          <button type="button" class="story-chip" data-branch="systems" aria-pressed="false">Systems</button>
+        <p>Compare real role responsibilities, not just job titles.</p>
+        <div class="explain">
+          <span>HOW IT WORKS</span>
+          <ol>
+            <li>Explore different directions and the work each involves.</li>
+            <li>Inspect the skills and problems behind a role.</li>
+            <li>Choose a path to explore in more depth.</li>
+          </ol>
         </div>
-        <p class="story-readout" id="branchReadout" aria-live="polite">Product path: User Research → Prioritisation → Experiment Spec → Retention Lift</p>
-        <a class="text-cta" href="/career-discovery">Start career discovery →</a>
+        <a class="text-cta" href="/career-discovery">Try exploring a direction →</a>
       </div>
-      <div class="story-art" aria-hidden="true">
-        <svg class="story-svg" id="branchSvg" data-branch="product" viewBox="0 0 520 320" fill="none">
-          <path class="st-wire" d="M70 160 H185 C245 160 250 72 330 72 H430"/>
-          <path class="st-wire" d="M185 160 H430"/>
-          <path class="st-wire" d="M185 160 C245 160 250 248 330 248 H430"/>
-          <path class="st-active st-b-product" d="M70 160 H185 C245 160 250 72 330 72 H430"/>
-          <path class="st-active st-b-growth" d="M70 160 H430"/>
-          <path class="st-active st-b-systems" d="M70 160 H185 C245 160 250 248 330 248 H430"/>
-          <circle cx="70" cy="160" r="14" fill="#132B4F"/>
-          <circle cx="185" cy="160" r="8" fill="#2652D5" stroke="#FAF9F5" stroke-width="2"/>
-          <rect x="330" y="50" width="140" height="44" rx="10" class="st-node st-n-product"/>
-          <text x="400" y="76" text-anchor="middle">Product Strategy</text>
-          <rect x="330" y="138" width="140" height="44" rx="10" class="st-node st-n-growth"/>
-          <text x="400" y="164" text-anchor="middle">Growth &amp; GTM</text>
-          <rect x="330" y="226" width="140" height="44" rx="10" class="st-node st-n-systems"/>
-          <text x="400" y="252" text-anchor="middle">AI &amp; Systems</text>
-        </svg>
+      <div class="disc-visual" id="discovery-visual">
+        <div class="disc-top">
+          <span>Explore a direction</span>
+          <button class="disc-replay" id="discReplay" type="button">↻ Replay</button>
+        </div>
+        <div class="disc-scene">
+          <svg aria-label="An individual connects to three possible skill directions" class="route-diagram" role="img" viewBox="0 0 470 230">
+            <defs>
+              <filter id="discShadow"><feDropShadow dx="0" dy="4" flood-color="#132B4F" flood-opacity=".09" stdDeviation="5"/></filter>
+            </defs>
+            <path class="link selected" d="M132 115 C185 115 185 43 249 43" data-route="0"></path>
+            <path class="link" d="M132 115 H249" data-route="1"></path>
+            <path class="link" d="M132 115 C185 115 185 187 249 187" data-route="2"></path>
+            <circle cx="89" cy="115" fill="#DCE5F9" r="48"></circle>
+            <circle class="core" cx="89" cy="115" r="36"></circle>
+            <circle cx="89" cy="101" fill="#FFFFFF" r="7"></circle>
+            <path d="M74 124q15-21 30 0" fill="#FFFFFF"></path>
+            <text class="coretext" text-anchor="middle" x="89" y="141">You</text>
+            <g filter="url(#discShadow)">
+              <rect class="route-node selected" data-node="0" tabindex="0" role="button" aria-label="Customer discovery" height="50" rx="10" width="197" x="249" y="18"></rect>
+              <rect class="route-node" data-node="1" tabindex="0" role="button" aria-label="Rapid prototyping" height="50" rx="10" width="197" x="249" y="90"></rect>
+              <rect class="route-node" data-node="2" tabindex="0" role="button" aria-label="Systems integration" height="50" rx="10" width="197" x="249" y="162"></rect>
+            </g>
+            <g pointer-events="none">
+              <text id="route0" x="263" y="39">Customer discovery</text>
+              <text class="smalltext" id="rsub0" x="263" y="54">Understand the problem</text>
+              <text id="route1" x="263" y="111">Rapid prototyping</text>
+              <text class="smalltext" id="rsub1" x="263" y="126">Test a working solution</text>
+              <text id="route2" x="263" y="183">Systems integration</text>
+              <text class="smalltext" id="rsub2" x="263" y="198">Make systems work together</text>
+            </g>
+          </svg>
+          <div aria-live="polite" class="disc-readout" id="routeReadout">Start by understanding a customer's workflow and constraints.</div>
+        </div>
+        <div aria-label="Select direction" class="disc-bottom" role="group">
+          <button aria-pressed="true" class="disc-chip" data-choice="0" type="button">Discovery</button>
+          <button aria-pressed="false" class="disc-chip" data-choice="1" type="button">Prototyping</button>
+          <button aria-pressed="false" class="disc-chip" data-choice="2" type="button">Integration</button>
+        </div>
       </div>
     </section>
 
@@ -692,6 +679,7 @@
 </dialog>
 
 <script src="/global-logo-wall.js" defer></script>
+<script src="/header.js" defer></script>
 <script src="/home.js" defer></script>
 </body>
 </html>

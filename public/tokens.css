@@ -64,4 +64,24 @@
   --dur-base:240ms;
   --dur-slow:480ms;
   --ease:cubic-bezier(.23,1,.32,1);
+
+  /* Floating Capsule Header Measurements */
+  --header-max-width:1200px;
+  --header-height:56px;
+  --header-top-offset:24px;
+  --header-margin-x:24px;
+  --header-radius:999px;
+  --header-pad-left:32px;
+  --header-pad-right:8px;
+  --header-logo-size:22px;
+  --header-logo-gap:36px;
+  --header-nav-gap:24px;
+  --header-nav-size:15px;
+  --header-cta-height:36px;
+  --header-cta-pad-x:16px;
+  --header-cta-size:14px;
+  --header-cta-gap:10px;
+  --header-border:#E7E7E7;
+  --header-shadow:0 8px 24px rgba(0,0,0,.035);
+  --header-surface:rgba(255,255,255,.86);
 }

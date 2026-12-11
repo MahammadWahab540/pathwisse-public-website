@@ -280,7 +280,6 @@ const data = {
 
 let selected = 'pm';
 let activeTab = 'learn';
-let activeMenu = null;
 let lastTrigger = null;
 let paceHours = 10;
 let slaInterval = null;
@@ -661,76 +660,6 @@ function renderCommunity(filter = 'all') {
 /* ==========================================================================
    6. Navigation, Mega Menus, Modals & Event Wiring
    ========================================================================== */
-const menus = {
-  career: {
-    groups: [
-      ['Explore roles', [
-        ['▣', 'Product Manager', 'Ship products users love', 'pm'],
-        ['↗', 'Growth & Marketing', 'Scale demand & revenue', 'growth']
-      ]],
-      ['Technical & Compare', [
-        ['⌘', 'AI & Engineering', 'Build intelligent systems', 'ai'],
-        ['◇', 'Compare career paths', 'Explore sample skill paths', 'compare']
-      ]]
-    ],
-    feature: ['Find your direction', 'Explore role requirements and the work you could build.']
-  },
-  skills: {
-    groups: [
-      ['Universal Skills', [
-        ['◎', 'Structured Problem Solving', 'Frame messy problems clearly', 'Structured Problem Solving'],
-        ['▤', 'Data Storytelling', 'Turn metrics into decisions', 'Data Storytelling']
-      ]],
-      ['Applied Skills', [
-        ['⌘', 'AI & Systems', 'Build with modern language models', 'AI & Systems'],
-        ['✓', 'Experimentation', 'Test hypotheses with rigor', 'Experimentation']
-      ]]
-    ],
-    feature: ['Skills with purpose', 'Learn how individual skills contribute to a real project.']
-  },
-  practice: {
-    groups: [
-      ['Applied Practice', [
-        ['⚡', 'Job Simulations', 'Investigate realistic workplace incidents', 'simulations'],
-        ['▣', 'Real-World Projects', 'Build portfolio-grade deliverables', 'project']
-      ]],
-      ['Labs & Verification', [
-        ['◇', 'Interactive Labs', 'Explore vector search & experiments', 'labs'],
-        ['✓', 'Capability Assessments', 'Test judgment against rubrics', 'assessments']
-      ]]
-    ],
-    feature: ['Practice with causality', 'Turn abstract concepts into inspectable, reviewed work.']
-  },
-  resources: {
-    groups: [
-      ['Learn together', [
-        ['◎', 'Community', 'Connect with peers across roles', 'Community'],
-        ['↗', 'Mentorship', 'Feedback from experienced operators', 'Mentorship']
-      ]],
-      ['Build and grow', [
-        ['▤', 'Projects', 'See example deliverables', 'project'],
-        ['◇', 'Learning approach', 'Discover, learn, build, prove', 'Learning approach']
-      ]]
-    ],
-    feature: ['Learning beyond lessons', 'Develop practical capability through work, guidance and community.']
-  }
-};
-
-function showMenu(key) {
-  if (activeMenu === key) { closeMenu(); return; }
-  activeMenu = key;
-  const m = menus[key];
-  $$('[data-menu]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.menu === key)));
-  $('#mega').innerHTML = m.groups.map(g => `<div class="menu-group"><h3>${g[0]}</h3>${g[1].map(x => `<button class="menu-link" data-target="${escapeHTML(x[3])}"><span class="menu-icon">${x[0]}</span><span><strong>${x[1]}</strong><small>${x[2]}</small></span></button>`).join('')}</div>`).join('') + `<div class="menu-feature"><span class="eyebrow">PATHWISSE</span><strong>${m.feature[0]}</strong><p>${m.feature[1]}</p><button data-target="compare">Explore the preview ↗</button></div>`;
-  $('#mega').hidden = false;
-  $('#mega').querySelectorAll('[data-target]').forEach(b => b.onclick = () => {
-    const t = b.dataset.target;
-    const links = {pm:'/career-paths/product-manager',growth:'/career-paths/growth-marketing',ai:'/career-paths/ai-engineer',compare:'/career-discovery',simulations:'/job-simulations',labs:'/labs',assessments:'/assessments',project:'/projects',Community:'/community',Mentorship:'/mentorship','Learning approach':'/personalised-learning','Structured Problem Solving':'/skills/structured-problem-solving','Data Storytelling':'/skills/data-storytelling','AI & Systems':'/skills/ai-systems','Experimentation':'/skills/experimentation'}; location.href = links[t] || '/resources';
-  });
-}
-function closeMenu() { activeMenu = null; $('#mega').hidden = true; $$('[data-menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
-function closeMobile() { $('#mobilepanel').hidden = true; $('.mobile-toggle').setAttribute('aria-expanded', 'false'); }
-
 function openDetail(type) {
   lastTrigger = document.activeElement;
   const d = data[selected];
@@ -755,14 +684,11 @@ function openDetail(type) {
 }
 
 // Wire controls
-$$('[data-menu]').forEach(b => b.addEventListener('click', () => showMenu(b.dataset.menu)));
 $$('.rpill').forEach(b => b.addEventListener('click', () => selectRole(b.dataset.role, { sound: true })));
-$$('[data-start]').forEach(b => b.addEventListener('click', () => { closeMenu(); closeMobile(); openDetail('start'); }));
-$('.mobile-toggle').onclick = () => { const open = $('#mobilepanel').hidden; closeMenu(); $('#mobilepanel').hidden = !open; $('.mobile-toggle').setAttribute('aria-expanded', String(open)); };
+$$('[data-start]').forEach(b => b.addEventListener('click', () => { document.dispatchEvent(new Event('pw:header-close')); openDetail('start'); }));
 $('.dialog-close').onclick = () => $('#detail').close();
 $('#detail').addEventListener('close', () => lastTrigger?.focus());
 $('#detail').addEventListener('click', e => { if (e.target === $('#detail')) $('#detail').close(); });
-document.addEventListener('click', e => { if (!e.target.closest('.header')) { closeMenu(); closeMobile(); } });
 
 // Browser Tab & Toolbar Wiring
 $$('.btab').forEach(b => {
@@ -828,23 +754,38 @@ slaInterval = setInterval(() => {
 const logoWallRoot = $('#shared-around-world');
 if (logoWallRoot && window.GlobalLogoWall) new window.GlobalLogoWall(logoWallRoot);
 
-// 06. Career Discovery Branching Pathways
-const branchNotes = {
-  product: 'Product path: User Research → Prioritisation → Experiment Spec → Retention Lift',
-  growth: 'Growth path: ICP Positioning → Channel CAC Model → Conversion Copy → Pipeline Velocity',
-  systems: 'Systems path: Python & APIs → Hybrid Retrieval → Latency Caching → Eval Recall'
-};
-$$('[data-branch]').forEach(btn => {
-  btn.onclick = () => {
-    const k = btn.dataset.branch;
-    $$('[data-branch]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    const svg = $('#branchSvg');
-    if (svg) svg.setAttribute('data-branch', k);
-    const out = $('#branchReadout');
-    if (out && branchNotes[k]) out.textContent = branchNotes[k];
-    SoundEngine.playUiTick();
-  };
+// 06. Career Discovery Interactive Route Explorer
+const discoveryReads = [
+  "Start by understanding a customer's workflow and constraints.",
+  'Turn a hypothesis into a working prototype.',
+  'Connect services, data and workflows reliably.'
+];
+let discDirection = 0;
+function animateDiscovery() {
+  const vis = $('#discovery-visual');
+  if (!vis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  vis.classList.remove('playing');
+  void vis.offsetWidth;
+  vis.classList.add('playing');
+}
+function selectDirection(n, playSound = true) {
+  discDirection = n;
+  $$('#discovery-visual [data-choice]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.choice) === n)));
+  $$('#discovery-visual [data-route]').forEach(p => p.classList.toggle('selected', Number(p.dataset.route) === n));
+  $$('#discovery-visual [data-node]').forEach(p => p.classList.toggle('selected', Number(p.dataset.node) === n));
+  const out = $('#routeReadout');
+  if (out && discoveryReads[n]) out.textContent = discoveryReads[n];
+  animateDiscovery();
+  if (playSound) SoundEngine.playUiTick();
+}
+$$('#discovery-visual [data-choice]').forEach(b => b.addEventListener('click', () => selectDirection(Number(b.dataset.choice), true)));
+$$('#discovery-visual [data-node]').forEach(b => {
+  b.addEventListener('click', () => selectDirection(Number(b.dataset.node), true));
+  b.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectDirection(Number(b.dataset.node), true); }
+  });
 });
+$('#discReplay')?.addEventListener('click', () => { animateDiscovery(); SoundEngine.playUiTick(); });
 
 // 07. Personalised Learning Mini Pace Recalculation
 $$('.pace-pill').forEach(btn => {

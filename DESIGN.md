@@ -22,7 +22,13 @@ The official Pathwisse logo anchors the visual identity across `src/home.html`, 
 | Focus | `--focus` | `#2652D5` | Visible 2px keyboard focus ring (`3px`–`4px` offset) |
 | Radii | `--radius-sm`..`--radius-pill` | `8px`..`999px` | Consistent rounding across controls, cards, and containers |
 | Layout | `--container-max` / `--nav-max` | `1190px` / `1440px` | Content and header max widths; breakpoints `1050px`, `850px`, `760px`, `520px` |
-| Motion | `--dur-fast` / `--dur-base` / `--dur-slow` | `150ms` / `240ms` / `480ms` | Causal state transitions with `cubic-bezier(.23,1,.32,1)` |
+| Motion | `--dur-fast` / `--dur-base` / `--dur-slow` | `180ms` / `240ms` / `480ms` | Causal state transitions with `cubic-bezier(.23,1,.32,1)` |
+| Header | `--header-max-width` / `--header-height` | `1200px` / `56px` | Floating capsule (`top: 24px`, `margin-x: 24px`, `radius: 999px`) |
+| Header | `--header-pad-left` / `--header-pad-right` | `32px` / `8px` | Asymmetric capsule padding |
+| Header | `--header-logo-size` / `--header-logo-gap` | `22px` / `36px` | Logo mark and logo-to-nav spacing |
+| Header | `--header-nav-gap` / `--header-nav-size` | `24px` / `15px` | Nav item spacing and medium (`500`) type |
+| Header | `--header-cta-height` / `--header-cta-pad-x` | `36px` / `16px` | Pill CTAs (`14px`, `10px` gap) |
+| Header | `--header-border` / `--header-shadow` | `#E7E7E7` / `0 8px 24px rgba(0,0,0,.035)` | Translucent `rgba(255,255,255,.86)` + `blur(12px)` |
 
 Type: Inter with Arial fallback (`--font-sans`); Georgia/Times serif micro-labels (`--font-serif`); system monospace (`--font-mono`) for technical labels, estimates and data. Headline scale `40–81px`, compact negative tracking (`-.069em`), strong hierarchy.
 
@@ -52,3 +58,6 @@ Optimised, transparent-background SVG logo variants live in `public/brand/` and 
 - WCAG 2.2 AA contrast validated across Deep Navy, Royal Blue, Warm Amber (paired with Deep Navy text), and cool neutral surfaces.
 - Illustrative demonstration data is explicitly labelled as preview/illustrative and separated from verified platform capabilities.
 - Reduced-motion (`prefers-reduced-motion: reduce`) disables non-essential transitions and decorative glyph trails.
+
+## Shared editorial header
+Brilliant-inspired visual restraint and tactile feedback, not a CSS clone. Exact reference styling has not been measured. All public pages share the same navigation renderer, header.css and header.js. Desktop height 76px, compact height 68px, maximum container 1280px, mobile breakpoint 1000px, 44px minimum primary controls. Warm canvas, navy text, cobalt CTA with 3px depth and outlined login. Native disclosure buttons and links, Tab order, Escape focus restoration, inline mobile accordion, sticky scroll state, reduced motion. Featured FDE and System Design link to existing homepage program sections; no availability or authentication changes.
