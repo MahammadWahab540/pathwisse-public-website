@@ -787,42 +787,116 @@ $$('#discovery-visual [data-node]').forEach(b => {
 });
 $('#discReplay')?.addEventListener('click', () => { animateDiscovery(); SoundEngine.playUiTick(); });
 
-// 07. Personalised Learning Mini Pace Recalculation
-$$('.pace-pill').forEach(btn => {
-  btn.onclick = () => {
-    const hrs = Number(btn.dataset.hrs);
-    const weeks = Math.max(3, Math.round(80 / hrs));
-    $$('.pace-pill').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    $$('#miniRoadmap [data-wk]').forEach((el, idx) => {
-      const wk = Math.max(1, Math.round(((idx + 1) / 4) * weeks));
-      el.textContent = `Wk ${wk}`;
-    });
-    SoundEngine.playUiTick();
-  };
+// 07. Personalised Learning Story Card
+const storyPaceData = {
+  total: 80,
+  steps: ['Discovery & scoping', 'Prototyping', 'Integration', 'Production readiness'],
+  efforts: [16, 24, 24, 16]
+};
+function updateStoryPace() {
+  const input = $('#storyPace');
+  if (!input) return;
+  const hours = Number(input.value);
+  $('#storyHours').textContent = `${hours} h/wk`;
+  $('#storyWeeks').textContent = `${Math.ceil(storyPaceData.total / hours)} weeks`;
+  const maxEffort = Math.max(...storyPaceData.efforts);
+  $('#storyPaceSteps').innerHTML = storyPaceData.steps.map((s, i) => `
+    <div class="story-step">
+      <span class="snum">0${i + 1}</span>
+      <div><span>${escapeHTML(s)}</span><div class="sbar"><i style="--p:${(storyPaceData.efforts[i] / maxEffort) * 100}%;--i:${i}"></i></div></div>
+      <small>${storyPaceData.efforts[i]} hrs</small>
+    </div>
+  `).join('');
+}
+$('#storyPace')?.addEventListener('input', () => { updateStoryPace(); SoundEngine.playUiTick(); });
+updateStoryPace();
+
+// 08. Job Simulations Story Sandbox
+const storySimLogs = [
+  'POST /sync → 502 Bad Gateway<br>Customer reports missing records.',
+  'Upstream request exceeds timeout.<br>Repeated retries overload the worker.',
+  'Test: queue accepts request; retry uses idempotency key.<br>Sample checks pass.',
+  'Resolved in this sandbox.<br>Document the cause and monitoring plan.'
+];
+const storySimReads = [
+  'First, inspect the available evidence before attempting a fix.',
+  'The logs suggest a timeout and retry problem. Test a bounded fix.',
+  'The sample checks pass. Record the change and resolve the simulated ticket.',
+  'You resolved the illustrative incident. Real changes require review and production checks.'
+];
+const storySimStatuses = ['Open', 'Investigating', 'Fix tested', 'Resolved'];
+function setStorySim(stage) {
+  $('#storySimLog').innerHTML = storySimLogs[stage];
+  $('#storySimStatus').textContent = storySimStatuses[stage];
+  $('#storySimReadout').textContent = storySimReads[stage];
+  $$('[data-story-sim]').forEach(b => {
+    const n = Number(b.dataset.storySim);
+    b.classList.toggle('active', n === stage);
+    b.disabled = n > stage + 1;
+  });
+}
+$$('[data-story-sim]').forEach(b => b.addEventListener('click', () => {
+  setStorySim(Number(b.dataset.storySim));
+  SoundEngine.playUiTick();
+}));
+
+// 09. Real-World Projects Architecture Workbench
+let storyArchOn = false;
+$('#storyArchBtn')?.addEventListener('click', () => {
+  storyArchOn = !storyArchOn;
+  $('#storyArchBtn').setAttribute('aria-pressed', String(storyArchOn));
+  $('#storySystemB')?.classList.toggle('on', storyArchOn);
+  $('#storySystemBLabel').textContent = storyArchOn ? 'Queue' : 'Worker';
+  $('#storySystemBState').textContent = storyArchOn ? 'Async' : 'Direct';
+  $('#storyLatency').textContent = storyArchOn ? '45 ms' : '240 ms';
+  $('#storyLoad').textContent = storyArchOn ? '0/s' : '100/s';
+  $('#storyProjReadout').textContent = storyArchOn
+    ? 'A queue acknowledges work quickly and moves writes to the background; total write volume is not necessarily reduced.'
+    : 'A synchronous worker waits for the database. Explore an alternative. Values are simplified assumptions.';
+  SoundEngine.playUiTick();
 });
 
-// 08. Job Simulations Incident Stepper
-const simSteps = {
-  1: { path: 'M48 92 L140 98 L220 185 L310 196 L400 198 L472 200', y: '200', color: '#C53030', badge: 'SLA BREACHED', text: 'Incident triggered: P95 latency spiked to 4,210ms on /v1/ask.' },
-  2: { path: 'M48 92 L140 98 L220 185 L310 172 L400 164 L472 158', y: '158', color: '#E8A13A', badge: 'ROOT CAUSE FOUND', text: 'Trace #9812 isolated: uncached sequential embeddings consuming 3,650ms.' },
-  3: { path: 'M48 180 L140 176 L220 142 L310 98 L400 74 L472 64', y: '64', color: '#16856B', badge: 'RECOVERED (185ms)', text: 'Mitigation deployed: Redis embedding cache + token streaming restored P95 to 185ms.' }
-};
-$$('[data-simstep]').forEach(btn => {
-  btn.onclick = () => {
-    const s = simSteps[btn.dataset.simstep];
-    if (!s) return;
-    $$('[data-simstep]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    $('#simStoryPath')?.setAttribute('d', s.path);
-    $('#simStoryPath')?.setAttribute('stroke', s.color);
-    $('#simStoryDot')?.setAttribute('cy', s.y);
-    $('#simStoryDot')?.setAttribute('fill', s.color);
-    const badge = $('#simStoryBadge');
-    if (badge) { badge.textContent = s.badge; badge.setAttribute('fill', s.color); }
-    const out = $('#simStoryReadout');
-    if (out) out.textContent = s.text;
-    SoundEngine.playUiTick();
-  };
+// 10. Real-Time Mentorship Feedback Exchange
+const storyMentorReplies = [
+  'Think about an identifier that remains the same across every retry.',
+  'Use an idempotency key and enforce uniqueness at the write boundary. Test duplicate delivery.'
+];
+$$('[data-story-mentor]').forEach(b => b.addEventListener('click', () => {
+  const idx = Number(b.dataset.storyMentor);
+  $$('[data-story-mentor]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#storyMentorMsg').textContent = storyMentorReplies[idx];
+  SoundEngine.playUiTick();
+}));
+
+// 11. Capability Verification Evidence Builder
+let storyEvidenceCount = 0;
+$('#storyAddEvidence')?.addEventListener('click', () => {
+  storyEvidenceCount = (storyEvidenceCount + 1) % 4;
+  $$('[data-proof-row]').forEach(row => {
+    const idx = Number(row.dataset.proofRow);
+    const done = idx < storyEvidenceCount;
+    row.classList.toggle('done', done);
+    row.querySelector('.proof-check').textContent = done ? '✓' : String(idx + 1);
+    row.querySelector('small').textContent = done ? 'Attached' : 'Missing';
+  });
+  $('#storyProofStatus').textContent = `${storyEvidenceCount} / 3 complete`;
+  $('#storyProofStatus').classList.toggle('complete', storyEvidenceCount === 3);
+  $('#storyProofReadout').textContent = storyEvidenceCount === 3
+    ? 'Sample submission complete — ready for independent rubric review. No certificate is awarded here.'
+    : 'An evidence record still requires independent review. No certificate is awarded here.';
+  SoundEngine.playUiTick();
 });
+
+// Replay buttons on story visual cards
+$$('[data-replay]').forEach(btn => btn.addEventListener('click', () => {
+  const vis = $('#' + btn.dataset.replay);
+  if (!vis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (btn.dataset.replay === 'sim-visual') setStorySim(0);
+  vis.classList.remove('playing');
+  void vis.offsetWidth;
+  vis.classList.add('playing');
+  SoundEngine.playUiTick();
+}));
 
 // Subtle Scroll Reveal (respects reduced-motion)
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -935,4 +1009,82 @@ selectRole('pm');
 
   if (document.readyState === 'complete') playLandingWave();
   else window.addEventListener('load', playLandingWave, { once: true });
+})();
+
+/* ==========================================================================
+   8. FAQ Accordion (Simultaneous Collapse & Expand + Keyboard Navigation)
+   ========================================================================== */
+(function initFaqAccordion() {
+  const items = $$('.faq-item');
+  const triggers = $$('.faq-trigger');
+  if (!items.length || !triggers.length) return;
+
+  const setOpen = (targetItem) => {
+    items.forEach(item => {
+      const btn = item.querySelector('.faq-trigger');
+      const isTarget = item === targetItem;
+      const shouldOpen = isTarget ? !item.classList.contains('is-open') : false;
+      item.classList.toggle('is-open', shouldOpen);
+      if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    });
+  };
+
+  triggers.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      SoundEngine.playUiTick();
+      setOpen(btn.closest('.faq-item'));
+    });
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = null;
+      if (e.key === 'ArrowDown') nextIdx = (idx + 1) % triggers.length;
+      else if (e.key === 'ArrowUp') nextIdx = (idx - 1 + triggers.length) % triggers.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = triggers.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        triggers[nextIdx].focus();
+      }
+    });
+  });
+})();
+
+/* ==========================================================================
+   9. Pre-Footer Human Transformation Continuous Animation
+   ========================================================================== */
+(function initPrefooterArch() {
+  const visual = $('#prefooterArch');
+  if (!visual) return;
+
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    visual.dataset.stage = '5';
+    return;
+  }
+
+  let stage = 1;
+  let timer = null;
+  visual.dataset.stage = '1';
+
+  const start = () => {
+    if (timer) return;
+    timer = setInterval(() => {
+      stage = stage >= 5 ? 1 : stage + 1;
+      visual.dataset.stage = String(stage);
+    }, 1800);
+  };
+
+  const stop = () => {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = null;
+  };
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => (e.isIntersecting ? start() : stop()));
+    }, { threshold: 0.15 });
+    obs.observe(visual);
+  } else {
+    start();
+  }
 })();

@@ -149,7 +149,7 @@
         <p>Switch roles or explore all four tabs below—tune your learning pace with the tactile fader, handle a sample stakeholder simulation, run a rubric review, and explore sample peer teardowns.</p>
       </div>
 
-      <p class="preview-note">Illustrative scenarios, metrics, reviews and community posts. Preview interactions do not create actual bookings or verified capabilities.</p><div class="browser">
+      <div class="browser">
         <!-- Connected Browser Tab Strip -->
         <div class="browser-tabs">
           <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -482,185 +482,381 @@
       </div>
     </section>
 
-    <!-- 07. Personalised Learning (55 Left Interactive Roadmap / 45 Right Text) -->
+    <!-- 07. Personalised Learning (55 Left Teal Visual Card / 45 Right Text) -->
     <section class="story-band reverse" id="personalised-learning-story" aria-labelledby="learnStoryTitle" data-reveal>
-      <div class="story-art">
-        <div class="mini-panel" aria-label="Interactive adaptive learning preview">
-          <div class="mini-panel-head">
-            <span>Adaptive Schedule</span>
-            <div class="pace-pills" role="group" aria-label="Select weekly study pace">
-              <button type="button" class="pace-pill" data-hrs="6" aria-pressed="false">6h/wk</button>
-              <button type="button" class="pace-pill" data-hrs="10" aria-pressed="true">10h/wk</button>
-              <button type="button" class="pace-pill" data-hrs="16" aria-pressed="false">16h/wk</button>
+      <div class="disc-visual disc-green" id="pace-visual">
+        <div class="disc-top">
+          <span>Your learning plan</span>
+          <button class="disc-replay" type="button" data-replay="pace-visual">↻ Replay</button>
+        </div>
+        <div class="disc-scene">
+          <div class="story-mini pace-card">
+            <div class="pace-head">
+              <div><div class="small-label">Weekly commitment</div><strong>FDE learning path</strong></div>
+              <span class="pace-val" id="storyHours">8 h/wk</span>
             </div>
-          </div>
-          <div class="mini-roadmap" id="miniRoadmap">
-            <div class="mr-row"><span>01 Foundations</span><div class="mr-bar"><i style="width:88%"></i></div><strong data-wk="1">Wk 2</strong></div>
-            <div class="mr-row"><span>02 Core Architecture</span><div class="mr-bar"><i style="width:68%"></i></div><strong data-wk="2">Wk 4</strong></div>
-            <div class="mr-row"><span>03 Production Build</span><div class="mr-bar"><i style="width:45%"></i></div><strong data-wk="3">Wk 6</strong></div>
-            <div class="mr-row"><span>04 Verified Review</span><div class="mr-bar"><i style="width:24%"></i></div><strong data-wk="4">Wk 8</strong></div>
+            <label class="small-label" for="storyPace">Available learning time</label>
+            <input class="story-range" id="storyPace" max="20" min="4" step="1" type="range" value="8">
+            <div class="pace-range-labels"><span>4 hours</span><span>20 hours</span></div>
+            <div class="story-steps" id="storyPaceSteps"></div>
+            <div class="story-statusline"><span>Estimated completion</span><strong aria-live="polite" id="storyWeeks">10 weeks</strong></div>
           </div>
         </div>
+        <div class="disc-readout">Move the slider to see your estimated plan change.</div>
       </div>
       <div class="story-copy">
         <span class="eyebrow"><span class="dot"></span> 07 · Personalised Learning</span>
         <h2 id="learnStoryTitle">Learn at your pace. Grow with purpose.</h2>
-        <p>Every roadmap adapts to your starting foundation and weekly capacity—rebalancing milestones and depth without losing structural rigor.</p>
-        <a class="text-cta" href="/personalised-learning">Calibrate your roadmap →</a>
+        <p>A roadmap connects your goal, current knowledge and available study time.</p>
+        <div class="explain">
+          <span>HOW IT WORKS</span>
+          <ol>
+            <li>Follow a sequence from foundations to applied skills.</li>
+            <li>Adjust weekly time to see an estimated completion plan.</li>
+            <li>Use milestones to identify what to learn next.</li>
+          </ol>
+        </div>
+        <a class="text-cta" href="/personalised-learning">Adjust your learning pace →</a>
       </div>
     </section>
 
-    <!-- 08. Job Simulations (45 Left Text / 55 Right Animated Incident Resolution) -->
+    <!-- 08. Job Simulations (45 Left Text / 55 Right Amber Visual Card) -->
     <section class="story-band" id="job-simulations-story" aria-labelledby="simStoryTitle" data-reveal>
       <div class="story-copy">
         <span class="eyebrow"><span class="dot"></span> 08 · Job Simulations</span>
         <h2 id="simStoryTitle">Experience the job before you get the job.</h2>
-        <p>Step into realistic workplace incidents. Inspect telemetry, weigh engineering and product trade-offs, and watch system metrics respond immediately.</p>
-        <div class="story-controls" role="group" aria-label="Simulation investigation steps">
-          <button type="button" class="story-chip" data-simstep="1" aria-pressed="true">1. Alert</button>
-          <button type="button" class="story-chip" data-simstep="2" aria-pressed="false">2. Trace</button>
-          <button type="button" class="story-chip" data-simstep="3" aria-pressed="false">3. Recover</button>
+        <p>A simulated workplace gives you room to investigate and make mistakes safely.</p>
+        <div class="explain">
+          <span>HOW IT WORKS</span>
+          <ol>
+            <li>Read a realistic ticket and its context.</li>
+            <li>Inspect evidence, test a possible fix and document it.</li>
+            <li>Review the consequences before resolving the task.</li>
+          </ol>
         </div>
-        <p class="story-readout" id="simStoryReadout" aria-live="polite">Incident triggered: P95 latency spiked to 4,210ms on /v1/ask.</p>
-        <a class="text-cta" href="/job-simulations">Try a job simulation →</a>
+        <a class="text-cta" href="/job-simulations">Investigate a sample incident →</a>
       </div>
-      <div class="story-art" aria-hidden="true">
-        <svg class="story-svg" id="simStorySvg" viewBox="0 0 520 280" fill="none">
-          <path d="M40 220 H480" stroke="#DCE2EC" stroke-width="1.5"/>
-          <path d="M40 160 H480 M40 100 H480" stroke="#EDF2FC" stroke-width="1"/>
-          <path id="simStoryPath" d="M48 92 L140 98 L220 185 L310 196 L400 198 L472 200" stroke="#C53030" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle id="simStoryDot" cx="472" cy="200" r="7" fill="#C53030" stroke="#FAF9F5" stroke-width="2.5"/>
-          <rect x="48" y="28" width="142" height="32" rx="8" fill="#FFFFFF" stroke="#DCE2EC"/>
-          <text id="simStoryBadge" x="119" y="48" text-anchor="middle" fill="#C53030">SLA BREACHED</text>
-        </svg>
+      <div class="disc-visual disc-amber" id="sim-visual">
+        <div class="disc-top">
+          <span>Workplace simulator</span>
+          <button class="disc-replay" type="button" data-replay="sim-visual">↻ Replay</button>
+        </div>
+        <div class="disc-scene">
+          <div class="story-mini sim-mini">
+            <div class="ticket-head"><span class="ticket-id">INC-042 · Sandbox</span><span class="ticket-status" id="storySimStatus">Open</span></div>
+            <h3 class="ticket-title">Customer integration is failing</h3>
+            <div aria-live="polite" class="story-log" id="storySimLog">POST /sync → 502 Bad Gateway<br>Customer reports missing records.</div>
+            <div class="story-actions-row">
+              <button type="button" data-story-sim="1">Inspect logs</button>
+              <button type="button" data-story-sim="2" disabled>Test a fix</button>
+              <button type="button" data-story-sim="3" disabled>Resolve ticket</button>
+            </div>
+          </div>
+        </div>
+        <div aria-live="polite" class="disc-readout" id="storySimReadout">First, inspect the available evidence before attempting a fix.</div>
       </div>
     </section>
 
-    <!-- 09. Real-World Projects (55 Left Animated Problem-to-Solution / 45 Right Text) -->
+    <!-- 09. Real-World Projects (55 Left Blue Visual Card / 45 Right Text) -->
     <section class="story-band reverse" id="real-world-projects-story" aria-labelledby="projStoryTitle" data-reveal>
-      <div class="story-art" aria-hidden="true">
-        <svg class="story-svg" viewBox="0 0 520 300" fill="none">
-          <!-- Problem block -> Architecture -> Deliverable -->
-          <g stroke="#B8C5D8" stroke-width="1.3">
-            <polygon points="105,95 165,130 105,165 45,130" fill="#FDF3E2" stroke="#E8A13A"/>
-            <polygon points="260,80 330,120 260,160 190,120" fill="#EDF2FC" stroke="#2652D5"/>
-            <polygon points="415,95 475,130 415,165 355,130" fill="#E6F4F0" stroke="#16856B"/>
-          </g>
-          <path class="arch-pulse-line" d="M165 130 H190 M330 120 H355" stroke="#2652D5" stroke-width="2" stroke-dasharray="5 8"/>
-          <text x="105" y="195" text-anchor="middle" class="st-label">01 Constraints</text>
-          <text x="260" y="195" text-anchor="middle" class="st-label">02 Architecture</text>
-          <text x="415" y="195" text-anchor="middle" class="st-label">03 Deliverable</text>
-        </svg>
+      <div class="disc-visual" id="project-visual">
+        <div class="disc-top">
+          <span>Architecture workbench</span>
+          <button class="disc-replay" type="button" data-replay="project-visual">↻ Replay</button>
+        </div>
+        <div class="disc-scene">
+          <div class="story-mini proj-mini">
+            <div class="small-label">Illustrative system model</div>
+            <h3>Design a customer data sync</h3>
+            <div class="arch-diagram">
+              <div class="system-node"><b>Client</b>Requests</div>
+              <span class="arch-arrow">→</span>
+              <div class="system-node" id="storySystemB"><b id="storySystemBLabel">Worker</b><span id="storySystemBState">Direct</span></div>
+              <span class="arch-arrow">→</span>
+              <div class="system-node"><b>Database</b>Storage</div>
+            </div>
+            <div class="story-actions-row">
+              <button type="button" aria-pressed="false" id="storyArchBtn">Add async queue</button>
+            </div>
+            <div class="story-metrics">
+              <div class="story-metric"><small>Response latency</small><strong id="storyLatency">240 ms</strong></div>
+              <div class="story-metric"><small>Synchronous DB writes</small><strong id="storyLoad">100/s</strong></div>
+            </div>
+          </div>
+        </div>
+        <div aria-live="polite" class="disc-readout" id="storyProjReadout">A synchronous worker waits for the database. Explore an alternative. Values are simplified assumptions.</div>
       </div>
       <div class="story-copy">
         <span class="eyebrow"><span class="dot"></span> 09 · Real-World Projects</span>
         <h2 id="projStoryTitle">Build solutions for the companies building tomorrow.</h2>
-        <p>Move beyond toy exercises. Work from authentic problem briefs, explicit constraints, and production-grade rubrics that mirror engineering and product teams.</p>
-        <a class="text-cta" href="/projects">Inspect real-world projects →</a>
+        <p>A project turns individual concepts into a solution you can explain, test and improve.</p>
+        <div class="explain">
+          <span>HOW IT WORKS</span>
+          <ol>
+            <li>Start with a brief, constraints and a success criterion.</li>
+            <li>Change the design and observe the modelled outcome.</li>
+            <li>Record trade-offs and prepare the work for review.</li>
+          </ol>
+        </div>
+        <a class="text-cta" href="/projects">Experiment with an architecture →</a>
       </div>
     </section>
 
-    <!-- 10. Real-Time Mentorship & Community (45 Left Text / 55 Right Animated Ecosystem) -->
+    <!-- 10. Real-Time Mentorship & Community (45 Left Text / 55 Right Teal Visual Card) -->
     <section class="story-band" id="mentorship-story" aria-labelledby="commStoryTitle" data-reveal>
       <div class="story-copy">
         <span class="eyebrow"><span class="dot"></span> 10 · Real-Time Mentorship &amp; Community</span>
         <h2 id="commStoryTitle">Great careers are rarely built alone.</h2>
-        <p>Share architecture drafts, receive structured teardowns from experienced operators, and sharpen your judgment alongside ambitious peers.</p>
-        <a class="text-cta" href="/community">Explore community &amp; mentorship →</a>
+        <p>Feedback helps you find gaps in your reasoning before you repeat the same mistake.</p>
+        <div class="explain">
+          <span>HOW IT WORKS</span>
+          <ol>
+            <li>Ask a focused question about your own work.</li>
+            <li>Explore a hint, then attempt a solution.</li>
+            <li>Apply the feedback and test the revised approach.</li>
+          </ol>
+        </div>
+        <a class="text-cta" href="/community">Explore a feedback exchange →</a>
       </div>
-      <div class="story-art" aria-hidden="true">
-        <svg class="story-svg" viewBox="0 0 520 300" fill="none">
-          <circle cx="260" cy="150" r="105" stroke="#DCE2EC" stroke-width="1.2" stroke-dasharray="4 6"/>
-          <path d="M260 150 L155 95 M260 150 L375 95 M260 150 L170 225 M260 150 L360 225" stroke="#2652D5" stroke-width="1.5"/>
-          <circle cx="260" cy="150" r="24" fill="#132B4F"/>
-          <circle cx="155" cy="95" r="16" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.6"/>
-          <circle cx="375" cy="95" r="16" fill="#E6F4F0" stroke="#16856B" stroke-width="1.6"/>
-          <circle cx="170" cy="225" r="16" fill="#FDF3E2" stroke="#E8A13A" stroke-width="1.6"/>
-          <circle cx="360" cy="225" r="16" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.6"/>
-          <text x="260" y="154" text-anchor="middle" fill="#FAF9F5" font-size="11" font-weight="700">YOU</text>
-          <text x="155" y="128" text-anchor="middle" class="st-label">Peer Review</text>
-          <text x="375" y="128" text-anchor="middle" class="st-label">Staff Mentor</text>
-          <text x="170" y="258" text-anchor="middle" class="st-label">Teardowns</text>
-          <text x="360" y="258" text-anchor="middle" class="st-label">Office Hours</text>
-        </svg>
+      <div class="disc-visual disc-green" id="mentor-visual">
+        <div class="disc-top">
+          <span>Practice feedback exchange</span>
+          <button class="disc-replay" type="button" data-replay="mentor-visual">↻ Replay</button>
+        </div>
+        <div class="disc-scene">
+          <div class="story-mini mentor-mini">
+            <div class="small-label">Example discussion · Simulated</div>
+            <div class="story-chat">
+              <div class="chat-avatar">Y</div>
+              <div class="chat-bubble">I added a queue. How do I make sure retries don't create duplicate records?</div>
+            </div>
+            <div class="story-chat">
+              <div class="chat-avatar mentor-av">M</div>
+              <div aria-live="polite" class="chat-bubble mentor-bub" id="storyMentorMsg">Good question. What happens when the same event arrives twice?</div>
+            </div>
+            <div class="story-actions-row">
+              <button type="button" data-story-mentor="0">Ask for a clue</button>
+              <button type="button" data-story-mentor="1">Propose a solution</button>
+            </div>
+          </div>
+        </div>
+        <div class="disc-readout">Illustrative dialogue, not a live mentor session.</div>
       </div>
     </section>
 
-    <!-- 11. Capability Verification (55 Left Animated Proof Transformation / 45 Right Text) -->
+    <!-- 11. Capability Verification (55 Left Amber Visual Card / 45 Right Text) -->
     <section class="story-band reverse" id="verification-story" aria-labelledby="verifStoryTitle" data-reveal>
-      <div class="story-art" aria-hidden="true">
-        <svg class="story-svg" viewBox="0 0 520 280" fill="none">
-          <rect x="44" y="68" width="136" height="144" rx="14" fill="#FFFFFF" stroke="#B8C5D8" stroke-width="1.4"/>
-          <path d="M68 104 H156 M68 128 H144 M68 152 H132" stroke="#DCE2EC" stroke-width="3" stroke-linecap="round"/>
-          <text x="112" y="190" text-anchor="middle" class="st-label">Work Artifact</text>
-
-          <path class="arch-pulse-line" d="M180 140 H316" stroke="#16856B" stroke-width="2.2" stroke-dasharray="6 8"/>
-          <circle cx="248" cy="140" r="18" fill="#E6F4F0" stroke="#16856B" stroke-width="1.6"/>
-          <path d="m241 140 5 5 10-10" stroke="#16856B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <rect x="316" y="56" width="160" height="168" rx="16" fill="#132B4F"/>
-          <circle cx="396" cy="108" r="20" fill="#E8A13A"/>
-          <path d="m388 108 6 6 12-12" stroke="#132B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="396" y="156" text-anchor="middle" fill="#FAF9F5" font-size="13" font-weight="700">Verified Proof</text>
-          <text x="396" y="178" text-anchor="middle" fill="#B8C5D8" font-size="11">Reviewed against rubric</text>
-        </svg>
+      <div class="disc-visual disc-amber" id="proof-visual">
+        <div class="disc-top">
+          <span>Evidence builder</span>
+          <button class="disc-replay" type="button" data-replay="proof-visual">↻ Replay</button>
+        </div>
+        <div class="disc-scene">
+          <div class="story-mini proof-mini">
+            <div class="small-label">Sample submission</div>
+            <h3>Customer integration · evidence record</h3>
+            <div class="proof-row" data-proof-row="0"><span class="proof-check">1</span><span>Problem and constraints</span><small>Missing</small></div>
+            <div class="proof-row" data-proof-row="1"><span class="proof-check">2</span><span>Design decisions</span><small>Missing</small></div>
+            <div class="proof-row" data-proof-row="2"><span class="proof-check">3</span><span>Test results and limitations</span><small>Missing</small></div>
+            <div class="proof-actions-row">
+              <button type="button" id="storyAddEvidence">Add sample evidence →</button>
+              <span aria-live="polite" class="proof-badge" id="storyProofStatus">0 / 3 complete</span>
+            </div>
+          </div>
+        </div>
+        <div aria-live="polite" class="disc-readout" id="storyProofReadout">An evidence record still requires independent review. No certificate is awarded here.</div>
       </div>
       <div class="story-copy">
         <span class="eyebrow"><span class="dot"></span> 11 · Capability Verification</span>
         <h2 id="verifStoryTitle">Don't just say you're capable. Show it.</h2>
-        <p>Completed projects and simulations are evaluated against transparent criteria—turning abstract effort into concrete, inspectable proof.</p>
-        <a class="text-cta" href="/assessments">See how capability is verified →</a>
+        <p>A capability record should be grounded in actual work, not just course attendance.</p>
+        <div class="explain">
+          <span>HOW IT WORKS</span>
+          <ol>
+            <li>Collect the problem, decisions and test evidence.</li>
+            <li>Organise artifacts against a clear evaluation criterion.</li>
+            <li>Prepare a submission for independent review.</li>
+          </ol>
+        </div>
+        <a class="text-cta" href="/assessments">Build an example evidence record →</a>
       </div>
     </section>
 
     <!-- 12. Frequently Asked Questions -->
     <section class="band faq-section" id="faq" aria-labelledby="faqTitle" data-reveal>
-      <div class="band-head">
-        <span class="eyebrow"><span class="dot"></span> Frequently Asked Questions</span>
-        <h2 id="faqTitle">Clear answers on how Pathwisse works.</h2>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary>How is Pathwisse different from video-course platforms?</summary>
-          <p>Instead of passive lectures, every skill connects directly to interactive simulations, real-world project briefs, and rubric-backed evaluation.</p>
-        </details>
-        <details>
-          <summary>How do I know which career path fits me?</summary>
-          <p>Use <a href="/career-discovery">Career Discovery</a> to compare how Product, Growth, and Systems roles actually solve problems before committing to a full roadmap.</p>
-        </details>
-        <details>
-          <summary>What are job simulations and real-world projects?</summary>
-          <p>Job simulations let you investigate realistic workplace incidents under time and metric constraints. Real-world projects produce portfolio-ready specifications, models, or code.</p>
-        </details>
-        <details>
-          <summary>How do mentorship and peer reviews work?</summary>
-          <p>Learners share drafts in channel teardowns and receive structured feedback against explicit rubrics during community reviews and office hours.</p>
-        </details>
-        <details>
-          <summary>What does pricing look like?</summary>
-          <p>Public exploration and interactive previews are free. Paid workspace access and billing details are documented on the <a href="/pricing">Pricing</a> page.</p>
-        </details>
-        <details>
-          <summary>Is Pathwisse accessible with keyboard navigation and reduced motion?</summary>
-          <p>Yes. All interactive tabs, sliders, accordions, and dialogs support full keyboard navigation, WCAG 2.2 AA contrast, and <code>prefers-reduced-motion</code>.</p>
-        </details>
+      <div class="faq-layout">
+        <div class="faq-intro">
+          <span class="eyebrow"><span class="dot"></span> Frequently Asked Questions</span>
+          <h2 id="faqTitle">Clear answers on how Pathwisse works.</h2>
+          <p class="faq-lead">Everything you need to know about our simulation-first learning model, career discovery, mentorship, and accessibility.</p>
+          <a class="text-cta" href="/help">Visit the help center →</a>
+        </div>
+        <div class="faq-list" role="region" aria-label="Frequently asked questions">
+          <article class="faq-item is-open">
+            <h3>
+              <button type="button" class="faq-trigger" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1">
+                <span class="faq-num">01</span>
+                <span class="faq-q">How is Pathwisse different from video-course platforms?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p>Instead of passive lectures, every skill connects directly to interactive simulations, real-world project briefs, and rubric-backed evaluation.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+                <span class="faq-num">02</span>
+                <span class="faq-q">How do I know which career path fits me?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p>Use <a href="/career-discovery">Career Discovery</a> to compare how Product, Growth, and Systems roles actually solve problems before committing to a full roadmap.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+                <span class="faq-num">03</span>
+                <span class="faq-q">What are job simulations and real-world projects?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p>Job simulations let you investigate realistic workplace incidents under time and metric constraints. Real-world projects produce portfolio-ready specifications, models, or code.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+                <span class="faq-num">04</span>
+                <span class="faq-q">How do mentorship and peer reviews work?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel-inner">
+                <p>Learners share drafts in channel teardowns and receive structured feedback against explicit rubrics during community reviews and office hours.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+                <span class="faq-num">05</span>
+                <span class="faq-q">What does pricing look like?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel-inner">
+                <p>Public exploration and interactive previews are free. Paid workspace access and billing details are documented on the <a href="/pricing">Pricing</a> page.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6">
+                <span class="faq-num">06</span>
+                <span class="faq-q">Is Pathwisse accessible with keyboard navigation and reduced motion?</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
+              <div class="faq-panel-inner">
+                <p>Yes. All interactive tabs, sliders, accordions, and dialogs support full keyboard navigation, WCAG 2.2 AA contrast, and <code>prefers-reduced-motion</code>.</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- 13. Final Call to Action -->
-    <section class="final-cta" aria-labelledby="finalCtaTitle" data-reveal>
-      <svg class="final-cta-art" viewBox="0 0 240 140" fill="none" aria-hidden="true">
-        <polygon points="120,24 190,64 120,104 50,64" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.4"/>
-        <polygon points="120,44 166,70 120,96 74,70" fill="#E6F4F0" stroke="#16856B" stroke-width="1.3"/>
-        <polygon points="120,16 134,24 134,64 120,72" fill="#2652D5"/>
-        <polygon points="120,16 106,24 106,64 120,72" fill="#132B4F"/>
-        <circle cx="120" cy="8" r="5" fill="#E8A13A" stroke="#132B4F" stroke-width="1.4"/>
-      </svg>
-      <h2 id="finalCtaTitle">Potential is everywhere.<br><span>Proof changes everything.</span></h2>
-      <p>Discover your direction, build real work, and demonstrate what you can do.</p>
-      <div class="hero-ctas" style="justify-content:center">
-        <button class="pill green" data-start>Start for free <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
-        <a class="text-cta" href="/career-paths">Explore all paths →</a>
+    <!-- 13. Final Call to Action (Interactive Human Transformation) -->
+    <section class="final-cta" id="pre-footer" aria-labelledby="finalCtaTitle" data-reveal>
+      <div class="final-cta-grid">
+        <div class="final-cta-copy">
+          <span class="eyebrow"><span class="dot"></span> Human Transformation</span>
+          <h2 id="finalCtaTitle">Potential is everywhere.<br><span>Proof changes everything.</span></h2>
+          <p>Discover your direction, build real work, and demonstrate what you can do.</p>
+          <div class="hero-ctas">
+            <button class="pill green" data-start>Start for free <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
+            <a class="text-cta" href="/career-paths">Explore all paths →</a>
+          </div>
+        </div>
+
+        <div class="pf-stage-box">
+          <div class="pf-visual" id="prefooterArch" data-stage="5">
+            <svg viewBox="0 0 440 280" fill="none" aria-label="Interactive architectural diagram of human transformation across 5 stages">
+              <!-- Isometric Foundation Grid (Stage 1+) -->
+              <g class="pf-layer pf-s1">
+                <polygon points="220,234 388,162 220,90 52,162" fill="#FAF9F5" stroke="#DCE2EC" stroke-width="1.2"/>
+                <polygon points="220,214 348,162 220,110 92,162" fill="#EDF2FC" stroke="#B8C5D8" stroke-width="1.1"/>
+                <line x1="136" y1="126" x2="304" y2="198" stroke="#DCE2EC" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="304" y1="126" x2="136" y2="198" stroke="#DCE2EC" stroke-width="1" stroke-dasharray="3 3"/>
+              </g>
+
+              <!-- Stage 2: Discovery (Cobalt Blue #2652D5 branching pathways) -->
+              <g class="pf-layer pf-s2">
+                <path d="M220 162 L112 118 L86 118" stroke="#2652D5" stroke-width="2" stroke-linecap="round"/>
+                <path d="M220 162 L328 118 L354 118" stroke="#2652D5" stroke-width="2" stroke-linecap="round"/>
+                <path d="M220 162 L134 206" stroke="#2652D5" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
+                <path d="M220 162 L306 206" stroke="#2652D5" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
+                <circle cx="86" cy="118" r="5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.8"/>
+                <circle cx="354" cy="118" r="5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.8"/>
+                <circle cx="134" cy="206" r="4.5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.6"/>
+                <circle cx="306" cy="206" r="4.5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.6"/>
+              </g>
+
+              <!-- Stage 3: Development (Emerald Teal #16856B structural capability layers) -->
+              <g class="pf-layer pf-s3">
+                <polygon points="220,188 286,162 220,136 154,162" fill="#E6F4F0" fill-opacity="0.85" stroke="#16856B" stroke-width="1.6"/>
+                <polygon points="220,174 266,156 220,138 174,156" fill="#FFFFFF" fill-opacity="0.9" stroke="#16856B" stroke-width="1.5"/>
+                <line x1="174" y1="156" x2="174" y2="170" stroke="#16856B" stroke-width="1.4"/>
+                <line x1="266" y1="156" x2="266" y2="170" stroke="#16856B" stroke-width="1.4"/>
+                <line x1="220" y1="174" x2="220" y2="188" stroke="#16856B" stroke-width="1.4"/>
+              </g>
+
+              <!-- Stage 4: Experience (Golden Amber #E8A13A functional bridges & applied work) -->
+              <g class="pf-layer pf-s4">
+                <path d="M154 162 Q120 140 86 118" stroke="#E8A13A" stroke-width="2.2" fill="none"/>
+                <path d="M286 162 Q320 140 354 118" stroke="#E8A13A" stroke-width="2.2" fill="none"/>
+                <rect x="64" y="92" width="44" height="20" rx="5" fill="#FDF3E2" stroke="#E8A13A" stroke-width="1.5"/>
+                <rect x="332" y="92" width="44" height="20" rx="5" fill="#FDF3E2" stroke="#E8A13A" stroke-width="1.5"/>
+                <circle cx="120" cy="140" r="3.5" fill="#E8A13A"/>
+                <circle cx="320" cy="140" r="3.5" fill="#E8A13A"/>
+              </g>
+
+              <!-- Stage 5: Transformation (Ecosystem nodes & verified crown) -->
+              <g class="pf-layer pf-s5">
+                <polygon points="220,44 294,76 220,108 146,76" fill="none" stroke="#132B4F" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <line x1="220" y1="44" x2="220" y2="96" stroke="#2652D5" stroke-width="1.3"/>
+                <line x1="146" y1="76" x2="174" y2="156" stroke="#16856B" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="294" y1="76" x2="266" y2="156" stroke="#E8A13A" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="220" cy="44" r="5" fill="#2652D5" stroke="#132B4F" stroke-width="1.4"/>
+                <circle cx="146" cy="76" r="4.5" fill="#16856B" stroke="#132B4F" stroke-width="1.4"/>
+                <circle cx="294" cy="76" r="4.5" fill="#E8A13A" stroke="#132B4F" stroke-width="1.4"/>
+              </g>
+
+              <!-- Persistent Central Human Entity (Present in all 5 stages) -->
+              <g class="pf-entity">
+                <ellipse cx="220" cy="162" rx="18" ry="8" fill="#132B4F" fill-opacity="0.14"/>
+                <path d="M208 158 C208 142 232 142 232 158 Z" fill="#132B4F"/>
+                <polygon points="220,104 231,111 231,146 220,153" fill="#2652D5"/>
+                <polygon points="220,104 209,111 209,146 220,153" fill="#132B4F"/>
+                <circle cx="220" cy="95" r="7.5" fill="#E8A13A" stroke="#132B4F" stroke-width="1.8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -669,7 +865,7 @@
       <div class="support-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-4A8 8 0 1 1 20 11Z"/><path d="M8 11h8m-8 3h5"/></svg> Real-time mentorship</div>
       <div class="support-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M1 19v-2a4 4 0 0 1 4-4m18 6v-2a4 4 0 0 0-4-4"/></svg> A community that grows with you</div>
     </div>
-    <div class="footer-note">Potential is everywhere. Proof changes everything. <a class="back-top" href="#main">Back to top ↑</a></div>
+    <div class="footer-note">Potential is everywhere. Proof changes everything.</div>
 </main>
 <!--FOOTER-->
 
