@@ -52,3 +52,6 @@ Optimised, transparent-background SVG logo variants live in `public/brand/` and 
 - WCAG 2.2 AA contrast validated across Deep Navy, Royal Blue, Warm Amber (paired with Deep Navy text), and cool neutral surfaces.
 - Illustrative demonstration data is explicitly labelled as preview/illustrative and separated from verified platform capabilities.
 - Reduced-motion (`prefers-reduced-motion: reduce`) disables non-essential transitions and decorative glyph trails.
+
+## Shared editorial header
+Brilliant-inspired visual restraint and tactile feedback, not a CSS clone. Exact reference styling has not been measured. All public pages share the same navigation renderer, header.css and header.js. Desktop height 76px, compact height 68px, maximum container 1280px, mobile breakpoint 1000px, 44px minimum primary controls. Warm canvas, navy text, cobalt CTA with 3px depth and outlined login. Native disclosure buttons and links, Tab order, Escape focus restoration, inline mobile accordion, sticky scroll state, reduced motion. Featured FDE and System Design link to existing homepage program sections; no availability or authentication changes.

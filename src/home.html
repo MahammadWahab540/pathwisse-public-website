@@ -8,47 +8,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!--META-->
 <title>Pathwisse — Find your career path</title>
-<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/header.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="header">
-  <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="/" aria-label="Pathwisse home">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path fill="#132B4F" d="M15.5 6H33.8A1.2 1.2 0 0 1 35 7.2V10.8A1.2 1.2 0 0 1 33.8 12H20.5A1.5 1.5 0 0 0 19 13.5V19.8A1.2 1.2 0 0 1 17.8 21H14.2A1.2 1.2 0 0 1 13 19.8V8.5A2.5 2.5 0 0 1 15.5 6Z"/>
-        <path fill="#132B4F" fill-rule="evenodd" d="M25.5 18H37.5A1.5 1.5 0 0 0 39 16.5V16.2A1.2 1.2 0 0 1 40.2 15H43.8A1.2 1.2 0 0 1 45 16.2V21.5A2.5 2.5 0 0 1 42.5 24H29V38.5A2.5 2.5 0 0 1 26.5 41H5.5A2.5 2.5 0 0 1 3 38.5V27.5A2.5 2.5 0 0 1 5.5 25H21.5A1.5 1.5 0 0 0 23 23.5V20.5A2.5 2.5 0 0 1 25.5 18ZM10 31A1 1 0 0 0 9 32V34A1 1 0 0 0 10 35H22A1 1 0 0 0 23 34V32A1 1 0 0 0 22 31H10Z"/>
-        <circle fill="#E8A13A" cx="42" cy="9" r="3.5"/>
-      </svg>
-      <span>Path<span class="brand-accent">wisse</span></span>
-    </a>
-    <div class="navlinks">
-      <button class="navitem" data-menu="career" aria-expanded="false" aria-controls="mega">Career Paths <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button class="navitem" data-menu="skills" aria-expanded="false" aria-controls="mega">Skills <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button class="navitem" data-menu="practice" aria-expanded="false" aria-controls="mega">Practice <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button class="navitem" data-menu="resources" aria-expanded="false" aria-controls="mega">Resources <svg width="12" height="12" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <a class="navitem" href="/pricing">Pricing</a>
-    </div>
-    <div class="actions">
-      <a class="login" href="/login">Log in</a>
-      <button class="pill dark" data-start>Get started <span aria-hidden="true">↗</span></button>
-      <button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobilepanel">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-  </nav>
-  <div class="mobilepanel" id="mobilepanel" hidden>
-    <button class="navitem" data-menu="career" aria-expanded="false" aria-controls="mega">Career Paths <span>⌄</span></button>
-    <button class="navitem" data-menu="skills" aria-expanded="false" aria-controls="mega">Skills <span>⌄</span></button>
-    <button class="navitem" data-menu="practice" aria-expanded="false" aria-controls="mega">Practice <span>⌄</span></button>
-    <button class="navitem" data-menu="resources" aria-expanded="false" aria-controls="mega">Resources <span>⌄</span></button>
-    <a class="navitem" href="/pricing">Pricing</a>
-    <a class="navitem" href="/login">Log in</a>
-    <button class="pill dark" data-start>Get started ↗</button>
-  </div>
-  <div id="mega" class="mega" hidden></div>
-</header>
+<!--HEADER-->
 
 <main id="main">
   <section class="hero" aria-labelledby="headline">
@@ -413,7 +376,7 @@
         <p>Start with two flagship programs designed around production architecture, live trade-offs, and reviewed proof.</p>
       </div>
       <div class="prog-bento">
-        <article class="prog-card prog-primary">
+        <article class="prog-card prog-primary" id="program-fde">
           <div class="prog-copy">
             <span class="prog-badge">FLAGSHIP TRACK · 01</span>
             <h3>Forward Deployed Engineer</h3>
@@ -436,7 +399,7 @@
           </div>
         </article>
 
-        <article class="prog-card prog-secondary">
+        <article class="prog-card prog-secondary" id="program-system-design">
           <div class="prog-copy">
             <span class="prog-badge teal">CORE ARCHITECTURE · 02</span>
             <h3>System Design</h3>
@@ -692,6 +655,7 @@
 </dialog>
 
 <script src="/global-logo-wall.js" defer></script>
+<script src="/header.js" defer></script>
 <script src="/home.js" defer></script>
 </body>
 </html>
