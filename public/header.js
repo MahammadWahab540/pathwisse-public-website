@@ -4,7 +4,7 @@
  const header=document.querySelector('.header.site-nav');
  if(!header)return;
  const mobile=header.querySelector('#mobilepanel'),toggle=header.querySelector('.mobile-toggle');
- const triggers=[...header.querySelectorAll('[data-menu]')],compact=matchMedia('(max-width:1000px)');
+ const triggers=[...header.querySelectorAll('[data-menu]')],compact=matchMedia('(max-width:960px)');
  let active=null;
  function closeMenu(restore=false){
   if(!active)return;

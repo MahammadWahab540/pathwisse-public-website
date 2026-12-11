@@ -22,7 +22,13 @@ The official Pathwisse logo anchors the visual identity across `src/home.html`, 
 | Focus | `--focus` | `#2652D5` | Visible 2px keyboard focus ring (`3px`–`4px` offset) |
 | Radii | `--radius-sm`..`--radius-pill` | `8px`..`999px` | Consistent rounding across controls, cards, and containers |
 | Layout | `--container-max` / `--nav-max` | `1190px` / `1440px` | Content and header max widths; breakpoints `1050px`, `850px`, `760px`, `520px` |
-| Motion | `--dur-fast` / `--dur-base` / `--dur-slow` | `150ms` / `240ms` / `480ms` | Causal state transitions with `cubic-bezier(.23,1,.32,1)` |
+| Motion | `--dur-fast` / `--dur-base` / `--dur-slow` | `180ms` / `240ms` / `480ms` | Causal state transitions with `cubic-bezier(.23,1,.32,1)` |
+| Header | `--header-max-width` / `--header-height` | `1200px` / `56px` | Floating capsule (`top: 24px`, `margin-x: 24px`, `radius: 999px`) |
+| Header | `--header-pad-left` / `--header-pad-right` | `32px` / `8px` | Asymmetric capsule padding |
+| Header | `--header-logo-size` / `--header-logo-gap` | `22px` / `36px` | Logo mark and logo-to-nav spacing |
+| Header | `--header-nav-gap` / `--header-nav-size` | `24px` / `15px` | Nav item spacing and medium (`500`) type |
+| Header | `--header-cta-height` / `--header-cta-pad-x` | `36px` / `16px` | Pill CTAs (`14px`, `10px` gap) |
+| Header | `--header-border` / `--header-shadow` | `#E7E7E7` / `0 8px 24px rgba(0,0,0,.035)` | Translucent `rgba(255,255,255,.86)` + `blur(12px)` |
 
 Type: Inter with Arial fallback (`--font-sans`); Georgia/Times serif micro-labels (`--font-serif`); system monospace (`--font-mono`) for technical labels, estimates and data. Headline scale `40–81px`, compact negative tracking (`-.069em`), strong hierarchy.
 
