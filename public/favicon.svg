@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Pathwisse">
+  <style>
+    .pw-mark { fill: #132B4F; }
+    .pw-dot { fill: #E8A13A; }
+    @media (prefers-color-scheme: dark) {
+      .pw-mark { fill: #FAF9F5; }
+    }
+  </style>
+  <path class="pw-mark" d="M15.5 6H33.8A1.2 1.2 0 0 1 35 7.2V10.8A1.2 1.2 0 0 1 33.8 12H20.5A1.5 1.5 0 0 0 19 13.5V19.8A1.2 1.2 0 0 1 17.8 21H14.2A1.2 1.2 0 0 1 13 19.8V8.5A2.5 2.5 0 0 1 15.5 6Z"/>
+  <path class="pw-mark" fill-rule="evenodd" d="M25.5 18H37.5A1.5 1.5 0 0 0 39 16.5V16.2A1.2 1.2 0 0 1 40.2 15H43.8A1.2 1.2 0 0 1 45 16.2V21.5A2.5 2.5 0 0 1 42.5 24H29V38.5A2.5 2.5 0 0 1 26.5 41H5.5A2.5 2.5 0 0 1 3 38.5V27.5A2.5 2.5 0 0 1 5.5 25H21.5A1.5 1.5 0 0 0 23 23.5V20.5A2.5 2.5 0 0 1 25.5 18ZM10 31A1 1 0 0 0 9 32V34A1 1 0 0 0 10 35H22A1 1 0 0 0 23 34V32A1 1 0 0 0 22 31H10Z"/>
+  <circle class="pw-dot" cx="42" cy="9" r="3.5"/>
+</svg>

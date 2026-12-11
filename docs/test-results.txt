@@ -1,0 +1,81 @@
+
+> @pathwisse/public-website@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: every public route renders and internal route links resolve
+ok 1 - every public route renders and internal route links resolve
+  ---
+  duration_ms: 29.238485
+  type: 'test'
+  ...
+# Subtest: missing route returns 404 not a silent homepage redirect
+ok 2 - missing route returns 404 not a silent homepage redirect
+  ---
+  duration_ms: 26.435552
+  type: 'test'
+  ...
+# Subtest: catalog search, filtering, page and escaping
+ok 3 - catalog search, filtering, page and escaping
+  ---
+  duration_ms: 0.364884
+  type: 'test'
+  ...
+# Subtest: API validation and pagination
+ok 4 - API validation and pagination
+  ---
+  duration_ms: 2.75739
+  type: 'test'
+  ...
+# Subtest: service fails closed when integrations unavailable
+ok 5 - service fails closed when integrations unavailable
+  ---
+  duration_ms: 1.399491
+  type: 'test'
+  ...
+# Subtest: SEO and security headers
+ok 6 - SEO and security headers
+  ---
+  duration_ms: 1.495569
+  type: 'test'
+  ...
+# Subtest: inquiry is not accepted without correct origin and rate limiter
+ok 7 - inquiry is not accepted without correct origin and rate limiter
+  ---
+  duration_ms: 1.220415
+  type: 'test'
+  ...
+# Subtest: prototype property is not a page
+ok 8 - prototype property is not a page
+  ---
+  duration_ms: 1.041129
+  type: 'test'
+  ...
+# Subtest: CMS publishes only escaped text through page renderer
+ok 9 - CMS publishes only escaped text through page renderer
+  ---
+  duration_ms: 0.543365
+  type: 'test'
+  ...
+# Subtest: configured CMS read and inquiry path with mocked upstream
+ok 10 - configured CMS read and inquiry path with mocked upstream
+  ---
+  duration_ms: 4.091844
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 157.81389
+
+> @pathwisse/public-website@0.1.0 build
+> node src/build.mjs
+
+Generated 69 HTML routes.
+
+Browser test: BLOCKED — Chromium returned net::ERR_BLOCKED_BY_ADMINISTRATOR on local navigation; no browser assertions executed.

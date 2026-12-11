@@ -1,0 +1,1 @@
+{"name":"pathwisse-public-website","main":"src/worker.ts","compatibility_date":"2026-11-19","assets":{"directory":"./dist","binding":"ASSETS","run_worker_first":true},"observability":{"enabled":true},"vars":{"ENABLE_INQUIRIES":"false"}}

@@ -1,0 +1,67 @@
+:root{
+  /* Core Brand Palette */
+  --navy:#132B4F;
+  --blue:#2652D5;
+  --blue-shadow:#1A3BA3;
+  --blue-ink:#FAF9F5;
+  --teal:#16856B;
+  --teal-soft:#E6F4F0;
+  --amber:#E8A13A;
+  --amber-soft:#FDF3E2;
+  --amber-ink:#132B4F;
+
+  /* Supporting Surfaces */
+  --paper:#FAF9F5;
+  --panel:#FFFFFF;
+  --ice:#EDF2FC;
+  --soft-amber:#FDF3E2;
+  --wash:#E1EAF9;
+  --soft:#F4F6FA;
+
+  /* Typography & Borders (WCAG 2.2 AA) */
+  --ink:#132B4F;
+  --muted:#4C5A70;
+  --line:#DCE2EC;
+  --line-strong:#B8C5D8;
+
+  /* Semantic & Focus */
+  --focus:#2652D5;
+  --danger:#C53030;
+  --danger-bg:#FEF2F2;
+  --danger-line:#F5B7B1;
+  --success:#16856B;
+  --success-bg:#E6F4F0;
+
+  /* Typography Scale & Families */
+  --font-sans:Inter,Arial,sans-serif;
+  --font-serif:Georgia,'Times New Roman',serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* Layout & Spacing */
+  --container-max:1190px;
+  --nav-max:1440px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+
+  /* Radii & Elevation */
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --radius-xl:22px;
+  --radius-2xl:26px;
+  --radius-pill:999px;
+  --shadow-card:0 4px 12px rgba(19,43,79,.05);
+  --shadow-elevated:0 22px 60px rgba(19,43,79,.08);
+  --shadow-dialog:0 22px 70px rgba(19,43,79,.18);
+
+  /* Motion */
+  --dur-fast:180ms;
+  --dur-base:240ms;
+  --dur-slow:480ms;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
