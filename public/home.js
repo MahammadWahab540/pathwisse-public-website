@@ -754,23 +754,38 @@ slaInterval = setInterval(() => {
 const logoWallRoot = $('#shared-around-world');
 if (logoWallRoot && window.GlobalLogoWall) new window.GlobalLogoWall(logoWallRoot);
 
-// 06. Career Discovery Branching Pathways
-const branchNotes = {
-  product: 'Product path: User Research → Prioritisation → Experiment Spec → Retention Lift',
-  growth: 'Growth path: ICP Positioning → Channel CAC Model → Conversion Copy → Pipeline Velocity',
-  systems: 'Systems path: Python & APIs → Hybrid Retrieval → Latency Caching → Eval Recall'
-};
-$$('[data-branch]').forEach(btn => {
-  btn.onclick = () => {
-    const k = btn.dataset.branch;
-    $$('[data-branch]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    const svg = $('#branchSvg');
-    if (svg) svg.setAttribute('data-branch', k);
-    const out = $('#branchReadout');
-    if (out && branchNotes[k]) out.textContent = branchNotes[k];
-    SoundEngine.playUiTick();
-  };
+// 06. Career Discovery Interactive Route Explorer
+const discoveryReads = [
+  "Start by understanding a customer's workflow and constraints.",
+  'Turn a hypothesis into a working prototype.',
+  'Connect services, data and workflows reliably.'
+];
+let discDirection = 0;
+function animateDiscovery() {
+  const vis = $('#discovery-visual');
+  if (!vis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  vis.classList.remove('playing');
+  void vis.offsetWidth;
+  vis.classList.add('playing');
+}
+function selectDirection(n, playSound = true) {
+  discDirection = n;
+  $$('#discovery-visual [data-choice]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.choice) === n)));
+  $$('#discovery-visual [data-route]').forEach(p => p.classList.toggle('selected', Number(p.dataset.route) === n));
+  $$('#discovery-visual [data-node]').forEach(p => p.classList.toggle('selected', Number(p.dataset.node) === n));
+  const out = $('#routeReadout');
+  if (out && discoveryReads[n]) out.textContent = discoveryReads[n];
+  animateDiscovery();
+  if (playSound) SoundEngine.playUiTick();
+}
+$$('#discovery-visual [data-choice]').forEach(b => b.addEventListener('click', () => selectDirection(Number(b.dataset.choice), true)));
+$$('#discovery-visual [data-node]').forEach(b => {
+  b.addEventListener('click', () => selectDirection(Number(b.dataset.node), true));
+  b.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectDirection(Number(b.dataset.node), true); }
+  });
 });
+$('#discReplay')?.addEventListener('click', () => { animateDiscovery(); SoundEngine.playUiTick(); });
 
 // 07. Personalised Learning Mini Pace Recalculation
 $$('.pace-pill').forEach(btn => {

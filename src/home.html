@@ -424,37 +424,61 @@
       </div>
     </section>
 
-    <!-- 06. Career Discovery (45 Left Text / 55 Right Interactive Branching SVG) -->
+    <!-- 06. Career Discovery (45 Left Text / 55 Right Interactive Route Explorer) -->
     <section class="story-band" id="career-discovery-story" aria-labelledby="discTitle" data-reveal>
       <div class="story-copy">
         <span class="eyebrow"><span class="dot"></span> 06 · Career Discovery</span>
         <h2 id="discTitle">Find the work you are meant to do.</h2>
-        <p>Explore how different roles frame problems, make trade-offs, and ship outcomes—so you choose direction from experience, not guesswork.</p>
-        <div class="story-controls" role="group" aria-label="Preview career branches">
-          <button type="button" class="story-chip" data-branch="product" aria-pressed="true">Product</button>
-          <button type="button" class="story-chip" data-branch="growth" aria-pressed="false">Growth</button>
-          <button type="button" class="story-chip" data-branch="systems" aria-pressed="false">Systems</button>
+        <p>Compare real role responsibilities, not just job titles.</p>
+        <div class="explain">
+          <span>HOW IT WORKS</span>
+          <ol>
+            <li>Explore different directions and the work each involves.</li>
+            <li>Inspect the skills and problems behind a role.</li>
+            <li>Choose a path to explore in more depth.</li>
+          </ol>
         </div>
-        <p class="story-readout" id="branchReadout" aria-live="polite">Product path: User Research → Prioritisation → Experiment Spec → Retention Lift</p>
-        <a class="text-cta" href="/career-discovery">Start career discovery →</a>
+        <a class="text-cta" href="/career-discovery">Try exploring a direction →</a>
       </div>
-      <div class="story-art" aria-hidden="true">
-        <svg class="story-svg" id="branchSvg" data-branch="product" viewBox="0 0 520 320" fill="none">
-          <path class="st-wire" d="M70 160 H185 C245 160 250 72 330 72 H430"/>
-          <path class="st-wire" d="M185 160 H430"/>
-          <path class="st-wire" d="M185 160 C245 160 250 248 330 248 H430"/>
-          <path class="st-active st-b-product" d="M70 160 H185 C245 160 250 72 330 72 H430"/>
-          <path class="st-active st-b-growth" d="M70 160 H430"/>
-          <path class="st-active st-b-systems" d="M70 160 H185 C245 160 250 248 330 248 H430"/>
-          <circle cx="70" cy="160" r="14" fill="#132B4F"/>
-          <circle cx="185" cy="160" r="8" fill="#2652D5" stroke="#FAF9F5" stroke-width="2"/>
-          <rect x="330" y="50" width="140" height="44" rx="10" class="st-node st-n-product"/>
-          <text x="400" y="76" text-anchor="middle">Product Strategy</text>
-          <rect x="330" y="138" width="140" height="44" rx="10" class="st-node st-n-growth"/>
-          <text x="400" y="164" text-anchor="middle">Growth &amp; GTM</text>
-          <rect x="330" y="226" width="140" height="44" rx="10" class="st-node st-n-systems"/>
-          <text x="400" y="252" text-anchor="middle">AI &amp; Systems</text>
-        </svg>
+      <div class="disc-visual" id="discovery-visual">
+        <div class="disc-top">
+          <span>Explore a direction</span>
+          <button class="disc-replay" id="discReplay" type="button">↻ Replay</button>
+        </div>
+        <div class="disc-scene">
+          <svg aria-label="An individual connects to three possible skill directions" class="route-diagram" role="img" viewBox="0 0 470 230">
+            <defs>
+              <filter id="discShadow"><feDropShadow dx="0" dy="4" flood-color="#132B4F" flood-opacity=".09" stdDeviation="5"/></filter>
+            </defs>
+            <path class="link selected" d="M132 115 C185 115 185 43 249 43" data-route="0"></path>
+            <path class="link" d="M132 115 H249" data-route="1"></path>
+            <path class="link" d="M132 115 C185 115 185 187 249 187" data-route="2"></path>
+            <circle cx="89" cy="115" fill="#DCE5F9" r="48"></circle>
+            <circle class="core" cx="89" cy="115" r="36"></circle>
+            <circle cx="89" cy="101" fill="#FFFFFF" r="7"></circle>
+            <path d="M74 124q15-21 30 0" fill="#FFFFFF"></path>
+            <text class="coretext" text-anchor="middle" x="89" y="141">You</text>
+            <g filter="url(#discShadow)">
+              <rect class="route-node selected" data-node="0" tabindex="0" role="button" aria-label="Customer discovery" height="50" rx="10" width="197" x="249" y="18"></rect>
+              <rect class="route-node" data-node="1" tabindex="0" role="button" aria-label="Rapid prototyping" height="50" rx="10" width="197" x="249" y="90"></rect>
+              <rect class="route-node" data-node="2" tabindex="0" role="button" aria-label="Systems integration" height="50" rx="10" width="197" x="249" y="162"></rect>
+            </g>
+            <g pointer-events="none">
+              <text id="route0" x="263" y="39">Customer discovery</text>
+              <text class="smalltext" id="rsub0" x="263" y="54">Understand the problem</text>
+              <text id="route1" x="263" y="111">Rapid prototyping</text>
+              <text class="smalltext" id="rsub1" x="263" y="126">Test a working solution</text>
+              <text id="route2" x="263" y="183">Systems integration</text>
+              <text class="smalltext" id="rsub2" x="263" y="198">Make systems work together</text>
+            </g>
+          </svg>
+          <div aria-live="polite" class="disc-readout" id="routeReadout">Start by understanding a customer's workflow and constraints.</div>
+        </div>
+        <div aria-label="Select direction" class="disc-bottom" role="group">
+          <button aria-pressed="true" class="disc-chip" data-choice="0" type="button">Discovery</button>
+          <button aria-pressed="false" class="disc-chip" data-choice="1" type="button">Prototyping</button>
+          <button aria-pressed="false" class="disc-chip" data-choice="2" type="button">Integration</button>
+        </div>
       </div>
     </section>
 
