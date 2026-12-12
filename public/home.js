@@ -706,9 +706,40 @@ $$('[data-waitlist]').forEach(btn => {
     $('#dialogContent').innerHTML = `
       <span class="eyebrow"><span class="dot"></span> Waitlist</span>
       <h2>${escapeHTML(name)}</h2>
-      <p>Leave a note on our contact page to be notified when ${escapeHTML(name)} opens.</p>
-      <a class="pill green" href="/contact?topic=${encodeURIComponent(name)}">Join the waitlist →</a>
+      <p>Enter your email to be notified when ${escapeHTML(name)} opens.</p>
+      <form id="waitlistForm" style="display:grid;gap:10px;margin:12px 0">
+        <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:10px;font:14px var(--font-sans)">
+        <button class="pill green" type="submit">Join the waitlist →</button>
+        <p id="waitlistMsg" style="margin:0;font-size:13px;color:var(--muted)" aria-live="polite"></p>
+      </form>
+      <a class="text-cta" href="/contact?topic=${encodeURIComponent(name)}">Or send a message on our contact page →</a>
     `;
+    const form = $('#waitlistForm');
+    form?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = new FormData(form).get('email');
+      const msg = $('#waitlistMsg');
+      msg.textContent = 'Saving...';
+      try {
+        const res = await fetch('/api/public/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, programme: name, role: 'learner' }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          msg.style.color = 'var(--teal)';
+          msg.textContent = `You're on the waitlist for ${name}.`;
+          form.reset();
+        } else {
+          msg.style.color = '#b91c1c';
+          msg.textContent = data.error || 'Could not save right now. Try the contact page.';
+        }
+      } catch {
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Network error. Try the contact page.';
+      }
+    });
     $('#detail').showModal();
   });
 });
