@@ -686,6 +686,32 @@ function openDetail(type) {
 // Wire controls
 $$('.rpill').forEach(b => b.addEventListener('click', () => selectRole(b.dataset.role, { sound: true })));
 $$('[data-start]').forEach(b => b.addEventListener('click', () => { document.dispatchEvent(new Event('pw:header-close')); openDetail('start'); }));
+$$('[data-prog-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.progCat;
+    $$('[data-prog-cat]').forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    $$('.prog-card').forEach(card => {
+      card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+    });
+  });
+});
+$$('[data-waitlist]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    lastTrigger = btn;
+    const name = btn.dataset.waitlist || 'this programme';
+    $('#dialogContent').innerHTML = `
+      <span class="eyebrow"><span class="dot"></span> Waitlist</span>
+      <h2>${escapeHTML(name)}</h2>
+      <p>Leave a note on our contact page to be notified when ${escapeHTML(name)} opens.</p>
+      <a class="pill green" href="/contact?topic=${encodeURIComponent(name)}">Join the waitlist →</a>
+    `;
+    $('#detail').showModal();
+  });
+});
 $('.dialog-close').onclick = () => $('#detail').close();
 $('#detail').addEventListener('close', () => lastTrigger?.focus());
 $('#detail').addEventListener('click', e => { if (e.target === $('#detail')) $('#detail').close(); });

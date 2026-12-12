@@ -368,59 +368,102 @@
     <!-- 04. Shared Around the World (Reusable GlobalLogoWall Component) -->
     <section class="glw-section" id="shared-around-world" aria-labelledby="netTitle" data-reveal></section>
 
-    <!-- 05. Currently Available Programs (Nexvyn-inspired asymmetric bento) -->
+    <!-- 05. Programmes -->
     <section class="band programs-section" id="available-programs" aria-labelledby="progTitle" data-reveal>
-      <div class="band-head">
-        <span class="eyebrow"><span class="dot"></span> Currently Available Programs</span>
-        <h2 id="progTitle">Focused tracks built for real technical leverage.</h2>
-        <p>Start with two flagship programs designed around production architecture, live trade-offs, and reviewed proof.</p>
-      </div>
-      <div class="prog-bento">
-        <article class="prog-card prog-primary" id="program-fde">
-          <div class="prog-copy">
-            <span class="prog-badge">FLAGSHIP TRACK · 01</span>
-            <h3>Forward Deployed Engineer</h3>
-            <p>Bridge customer constraints and production systems. Scope ambiguous workflows, ship rapid prototypes, and integrate resilient APIs under real SLA pressure.</p>
-            <ol class="prog-steps">
-              <li><span>01</span> Client Discovery &amp; Constraint Mapping</li>
-              <li><span>02</span> Rapid Prototyping &amp; Data Pipelines</li>
-              <li><span>03</span> Production Hardening &amp; Rollout</li>
-            </ol>
-            <a class="pill green" href="/career-paths/ai-engineer">Explore Forward Deployed Engineer →</a>
-          </div>
-          <div class="prog-art" aria-hidden="true">
-            <svg viewBox="0 0 280 220" fill="none">
-              <polygon points="140,30 230,82 140,134 50,82" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.4"/>
-              <polygon points="140,86 210,126 140,166 70,126" fill="#E6F4F0" stroke="#16856B" stroke-width="1.4"/>
-              <path d="M140 30 V166 M50 82 L70 126 M230 82 L210 126" stroke="#132B4F" stroke-width="1.2" stroke-dasharray="3 3"/>
-              <circle cx="140" cy="82" r="7" fill="#2652D5" stroke="#FAF9F5" stroke-width="2"/>
-              <circle cx="140" cy="126" r="6" fill="#E8A13A" stroke="#132B4F" stroke-width="1.5"/>
-            </svg>
-          </div>
+      <header class="section-intro">
+        <span class="eyebrow"><span class="dot"></span> Programmes</span>
+        <h2 id="progTitle">Pick a direction. Start building.</h2>
+        <div class="prog-filters" role="group" aria-label="Filter programmes by category">
+          <button type="button" class="filter-pill is-active" data-prog-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-prog-cat="Technology" aria-pressed="false">Technology</button>
+          <button type="button" class="filter-pill" data-prog-cat="Product &amp; Design" aria-pressed="false">Product &amp; Design</button>
+          <button type="button" class="filter-pill" data-prog-cat="Business" aria-pressed="false">Business</button>
+          <button type="button" class="filter-pill" data-prog-cat="Data &amp; Finance" aria-pressed="false">Data &amp; Finance</button>
+        </div>
+      </header>
+
+      <div class="prog-grid">
+        <article class="prog-card" id="program-fde" data-cat="Technology">
+          <span class="prog-cat">Technology</span>
+          <h3>Forward Deployed Engineer</h3>
+          <p class="prog-lead">Solve customer problems with technology.</p>
+          <p class="prog-who">For people who want to work closely with users and ship working solutions.</p>
+          <ul class="prog-outcomes">
+            <li>Understand a user's workflow and spot what is slowing them down</li>
+            <li>Build and test a working fix quickly</li>
+            <li>Hand over reliable tools that teams can use every day</li>
+          </ul>
+          <button type="button" class="outline" data-waitlist="Forward Deployed Engineer">Join the waitlist</button>
         </article>
 
-        <article class="prog-card prog-secondary" id="program-system-design">
-          <div class="prog-copy">
-            <span class="prog-badge teal">CORE ARCHITECTURE · 02</span>
-            <h3>System Design</h3>
-            <p>Reason from first principles about throughput, caching, queues, and failure modes before writing a line of infrastructure code.</p>
-            <ol class="prog-steps">
-              <li><span>01</span> Latency Budgets &amp; Bottleneck Profiling</li>
-              <li><span>02</span> Caching, Queues &amp; State Partitioning</li>
-              <li><span>03</span> Fault Tolerance &amp; Incident Recovery</li>
-            </ol>
-            <a class="pill dark" href="/skills">Explore System Design →</a>
-          </div>
-          <div class="prog-art" aria-hidden="true">
-            <svg viewBox="0 0 260 180" fill="none">
-              <rect x="28" y="34" width="64" height="36" rx="8" fill="#FFFFFF" stroke="#132B4F" stroke-width="1.4"/>
-              <rect x="168" y="34" width="64" height="36" rx="8" fill="#FFFFFF" stroke="#132B4F" stroke-width="1.4"/>
-              <rect x="98" y="112" width="64" height="36" rx="8" fill="#E6F4F0" stroke="#16856B" stroke-width="1.6"/>
-              <path d="M92 52 H168 M60 70 V130 H98 M200 70 V130 H162" stroke="#2652D5" stroke-width="1.5"/>
-              <circle cx="130" cy="52" r="5" fill="#E8A13A"/>
-            </svg>
-          </div>
+        <article class="prog-card" id="program-system-design" data-cat="Technology">
+          <span class="prog-cat">Technology</span>
+          <h3>System Design</h3>
+          <p class="prog-lead">Plan software that holds up as it grows.</p>
+          <p class="prog-who">For developers who want to design dependable software for large teams and products.</p>
+          <ul class="prog-outcomes">
+            <li>Spot where an app slows down as more people use it</li>
+            <li>Choose the right way to store and speed up data</li>
+            <li>Keep services working when parts of a system fail</li>
+          </ul>
+          <button type="button" class="outline" data-waitlist="System Design">Join the waitlist</button>
         </article>
+
+        <article class="prog-card" data-cat="Product &amp; Design">
+          <span class="prog-cat">Product &amp; Design</span>
+          <h3>Product Strategy &amp; Growth</h3>
+          <p class="prog-lead">Decide what to build, and why.</p>
+          <p class="prog-who">For aspiring product managers, designers and builders shaping user-facing products.</p>
+          <ul class="prog-outcomes">
+            <li>Turn customer interviews into clear product priorities</li>
+            <li>Test ideas with small, measurable experiments</li>
+            <li>Explain product trade-offs clearly to your team</li>
+          </ul>
+          <button type="button" class="outline" data-waitlist="Product Strategy &amp; Growth">Join the waitlist</button>
+        </article>
+
+        <article class="prog-card" data-cat="Business">
+          <span class="prog-cat">Business</span>
+          <h3>Technical Operations</h3>
+          <p class="prog-lead">Keep complex work running smoothly.</p>
+          <p class="prog-who">For coordinators and managers running projects across multiple teams.</p>
+          <ul class="prog-outcomes">
+            <li>Map processes so nothing falls through the cracks</li>
+            <li>Track delivery timelines and catch risks early</li>
+            <li>Improve team handoffs with simple, repeatable habits</li>
+          </ul>
+          <button type="button" class="outline" data-waitlist="Technical Operations">Join the waitlist</button>
+        </article>
+
+        <article class="prog-card" data-cat="Data &amp; Finance">
+          <span class="prog-cat">Data &amp; Finance</span>
+          <h3>Financial Analytics</h3>
+          <p class="prog-lead">Turn numbers into decisions.</p>
+          <p class="prog-who">For students and analysts who want to connect business metrics to strategy.</p>
+          <ul class="prog-outcomes">
+            <li>Build clean forecasts from real business assumptions</li>
+            <li>Spot cost and revenue drivers in a clear summary</li>
+            <li>Present financial recommendations anyone can follow</li>
+          </ul>
+          <button type="button" class="outline" data-waitlist="Financial Analytics">Join the waitlist</button>
+        </article>
+
+        <article class="prog-card" data-cat="Technology">
+          <span class="prog-cat">Technology</span>
+          <h3>Applied AI</h3>
+          <p class="prog-lead">Put AI to work on real problems.</p>
+          <p class="prog-who">For builders who want to turn AI tools into useful, trustworthy features.</p>
+          <ul class="prog-outcomes">
+            <li>Choose where AI helps and where simpler rules work better</li>
+            <li>Check AI outputs for accuracy before users see them</li>
+            <li>Build practical workflows that save people real time</li>
+          </ul>
+          <button type="button" class="outline" data-waitlist="Applied AI">Join the waitlist</button>
+        </article>
+      </div>
+
+      <div class="prog-foot">
+        <a class="text-cta" href="/ideas">Request a path <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
       </div>
     </section>
 
