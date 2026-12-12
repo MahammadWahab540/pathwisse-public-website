@@ -1,0 +1,33 @@
+.studio{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);line-height:1.5}
+.studio *{box-sizing:border-box}
+.s-skip{position:absolute;left:-9999px}.s-skip:focus{left:8px;top:8px;background:var(--panel);padding:8px;z-index:9}
+.s-head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--ink)}
+.s-head p{margin:0 auto 0 0;font-size:13px;color:var(--muted)}
+.s-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;padding:24px;max-width:1440px;margin:auto}
+.s-nav ul{list-style:none;padding:0;margin:0}.s-nav a{display:block;padding:8px 10px;border-radius:8px;font-size:14px;color:inherit;text-decoration:none}
+.s-nav a[aria-current]{background:var(--navy);color:var(--paper)}
+.s-main h1{font-size:28px;margin:0 0 12px;letter-spacing:-.04em}.s-main h2{font-size:20px;margin:32px 0 10px}
+.s-note{font-size:12px;color:var(--muted)}
+.s-toast{min-height:1.5em;font-weight:700;color:var(--teal)}.s-toast.bad{color:#A32015}
+.studio input:not([type=checkbox]),.studio select,.studio textarea{font:inherit;width:100%;border:1px solid #77849B;border-radius:8px;padding:9px 11px;background:var(--panel);color:var(--ink)}
+.s-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.s-bar>select{width:auto!important}
+.s-form{display:grid;gap:14px;margin:12px 0}.s-form>.pill{justify-self:start}
+.s-field{display:grid;gap:4px;min-width:0}.s-field label,.s-label{font-size:12px;font-weight:700;margin:0}
+.s-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.s-write{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.s-write>div{min-width:0}
+.studio .s-md{font:14px/1.6 var(--font-mono)}
+.s-tools{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.s-tools button{border:1px solid var(--line-strong);background:var(--panel);border-radius:6px;padding:4px 9px;font-size:12px;min-height:28px;cursor:pointer}.studio .s-tools select{width:auto;padding:3px 8px;font-size:12px}
+.studio .s-preview{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:16px;max-height:640px;overflow:auto;font-size:16px}
+.s-form details,.s-card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel)}.s-form details[open]{display:grid;gap:12px}.s-form summary,.s-card summary{cursor:pointer;font-weight:700}
+.s-checks{border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.s-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-block:1px solid var(--line);padding:10px 0}.s-flow p{margin:0 8px 0 0}.studio .s-flow input{width:auto}
+.s-sticky{position:sticky;bottom:0;background:var(--paper);padding:12px 0;border-top:1px solid var(--line)}
+.s-scroll{overflow-x:auto}.studio table{border-collapse:collapse;width:100%;font-size:14px}.studio th,.studio td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.s-status{font:12px var(--font-mono)}.s-status.published{color:#0F6B54}
+.studio code{font-size:12px;overflow-wrap:anywhere}.r-outbox pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:8px}
+.studio .text-link{border:0;background:none;cursor:pointer;color:var(--blue);text-decoration:underline;font:inherit;padding:2px 0}
+.studio .outline{border:1px solid var(--line-strong);border-radius:999px;background:var(--panel);padding:8px 14px;font-weight:650;font-size:13px;color:var(--ink);text-decoration:none;cursor:pointer}
+.studio .pill{display:inline-block;border:0;border-radius:999px;background:var(--blue);color:var(--blue-ink);padding:10px 18px;font:700 14px var(--font-sans);text-decoration:none;cursor:pointer}.studio .pill:disabled{opacity:.5}
+@media(max-width:1000px){.s-write{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.s-layout{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.s-nav ul{display:flex;overflow-x:auto}.s-nav a{white-space:nowrap}.s-two{grid-template-columns:minmax(0,1fr)}}
+.s-head a{color:var(--ink)}.s-head .r-wordmark{font-size:22px;font-weight:800;letter-spacing:-.05em;text-decoration:none}

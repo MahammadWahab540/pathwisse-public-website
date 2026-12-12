@@ -807,153 +807,196 @@ slaInterval = setInterval(() => {
   $('#slaTimer').textContent = `SLA ${m}:${s}`;
 }, 1000);
 
+$$('[data-comm-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.commCat;
+    $$('[data-comm-cat]').forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    $$('.collab-card').forEach(card => {
+      card.hidden = cat !== 'all' && card.dataset.commCat !== cat;
+    });
+    SoundEngine.playUiTick();
+  });
+});
+
 // 04. Initialize Reusable GlobalLogoWall
 const logoWallRoot = $('#shared-around-world');
 if (logoWallRoot && window.GlobalLogoWall) new window.GlobalLogoWall(logoWallRoot);
 
-// 06. Career Discovery Interactive Route Explorer
-const discoveryReads = [
-  "Start by understanding a customer's workflow and constraints.",
-  'Turn a hypothesis into a working prototype.',
-  'Connect services, data and workflows reliably.'
-];
-let discDirection = 0;
-function animateDiscovery() {
-  const vis = $('#discovery-visual');
-  if (!vis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  vis.classList.remove('playing');
-  void vis.offsetWidth;
-  vis.classList.add('playing');
-}
-function selectDirection(n, playSound = true) {
-  discDirection = n;
-  $$('#discovery-visual [data-choice]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.choice) === n)));
-  $$('#discovery-visual [data-route]').forEach(p => p.classList.toggle('selected', Number(p.dataset.route) === n));
-  $$('#discovery-visual [data-node]').forEach(p => p.classList.toggle('selected', Number(p.dataset.node) === n));
-  const out = $('#routeReadout');
-  if (out && discoveryReads[n]) out.textContent = discoveryReads[n];
-  animateDiscovery();
-  if (playSound) SoundEngine.playUiTick();
-}
-$$('#discovery-visual [data-choice]').forEach(b => b.addEventListener('click', () => selectDirection(Number(b.dataset.choice), true)));
-$$('#discovery-visual [data-node]').forEach(b => {
-  b.addEventListener('click', () => selectDirection(Number(b.dataset.node), true));
-  b.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectDirection(Number(b.dataset.node), true); }
-  });
-});
-$('#discReplay')?.addEventListener('click', () => { animateDiscovery(); SoundEngine.playUiTick(); });
-
-// 07. Personalised Learning Story Card
-const storyPaceData = {
-  total: 80,
-  steps: ['Discovery & scoping', 'Prototyping', 'Integration', 'Production readiness'],
-  efforts: [16, 24, 24, 16]
+// 06. Meet Pathwisse: Student & Professional Interactive Bands
+const partnerContent = {
+  student: {
+    band1Title: 'Learn through immersive practice, not passive lectures',
+    band1Desc: 'Work on authentic, real-world simulations. Face actual workplace challenges, make critical trade-offs, and receive code and design reviews without just watching videos.',
+    simEyebrow: 'SIMULATION · PRODUCT & ENGINEERING',
+    simTitle: 'System Bottleneck & API Gateway',
+    simOpts: ['Option A: Scale queue workers', 'Option B: Add edge caching'],
+    simReviewLabel: 'Mentor Review:',
+    simFeedback: [
+      'Queue workers help background throughput, but synchronous reads still hit origin latency.',
+      'Option B reduced latency by 42% — now optimize database writes.'
+    ],
+    simDefault: 1,
+    roadTitle: 'Personalized Roadmap',
+    roadTotal: 80,
+    roadDefault: 8,
+    milestones: [
+      '01 \u00A0Discovery & Scoping',
+      '02 \u00A0Prototyping & Live Data',
+      '03 \u00A0Production Deployment & Hardening'
+    ],
+    roadNote: 'Adjust weekly hours to update your timeline anytime.',
+    band2Title: 'Start at your level, with a plan that adapts to you',
+    band2Desc: 'Whether you are launching your career or pivoting roles, Pathwisse assesses your current capabilities and builds a flexible roadmap around your schedule.',
+    band3Title: 'Build credible proof of what you can actually do',
+    band3Desc: "Don't just collect attendance certificates. Document your reasoning, defend your design choices, and build a verified portfolio of real work reviewed by industry peers.",
+    proofTitle: 'Customer Integration & Multi-Region Sync',
+    proofSub: 'Verified Capability · Peer & Mentor Reviewed',
+    ev: [
+      'Problem definition & user constraints',
+      'Working prototype & architecture design',
+      'Trade-off analysis & performance validation'
+    ]
+  },
+  pro: {
+    band1Title: 'Sharpen architectural judgment on real production trade-offs',
+    band1Desc: 'Step into realistic incident and scaling scenarios. Evaluate latency, cost, and reliability trade-offs and get peer-level design feedback without sitting through beginner lectures.',
+    simEyebrow: 'SIMULATION · PRODUCTION SYSTEMS',
+    simTitle: 'Multi-Region Failover & Cache Stampede',
+    simOpts: ['Option A: Stale-while-revalidate + jitter', 'Option B: Increase DB read replicas'],
+    simReviewLabel: 'Peer Review:',
+    simFeedback: [
+      'Option A prevents synchronized cache expiry and shields origin databases during traffic spikes.',
+      'Extra read replicas add cost and lag without stopping concurrent cache misses.'
+    ],
+    simDefault: 0,
+    roadTitle: 'Adaptive Executive Plan',
+    roadTotal: 60,
+    roadDefault: 6,
+    milestones: [
+      '01 \u00A0Architecture & Bottleneck Audit',
+      '02 \u00A0Distributed State & Caching Lab',
+      '03 \u00A0Production Rollout & Review'
+    ],
+    roadNote: 'Adjust weekly hours to fit around full-time work.',
+    band2Title: 'Fit structured growth around a full-time schedule',
+    band2Desc: 'Skip what you already know. Pathwisse maps your existing experience and builds a focused plan around your weekly availability.',
+    band3Title: 'Turn shipped decisions into portable, reviewed proof',
+    band3Desc: 'Go beyond bullet points on a CV. Capture your architecture notes, trade-off memos, and reviewed deliverables in a portfolio built for technical and leadership conversations.',
+    proofTitle: 'High-Throughput Order & Webhook Pipeline',
+    proofSub: 'Verified Capability · Principal Peer Reviewed',
+    ev: [
+      'Latency budget & failure-mode analysis',
+      'Idempotent queue & retry implementation',
+      'Post-incident review & SLA validation'
+    ]
+  }
 };
-function updateStoryPace() {
-  const input = $('#storyPace');
-  if (!input) return;
-  const hours = Number(input.value);
-  $('#storyHours').textContent = `${hours} h/wk`;
-  $('#storyWeeks').textContent = `${Math.ceil(storyPaceData.total / hours)} weeks`;
-  const maxEffort = Math.max(...storyPaceData.efforts);
-  $('#storyPaceSteps').innerHTML = storyPaceData.steps.map((s, i) => `
-    <div class="story-step">
-      <span class="snum">0${i + 1}</span>
-      <div><span>${escapeHTML(s)}</span><div class="sbar"><i style="--p:${(storyPaceData.efforts[i] / maxEffort) * 100}%;--i:${i}"></i></div></div>
-      <small>${storyPaceData.efforts[i]} hrs</small>
-    </div>
-  `).join('');
-}
-$('#storyPace')?.addEventListener('input', () => { updateStoryPace(); SoundEngine.playUiTick(); });
-updateStoryPace();
 
-// 08. Job Simulations Story Sandbox
-const storySimLogs = [
-  'POST /sync → 502 Bad Gateway<br>Customer reports missing records.',
-  'Upstream request exceeds timeout.<br>Repeated retries overload the worker.',
-  'Test: queue accepts request; retry uses idempotency key.<br>Sample checks pass.',
-  'Resolved in this sandbox.<br>Document the cause and monitoring plan.'
-];
-const storySimReads = [
-  'First, inspect the available evidence before attempting a fix.',
-  'The logs suggest a timeout and retry problem. Test a bounded fix.',
-  'The sample checks pass. Record the change and resolve the simulated ticket.',
-  'You resolved the illustrative incident. Real changes require review and production checks.'
-];
-const storySimStatuses = ['Open', 'Investigating', 'Fix tested', 'Resolved'];
-function setStorySim(stage) {
-  $('#storySimLog').innerHTML = storySimLogs[stage];
-  $('#storySimStatus').textContent = storySimStatuses[stage];
-  $('#storySimReadout').textContent = storySimReads[stage];
-  $$('[data-story-sim]').forEach(b => {
-    const n = Number(b.dataset.storySim);
-    b.classList.toggle('active', n === stage);
-    b.disabled = n > stage + 1;
+let partnerMode = 'student';
+let partnerSimIdx = 1;
+
+function selectPartnerSim(idx) {
+  const c = partnerContent[partnerMode];
+  partnerSimIdx = idx;
+  $$('[data-psim-opt]').forEach(btn => {
+    const active = Number(btn.dataset.psimOpt) === idx;
+    btn.classList.toggle('is-selected', active);
+    btn.setAttribute('aria-checked', String(active));
+    const radio = btn.querySelector('.pcard-radio');
+    if (radio) radio.textContent = active ? '✓' : '';
+  });
+  if ($('#pSimReviewText')) $('#pSimReviewText').textContent = c.simFeedback[idx];
+  const nodeA = $('#pDiagNodeA');
+  const nodeB = $('#pDiagNodeB');
+  if (nodeA && nodeB) {
+    nodeA.setAttribute('fill', idx === 0 ? '#E6F4F0' : '#FAF9F5');
+    nodeA.setAttribute('stroke', idx === 0 ? '#16856B' : '#CBD5E1');
+    nodeB.setAttribute('fill', idx === 1 ? '#E6F4F0' : '#FAF9F5');
+    nodeB.setAttribute('stroke', idx === 1 ? '#16856B' : '#CBD5E1');
+  }
+}
+
+function updatePartnerPace() {
+  const slider = $('#partnerPace');
+  if (!slider) return;
+  const hrs = Number(slider.value);
+  const total = partnerContent[partnerMode].roadTotal;
+  if ($('#partnerHours')) $('#partnerHours').textContent = `${hrs} h/wk`;
+  if ($('#partnerWeeks')) $('#partnerWeeks').textContent = `${Math.ceil(total / hrs)} weeks`;
+}
+
+function updateEvidenceCounter() {
+  const checked = $$('#pEvidenceList .ev-check.is-checked').length;
+  if ($('#pProofCounter')) $('#pProofCounter').textContent = `${checked} / 3 evidence items documented`;
+}
+
+function setPartnerMode(mode) {
+  partnerMode = mode === 'pro' ? 'pro' : 'student';
+  const c = partnerContent[partnerMode];
+  $$('[data-partner-mode]').forEach(btn => {
+    const active = btn.dataset.partnerMode === partnerMode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  if ($('#pBand1Title')) $('#pBand1Title').textContent = c.band1Title;
+  if ($('#pBand1Desc')) $('#pBand1Desc').textContent = c.band1Desc;
+  if ($('#pSimEyebrow')) $('#pSimEyebrow').textContent = c.simEyebrow;
+  if ($('#pSimTitle')) $('#pSimTitle').textContent = c.simTitle;
+  if ($('#pSimOpt0')) $('#pSimOpt0').textContent = c.simOpts[0];
+  if ($('#pSimOpt1')) $('#pSimOpt1').textContent = c.simOpts[1];
+  if ($('#pSimReviewLabel')) $('#pSimReviewLabel').textContent = c.simReviewLabel;
+  selectPartnerSim(c.simDefault);
+
+  if ($('#pRoadTitle')) $('#pRoadTitle').textContent = c.roadTitle;
+  if ($('#partnerPace')) $('#partnerPace').value = String(c.roadDefault);
+  if ($('#pMs1')) $('#pMs1').textContent = c.milestones[0];
+  if ($('#pMs2')) $('#pMs2').textContent = c.milestones[1];
+  if ($('#pMs3')) $('#pMs3').textContent = c.milestones[2];
+  if ($('#pRoadNote')) $('#pRoadNote').textContent = c.roadNote;
+  updatePartnerPace();
+
+  if ($('#pBand2Title')) $('#pBand2Title').textContent = c.band2Title;
+  if ($('#pBand2Desc')) $('#pBand2Desc').textContent = c.band2Desc;
+  if ($('#pBand3Title')) $('#pBand3Title').textContent = c.band3Title;
+  if ($('#pBand3Desc')) $('#pBand3Desc').textContent = c.band3Desc;
+  if ($('#pProofTitle')) $('#pProofTitle').textContent = c.proofTitle;
+  if ($('#pProofSub')) $('#pProofSub').innerHTML = `<span class="pcard-vdot">✓</span> ${escapeHTML(c.proofSub)}`;
+  c.ev.forEach((txt, i) => {
+    const el = $('#pEv' + i);
+    if (el) el.textContent = txt;
   });
 }
-$$('[data-story-sim]').forEach(b => b.addEventListener('click', () => {
-  setStorySim(Number(b.dataset.storySim));
-  SoundEngine.playUiTick();
-}));
 
-// 09. Real-World Projects Architecture Workbench
-let storyArchOn = false;
-$('#storyArchBtn')?.addEventListener('click', () => {
-  storyArchOn = !storyArchOn;
-  $('#storyArchBtn').setAttribute('aria-pressed', String(storyArchOn));
-  $('#storySystemB')?.classList.toggle('on', storyArchOn);
-  $('#storySystemBLabel').textContent = storyArchOn ? 'Queue' : 'Worker';
-  $('#storySystemBState').textContent = storyArchOn ? 'Async' : 'Direct';
-  $('#storyLatency').textContent = storyArchOn ? '45 ms' : '240 ms';
-  $('#storyLoad').textContent = storyArchOn ? '0/s' : '100/s';
-  $('#storyProjReadout').textContent = storyArchOn
-    ? 'A queue acknowledges work quickly and moves writes to the background; total write volume is not necessarily reduced.'
-    : 'A synchronous worker waits for the database. Explore an alternative. Values are simplified assumptions.';
-  SoundEngine.playUiTick();
-});
-
-// 10. Real-Time Mentorship Feedback Exchange
-const storyMentorReplies = [
-  'Think about an identifier that remains the same across every retry.',
-  'Use an idempotency key and enforce uniqueness at the write boundary. Test duplicate delivery.'
-];
-$$('[data-story-mentor]').forEach(b => b.addEventListener('click', () => {
-  const idx = Number(b.dataset.storyMentor);
-  $$('[data-story-mentor]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  $('#storyMentorMsg').textContent = storyMentorReplies[idx];
-  SoundEngine.playUiTick();
-}));
-
-// 11. Capability Verification Evidence Builder
-let storyEvidenceCount = 0;
-$('#storyAddEvidence')?.addEventListener('click', () => {
-  storyEvidenceCount = (storyEvidenceCount + 1) % 4;
-  $$('[data-proof-row]').forEach(row => {
-    const idx = Number(row.dataset.proofRow);
-    const done = idx < storyEvidenceCount;
-    row.classList.toggle('done', done);
-    row.querySelector('.proof-check').textContent = done ? '✓' : String(idx + 1);
-    row.querySelector('small').textContent = done ? 'Attached' : 'Missing';
+$$('[data-partner-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setPartnerMode(btn.dataset.partnerMode);
+    SoundEngine.playUiTick();
   });
-  $('#storyProofStatus').textContent = `${storyEvidenceCount} / 3 complete`;
-  $('#storyProofStatus').classList.toggle('complete', storyEvidenceCount === 3);
-  $('#storyProofReadout').textContent = storyEvidenceCount === 3
-    ? 'Sample submission complete — ready for independent rubric review. No certificate is awarded here.'
-    : 'An evidence record still requires independent review. No certificate is awarded here.';
+});
+$$('[data-psim-opt]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectPartnerSim(Number(btn.dataset.psimOpt));
+    SoundEngine.playUiTick();
+  });
+});
+$('#partnerPace')?.addEventListener('input', () => {
+  updatePartnerPace();
   SoundEngine.playUiTick();
 });
-
-// Replay buttons on story visual cards
-$$('[data-replay]').forEach(btn => btn.addEventListener('click', () => {
-  const vis = $('#' + btn.dataset.replay);
-  if (!vis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (btn.dataset.replay === 'sim-visual') setStorySim(0);
-  vis.classList.remove('playing');
-  void vis.offsetWidth;
-  vis.classList.add('playing');
-  SoundEngine.playUiTick();
-}));
+$$('#pEvidenceList .ev-check').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const next = !btn.classList.contains('is-checked');
+    btn.classList.toggle('is-checked', next);
+    btn.setAttribute('aria-pressed', String(next));
+    updateEvidenceCounter();
+    SoundEngine.playUiTick();
+  });
+});
+setPartnerMode('student');
 
 // Subtle Scroll Reveal (respects reduced-motion)
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {

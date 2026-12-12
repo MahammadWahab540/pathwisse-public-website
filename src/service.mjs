@@ -1,6 +1,7 @@
 import { sections, searchCatalog } from './catalog.mjs';
 import { renderPage, sitemap } from './render.mjs';
 import { queryContent, insertInquiry, insertWaitlist, pingDatabase } from './db.mjs';
+import { experienceResponse } from './experience/index.mjs';
 
 const json = (value, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
 const html = (value, status = 200) =>
@@ -257,6 +258,11 @@ async function route(req, env, asset, u, p) {
     return json({ received: true, programme: b.programme }, 201);
   }
 
+  if (p.startsWith('/api/resources') || p.startsWith('/resources')) {
+    const x = await experienceResponse(req, sitemap);
+    if (x) return x;
+  }
+
   if (!read) return json({ error: 'Method not allowed' }, 405);
 
   if (p.startsWith('/api/public/')) {
@@ -315,8 +321,12 @@ async function route(req, env, asset, u, p) {
   }
 
   if (p === '/') return asset('/index.html');
+  {
+    const x = await experienceResponse(req, sitemap);
+    if (x) return x;
+  }
   if (
-    /^\/(?:tokens\.css|header\.css|home\.css|site\.css|header\.js|home\.js|global-logo-wall\.js|microfrontend\.js|site\.js|favicon\.ico|favicon\.svg|(?:brand|logos)\/[a-z0-9-]+\.svg)$/.test(
+    /^\/(?:tokens\.css|header\.css|home\.css|site\.css|header\.js|home\.js|global-logo-wall\.js|microfrontend\.js|site\.js|pricing\.css|pricing\.js|work\.css|work\.js|resources\.css|resources\.js|studio\.css|studio\.js|favicon\.ico|favicon\.svg|(?:brand|logos)\/[a-z0-9-]+\.svg|resources\/art\/[a-z]+\.svg|resources\/og\/[a-z-]+\.png)$/.test(
       p,
     )
   ) {

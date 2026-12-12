@@ -1,6 +1,6 @@
 # Pathwisse sitemap
 
-All 39 requested route patterns are present: 33 top-level pages including homepage and 6 slug templates. The generated site has 69 concrete routes. The canonical registry is src/catalog.mjs.
+All 39 requested route patterns are present: 33 top-level pages including homepage and 6 slug templates. The generated site has 120 concrete routes (the original 69 plus Experience, Pricing checkout, company brief and the Resources publication). The canonical registry is src/catalog.mjs.
 
 | Route | Purpose | Template |
 |---|---|---|
