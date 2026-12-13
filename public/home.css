@@ -321,14 +321,11 @@ a.collab-name:hover{color:var(--blue);text-decoration:underline;text-underline-o
 .comm-join a{font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 .comm-join a:hover{color:var(--blue)}
 
-/* 04. GlobalLogoWall — Open Canvas Three-Row Ecosystem */
-.glw-section{width:100%;max-width:100%;margin:84px auto 0;padding:12px 0 8px;overflow:hidden}
-.glw-head{max-width:660px;margin:0 auto 36px;padding:0 24px;text-align:center}
-.glw-heading{font:600 12px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.glw-sub{font-size:16px;line-height:1.6;color:var(--navy);margin:0 0 6px;font-weight:500}
-.glw-note{font-size:12px;color:var(--muted);margin:0}
-
-.glw-rows{display:grid;gap:26px}
+/* 04. GlobalLogoWall — One-Liner Moving Logo Strip */
+.glw-section{width:min(1120px,calc(100% - 48px));margin:32px auto 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.glw-oneliner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.glw-oneliner-label{font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.glw-oneliner-track{min-width:0;overflow:hidden}
 .glw-row{position:relative;width:100%}
 .glw-static{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 48px;max-width:var(--container-max);margin:0 auto;padding:4px 24px}
 
@@ -611,6 +608,8 @@ a.collab-name:hover{color:var(--blue);text-decoration:underline;text-underline-o
   .prog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .partner-row,.partner-row.reverse,.faq-layout,.final-cta-grid{grid-template-columns:1fr;gap:28px}
   .faq-intro{position:static}
+  .glw-oneliner{grid-template-columns:1fr;gap:12px}
+  .glw-oneliner-label{white-space:normal}
   .glw-static{gap:18px 32px}
   .app-grid{grid-template-columns:1fr}
   .browser-stage{min-height:auto}

@@ -74,24 +74,20 @@
     }
 
     render() {
-      const { heading, subtitle, disclaimer, rows } = this.config;
-      const rowsHtml = rows.map(row => {
-        const itemsHtml = row.items.map(i => this.renderItem(i)).join('');
-        if (row.mode === 'static' || this.reduced) {
-          return `<div class="glw-row glw-static" role="region" aria-label="${this.esc(row.label)}">${itemsHtml}</div>`;
-        }
-        return `<div class="glw-row glw-marquee" data-dir="${row.mode}" role="region" aria-label="${this.esc(row.label)}">
-          <div class="glw-track">${itemsHtml}<span class="glw-dup" aria-hidden="true">${itemsHtml}</span></div>
-        </div>`;
-      }).join('');
+      const { rows } = this.config;
+      const allItems = rows.flatMap(r => r.items);
+      const itemsHtml = allItems.map(i => this.renderItem(i)).join('');
+      const rowHtml = this.reduced
+        ? `<div class="glw-row glw-static" role="region" aria-label="Global community ecosystems">${itemsHtml}</div>`
+        : `<div class="glw-row glw-marquee" data-dir="rtl" role="region" aria-label="Global community ecosystems">
+            <div class="glw-track">${itemsHtml}<span class="glw-dup" aria-hidden="true">${itemsHtml}</span></div>
+          </div>`;
 
       this.root.innerHTML = `
-        <div class="glw-head">
-          <h2 id="netTitle" class="glw-heading">${this.esc(heading)}</h2>
-          <p class="glw-sub">${this.esc(subtitle)}</p>
-          <p class="glw-note">${this.esc(disclaimer)}</p>
+        <div class="glw-oneliner">
+          <span id="netTitle" class="glw-oneliner-label">Global community across ecosystems:</span>
+          <div class="glw-oneliner-track">${rowHtml}</div>
         </div>
-        <div class="glw-rows">${rowsHtml}</div>
       `;
     }
 
