@@ -44,21 +44,20 @@
   return;
  }
  const isLocal=location.hostname==='localhost';
- const appOrigin=isLocal?'http://localhost:5173':'https://app.pathwisse.com';
- const apiOrigin=isLocal?'http://localhost:5173':'https://app.pathwisse.com';
+ const isAmplifyPreview=location.hostname.endsWith('.amplifyapp.com');
+ const appOrigin=isLocal?'http://localhost:5173':isAmplifyPreview?'https://pathwisse-app.gmdwahab.workers.dev':'https://app.pathwisse.com';
+ const apiOrigin=appOrigin;
 
  const actions=header.querySelector('.actions');
  const defaultAuthEls=actions?[...actions.querySelectorAll('.login,.header-start')]:[];
- if(isLocal){
-  header.querySelectorAll('a[href="/login"]').forEach(a=>{a.href=`${appOrigin}/auth/login`;});
-  header.querySelectorAll('a[href="/signup"]').forEach(a=>{a.href=`${appOrigin}/auth/signup`;});
-  const startBtn=header.querySelector('[data-start]');
-  if(startBtn){
-   startBtn.addEventListener('click',e=>{
-    e.stopImmediatePropagation();
-    location.assign(`${appOrigin}/auth/signup`);
-   },true);
-  }
+ header.querySelectorAll('a[href="/login"]').forEach(a=>{a.href=`${appOrigin}/auth/login`;});
+ header.querySelectorAll('a[href="/signup"]').forEach(a=>{a.href=`${appOrigin}/auth/signup`;});
+ const startBtn=header.querySelector('[data-start]');
+ if(startBtn){
+  startBtn.addEventListener('click',e=>{
+   e.stopImmediatePropagation();
+   location.assign(`${appOrigin}/auth/signup`);
+  },true);
  }
 
  function showLoggedOut(){

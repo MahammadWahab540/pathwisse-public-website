@@ -143,7 +143,7 @@ export async function handle(request, env, asset) {
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   h.set(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://app.pathwisse.com http://localhost:5173 http://127.0.0.1:4000; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://app.pathwisse.com https://pathwisse-app.gmdwahab.workers.dev http://localhost:5173 http://127.0.0.1:4000; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
   );
   return new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers: h });
 }
