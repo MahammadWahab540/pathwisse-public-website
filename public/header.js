@@ -45,7 +45,7 @@
  }
  const isLocal=location.hostname==='localhost';
  const isAmplifyPreview=location.hostname.endsWith('.amplifyapp.com');
- const appOrigin=isLocal?'http://localhost:5173':isAmplifyPreview?'https://pathwisse-app.gmdwahab.workers.dev':'https://app.pathwisse.com';
+ const appOrigin=isLocal?'http://localhost:5173':isAmplifyPreview?'https://pathwisse-app.sudulaguntavishnufrom.workers.dev':'https://app.pathwisse.com';
  const apiOrigin=appOrigin;
 
  const actions=header.querySelector('.actions');
