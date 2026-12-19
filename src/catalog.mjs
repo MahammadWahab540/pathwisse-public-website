@@ -78,5 +78,5 @@ export const sections={
  'career-discovery':['Career discovery','What kind of work energises you?','Compare your interests with sample career directions. This is a heuristic, not a psychometric assessment.']
 };
 export const dynamic=['career-paths','roadmaps','skills','job-simulations','projects','labs','blog'];
-export const routes=[...new Set(['/',...Object.keys(sections).map(k=>'/'+k),...dynamic.flatMap(k=>sections[k][3].map(x=>`/${k}/${x.slug}`)),'/pricing/checkout','/experience/companies',...resourceRoutes()])];
+export const routes=[...new Set(['/',...Object.keys(sections).filter(k=>k!=='login').map(k=>'/'+k),...dynamic.flatMap(k=>sections[k][3].map(x=>`/${k}/${x.slug}`)),'/pricing/checkout','/experience/companies',...resourceRoutes()])];
 export function searchCatalog(type,q='',category='',page=1,limit=9){const list=Object.hasOwn(sections,type)?sections[type][3]||[]:[];const query=q.trim().toLowerCase();const matched=list.filter(x=>(!query||`${x.title} ${x.description} ${x.domain||''}`.toLowerCase().includes(query))&&(!category||(x.domain||x.category||x.status)===category));return {items:matched.slice((page-1)*limit,page*limit),total:matched.length,page,limit};}

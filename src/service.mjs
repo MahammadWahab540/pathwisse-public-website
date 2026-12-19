@@ -2,6 +2,7 @@ import { sections, searchCatalog } from './catalog.mjs';
 import { renderPage, sitemap } from './render.mjs';
 import { queryContent, insertInquiry, insertWaitlist, pingDatabase } from './db.mjs';
 import { experienceResponse } from './experience/index.mjs';
+import { isAmplifyConfigured, fetchPublishedFromAmplify } from './amplify-client.mjs';
 
 const json = (value, status = 200) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
 const html = (value, status = 200) =>
@@ -12,7 +13,7 @@ const safeInt = (s, d, min, max) => {
   return Number.isInteger(n) && n >= min && n <= max ? n : null;
 };
 const validSlug = s => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length <= 100;
-const apiOrigin = 'https://app.pathwisse.com';
+const apiOrigin = process.env.PLATFORM_API_ORIGIN?.trim().replace(/\/+$/, '') || 'https://app.pathwisse.com';
 const dbHeaders = env => ({
   apikey: env.SUPABASE_PUBLISHABLE_KEY,
   Authorization: 'Bearer ' + env.SUPABASE_PUBLISHABLE_KEY,
@@ -108,6 +109,10 @@ const PROGRAMMES = [
 ];
 
 async function cms(env, type) {
+  if (isAmplifyConfigured(env) && ['skills', 'career-paths', 'resources', 'blog'].includes(type)) {
+    const items = await fetchPublishedFromAmplify(type, env);
+    if (items !== null) return items;
+  }
   if (env.DATABASE_URL) {
     return await queryContent(env.DATABASE_URL, type);
   }
@@ -267,6 +272,13 @@ async function route(req, env, asset, u, p) {
 
   if (p.startsWith('/api/public/')) {
     const parts = p.split('/').filter(Boolean);
+    if (parts[2] === 'amplify' && parts[3] === 'status' && parts.length === 4) {
+      return json({
+        configured: isAmplifyConfigured(env),
+        provider: 'aws-amplify-gen2',
+        models: ['CareerPath', 'Skill', 'Resource', 'BlogPost'],
+      });
+    }
     if (parts[2] === 'programmes' && parts.length === 3) {
       const cat = u.searchParams.get('category') || '';
       const items = cat ? PROGRAMMES.filter(item => item.category === cat) : PROGRAMMES;
@@ -279,10 +291,27 @@ async function route(req, env, asset, u, p) {
           version: '0.1.0',
           mode: 'microfrontend',
           entry: '/microfrontend.js',
+          platformOrigin: env.PLATFORM_API_ORIGIN?.trim().replace(/\/+$/, '') || apiOrigin,
+          v2ManifestEndpoint: '/api/public/platform/mfe/manifest.json',
           components: {
             'pathwisse-logo-wall': { tag: 'pathwisse-logo-wall', script: '/microfrontend.js', styles: ['/tokens.css', '/home.css'] },
           },
           routes: ['/', '/career-paths', '/skills', '/job-simulations', '/projects', '/labs', '/community', '/pricing'],
+          attribution: {
+            cookie: 'pw_attr',
+            version: 1,
+            script: '/attribution.js',
+            scope: '.pathwisse.com',
+            maxAgeSeconds: 7776000,
+            sameSite: 'Lax',
+          },
+          billing: {
+            origin: 'https://billing.pathwisse.com',
+            checkoutEndpoint: '/api/checkout/session',
+            verifyEndpoint: '/api/checkout/verify',
+            webhookEndpoint: '/api/webhooks/razorpay',
+            provider: 'razorpay',
+          },
         },
         { headers: { 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' } },
       );
@@ -308,8 +337,10 @@ async function route(req, env, asset, u, p) {
         target = id ? `/api/v1/catalog/${type}/${id}` : `/api/v1/catalog?type=${type}`;
       }
       if (kind === 'roadmap' && type && validSlug(type) && parts.length === 5) target = `/api/roadmaps/${type}/overview`;
+      if (kind === 'mfe' && type === 'manifest.json' && parts.length === 5) target = `/api/v1/mfe/manifest.json`;
       if (!target) return json({ error: 'Unknown platform resource' }, 404);
-      const upstream = await fetch(new URL(target, apiOrigin), {
+      const upstreamBase = env.PLATFORM_API_ORIGIN?.trim().replace(/\/+$/, '') || apiOrigin;
+      const upstream = await fetch(new URL(target, upstreamBase), {
         headers: { Accept: 'application/json' },
         redirect: 'error',
         signal: AbortSignal.timeout(7000),
@@ -321,12 +352,16 @@ async function route(req, env, asset, u, p) {
   }
 
   if (p === '/') return asset('/index.html');
+  if (p === '/login') {
+    const targetApp = env.PLATFORM_APP_ORIGIN?.trim().replace(/\/+$/, '') || process.env.PLATFORM_APP_ORIGIN?.trim().replace(/\/+$/, '') || 'https://app.pathwisse.com';
+    return new Response(null, { status: 302, headers: { Location: `${targetApp}/auth/login`, 'Cache-Control': 'no-store' } });
+  }
   {
     const x = await experienceResponse(req, sitemap);
     if (x) return x;
   }
   if (
-    /^\/(?:tokens\.css|header\.css|home\.css|site\.css|header\.js|home\.js|global-logo-wall\.js|microfrontend\.js|site\.js|pricing\.css|pricing\.js|work\.css|work\.js|resources\.css|resources\.js|studio\.css|studio\.js|favicon\.ico|favicon\.svg|(?:brand|logos)\/[a-z0-9-]+\.svg|resources\/art\/[a-z]+\.svg|resources\/og\/[a-z-]+\.png)$/.test(
+    /^\/(?:tokens\.css|fonts\.css|stitch\.css|buttons\.css|tailwind-config\.js|header\.css|home\.css|site\.css|header\.js|home\.js|global-logo-wall\.js|microfrontend\.js|attribution\.js|site\.js|pricing\.css|pricing\.js|work\.css|work\.js|resources\.css|resources\.js|studio\.css|studio\.js|favicon\.ico|favicon\.svg|(?:brand|logos)\/[a-z0-9-]+\.svg|fonts\/[a-z0-9-]+\.woff2|images\/[a-z0-9_-]+\.(?:jpg|jpeg|png|webp|svg)|resources\/art\/[a-z]+\.svg|resources\/og\/[a-z-]+\.png)$/.test(
       p,
     )
   ) {

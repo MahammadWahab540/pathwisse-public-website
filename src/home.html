@@ -1,926 +1,1037 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FAF9F5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!--META-->
-<title>Pathwisse — Find your career path</title>
-<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/header.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--META-->
+  <title>Pathwisse — Choose Your Engineering Roadmap</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/stitch.css">
+  <link rel="stylesheet" href="/header.css">
+  <link rel="stylesheet" href="/buttons.css">
+  <script src="/header.js" defer></script>
+  <script src="/attribution.js" defer></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+    /* Mega menu motion: 250ms cubic-bezier(0.22, 1, 0.36, 1) */
+    .mega-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mega-backdrop[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mega-panel {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mega-panel[data-open="true"] {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .mega-pane {
+      animation: megaPaneFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes megaPaneFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mega-backdrop,
+      .mega-panel,
+      .mega-pane,
+      [data-chevron] {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+    .footer{border-top:1px solid #E6E3DA;background:#FFFFFF;margin-top:0}
+    .footer-inner{max-width:1190px;margin:auto;padding:40px 28px;display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:24px}
+    .footer h3{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:#55565E;margin-bottom:8px}
+    .footer a{display:block;font-size:13px;padding:4px 0;color:#222226}
+    .footer a:hover{text-decoration:underline;color:#1B57F0}
+    .footer .brand{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:700;color:#16386B}
+    .footer .brand-accent{color:#1B57F0}
+    .footer p{font-size:13px;color:#55565E;margin-top:8px}
+    @media(max-width:850px){.footer-inner{grid-template-columns:repeat(2,1fr)}}
+  </style>
 </head>
-<body>
-<!--HEADER-->
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
 
-<main id="main">
-  <section class="hero" aria-labelledby="headline">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span> Building human infrastructure</span>
-        <!-- Accessible headline with interactive glyph-to-icon trail on anchor phrases -->
-        <h1 id="headline" aria-label="Find your career path. Build what comes next.">
-          <span aria-hidden="true">Find your </span><span class="glyph-phrase" data-glyph-theme="discovery" aria-hidden="true">career path.</span><br>
-          <span class="second"><span aria-hidden="true">Build what </span><span class="glyph-phrase" data-glyph-theme="building" aria-hidden="true">comes next.</span></span>
-        </h1>
-        <p>Discover the right role, learn by doing, and build solutions for the companies building tomorrow.</p>
-        <div class="hero-ctas">
-          <button class="pill green" data-start>Start for free <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
-          <a class="text-cta" id="explore" href="/career-paths">Explore career paths <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
-        </div>
-      </div>
+    <!--HEADER-->
 
-      <div class="hero-stage" aria-label="The Architecture of Human Potential">
-        <div class="arch-header">
-          <span class="arch-title">The Architecture of Human Potential</span>
-        </div>
+    <main class="flex-1">
 
-        <svg class="arch-svg" id="potentialArch" data-stage="1" viewBox="0 0 640 460" fill="none" role="img" aria-labelledby="archTitleId">
-          <title id="archTitleId">The Architecture of Human Potential — five stages from potential to transformation</title>
-
-          <!-- STAGE 01 · POTENTIAL: Isometric datum grid, foundation plinth & persistent central entity -->
-          <g class="arch-layer arch-s1">
-            <!-- Subtle isometric ground datum -->
-            <g class="arch-datum" stroke="#D6E0F0" stroke-width="1" stroke-dasharray="3 5">
-              <path d="M120 270 L320 154 L520 270 L320 386 Z"/>
-              <path d="M220 212 L420 328 M420 212 L220 328"/>
-            </g>
-            <!-- Stepped isometric foundation plinth -->
-            <polygon class="arch-plane-soft" points="320,248 378,281 320,314 262,281" fill="#EDF3FF" stroke="#B8C8E4" stroke-width="1.2"/>
-            <polygon points="262,281 320,314 320,326 262,293" fill="#E2ECFF" stroke="#B8C8E4" stroke-width="1"/>
-            <polygon points="378,281 320,314 320,326 378,293" fill="#D6E0F0" stroke="#B8C8E4" stroke-width="1"/>
-            <!-- Persistent Central Human Entity (faceted architectural column + core) -->
-            <g class="arch-entity">
-              <polygon points="320,186 338,196 338,274 320,284" fill="#2957DC" opacity="0.92"/>
-              <polygon points="320,186 302,196 302,274 320,284" fill="#133263"/>
-              <polygon points="320,176 338,186 320,196 302,186" fill="#4B76F0"/>
-              <!-- Subtle human head/beacon proportion -->
-              <circle class="arch-beacon-ring" cx="320" cy="162" r="14" stroke="#2957DC" stroke-width="1.2" opacity="0.4"/>
-              <circle class="arch-beacon" cx="320" cy="162" r="5.5" fill="#2957DC" stroke="#FAFCFE" stroke-width="1.5"/>
-            </g>
-          </g>
-
-          <!-- STAGE 02 · DISCOVERY: Branching isometric pathways & emerging destination pads -->
-          <g class="arch-layer arch-s2">
-            <!-- Three branching isometric axes from central plinth -->
-            <path class="arch-path-draw" d="M262 248 L148 182" stroke="#2957DC" stroke-width="1.6" stroke-linecap="round"/>
-            <path class="arch-path-draw" d="M378 248 L492 182" stroke="#2957DC" stroke-width="1.6" stroke-linecap="round"/>
-            <path class="arch-path-draw" d="M378 308 L492 374" stroke="#2957DC" stroke-width="1.6" stroke-linecap="round"/>
-            <!-- North-West Destination Pad -->
-            <g class="arch-pad">
-              <polygon points="148,158 192,183 148,208 104,183" fill="#EDF3FF" stroke="#2957DC" stroke-width="1.2"/>
-              <circle cx="148" cy="183" r="3.5" fill="#2957DC"/>
-            </g>
-            <!-- North-East Destination Pad -->
-            <g class="arch-pad">
-              <polygon points="492,158 536,183 492,208 448,183" fill="#EDF3FF" stroke="#2957DC" stroke-width="1.2"/>
-              <circle cx="492" cy="183" r="3.5" fill="#2957DC"/>
-            </g>
-            <!-- South-East Destination Pad -->
-            <g class="arch-pad">
-              <polygon points="492,350 536,375 492,400 448,375" fill="#EDF3FF" stroke="#2957DC" stroke-width="1.2"/>
-              <circle cx="492" cy="375" r="3.5" fill="#2957DC"/>
-            </g>
-          </g>
-
-          <!-- STAGE 03 · DEVELOPMENT: Structural layers, scaffolding & capability rings assemble -->
-          <g class="arch-layer arch-s3">
-            <!-- Lower structural collar -->
-            <polygon points="320,224 366,250 320,276 274,250" fill="#EDF3FF" fill-opacity="0.55" stroke="#133263" stroke-width="1.2"/>
-            <!-- Upper capability tier -->
-            <polygon points="320,198 358,220 320,242 282,220" fill="#EDF3FF" fill-opacity="0.45" stroke="#2957DC" stroke-width="1.3"/>
-            <!-- Vertical structural ribs -->
-            <g stroke="#133263" stroke-width="1.1" opacity="0.75">
-              <path d="M274 250 V281 M366 250 V281 M282 220 V250 M358 220 V250"/>
-            </g>
-            <!-- Scaffolding wireframe frame -->
-            <polygon points="320,170 348,186 320,202 292,186" fill="none" stroke="#B8C8E4" stroke-width="1" stroke-dasharray="3 3"/>
-          </g>
-
-          <!-- STAGE 04 · EXPERIENCE: Functional bridges, trusses, pavilions & travelling pulses -->
-          <g class="arch-layer arch-s4">
-            <!-- Functional bridge decks & trusses -->
-            <g stroke="#133263" stroke-width="1.2">
-              <polygon points="274,250 262,257 148,191 160,184" fill="#EDF3FF" fill-opacity="0.7"/>
-              <polygon points="366,250 378,257 492,191 480,184" fill="#EDF3FF" fill-opacity="0.7"/>
-              <polygon points="366,301 378,308 492,374 480,367" fill="#EDF3FF" fill-opacity="0.7"/>
-            </g>
-            <!-- Destination collaborative pavilions -->
-            <g stroke="#133263" stroke-width="1.2" fill="#FAFCFE" fill-opacity="0.85">
-              <polygon points="148,128 176,144 148,160 120,144"/>
-              <path d="M120 144 V178 M176 144 V178 M148 160 V194"/>
-              <polygon points="492,128 520,144 492,160 464,144"/>
-              <path d="M464 144 V178 M520 144 V178 M492 160 V194"/>
-              <polygon points="492,320 520,336 492,352 464,336"/>
-              <path d="M464 336 V370 M520 336 V370 M492 352 V386"/>
-            </g>
-            <!-- Travelling effort/application pulses -->
-            <path class="arch-pulse-line" d="M268 253 L154 187" stroke="#2957DC" stroke-width="2" stroke-dasharray="6 14"/>
-            <path class="arch-pulse-line" d="M372 253 L486 187" stroke="#2957DC" stroke-width="2" stroke-dasharray="6 14"/>
-            <path class="arch-pulse-line" d="M372 304 L486 370" stroke="#2957DC" stroke-width="2" stroke-dasharray="6 14"/>
-          </g>
-
-          <!-- STAGE 05 · TRANSFORMATION: Completed ecosystem, outer ring & illuminated opportunity beacons -->
-          <g class="arch-layer arch-s5">
-            <!-- Outer isometric ecosystem horizon -->
-            <ellipse cx="320" cy="272" rx="260" ry="150" stroke="#B8C8E4" stroke-width="1" stroke-dasharray="4 6"/>
-            <!-- South-West Opportunity Anchor completing the ecosystem -->
-            <path d="M262 308 L148 374" stroke="#2957DC" stroke-width="1.4" stroke-dasharray="3 3"/>
-            <polygon points="148,350 192,375 148,400 104,375" fill="#FFF4E5" stroke="#FEA63F" stroke-width="1.3"/>
-            <!-- Crown beacon & milestone nodes illuminated in Warm Amber -->
-            <circle class="arch-amber-pulse" cx="320" cy="162" r="6" fill="#FEA63F" stroke="#133263" stroke-width="1.5"/>
-            <circle cx="148" cy="144" r="4" fill="#FEA63F" stroke="#133263" stroke-width="1.2"/>
-            <circle cx="492" cy="144" r="4" fill="#FEA63F" stroke="#133263" stroke-width="1.2"/>
-            <circle cx="492" cy="336" r="4" fill="#FEA63F" stroke="#133263" stroke-width="1.2"/>
-            <circle cx="148" cy="375" r="4" fill="#FEA63F" stroke="#133263" stroke-width="1.2"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-    <!-- ======================================================================
-         Interactive 4-Tab Browser Product Showcase
-         ====================================================================== -->
-    <section class="showcase-section" id="workspace-showcase" aria-label="Interactive product showcase">
-      <div class="showcase-head">
-        <span class="eyebrow"><span class="dot"></span> Inside the Pathwisse Workspace · Interactive preview</span>
-        <h2>Experience how real capability is built.</h2>
-        <p>Switch roles or explore all four tabs below—tune your learning pace with the tactile fader, handle a sample stakeholder simulation, run a rubric review, and explore sample peer teardowns.</p>
-      </div>
-
-      <div class="browser">
-        <!-- Connected Browser Tab Strip -->
-        <div class="browser-tabs">
-          <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="tablist" role="tablist" aria-label="Product workspace features">
-            <button class="btab" role="tab" id="tab-learn" aria-selected="true" aria-controls="panel-learn" data-tab="learn">
-              <span class="t-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-              Personalised Learning
-            </button>
-            <button class="btab" role="tab" id="tab-sim" aria-selected="false" aria-controls="panel-sim" data-tab="sim" tabindex="-1">
-              <span class="t-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-              Job Simulations
-            </button>
-            <button class="btab" role="tab" id="tab-proj" aria-selected="false" aria-controls="panel-proj" data-tab="proj" tabindex="-1">
-              <span class="t-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
-              Real-World Projects
-            </button>
-            <button class="btab" role="tab" id="tab-comm" aria-selected="false" aria-controls="panel-comm" data-tab="comm" tabindex="-1">
-              <span class="t-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              Community
-            </button>
-          </div>
-        </div>
-
-        <!-- Persistent Address Toolbar with Role Switcher & SFX Toggle -->
-        <div class="browser-bar">
-          <div class="bar-nav">
-            <button class="bar-btn" id="navBack" aria-label="Previous tab" title="Previous tab">←</button>
-            <button class="bar-btn" id="navFwd" aria-label="Next tab" title="Next tab">→</button>
-            <button class="bar-btn" id="navReplay" aria-label="Reset current tab" title="Reset current tab">↻</button>
-          </div>
-          <div class="url-pill">
-            <span class="url-left"><span aria-hidden="true">🔒</span> <span id="urlText">app.pathwisse.com/pm/learning-path</span></span>
-            <span class="live-badge"><i></i> <span id="statusText">Adaptive Plan</span></span>
-          </div>
-          <div class="bar-right">
-            <div class="role-switch" role="group" aria-label="Switch workspace role">
-              <button class="rpill" data-role="pm" aria-pressed="true">Product</button>
-              <button class="rpill" data-role="growth" aria-pressed="false">Growth</button>
-              <button class="rpill" data-role="ai" aria-pressed="false">Engineering</button>
+      <!-- 2. HERO (SIMPLIFIED, SINGLE PROMISE, SINGLE PRIMARY CTA) -->
+      <section class="py-3xl bg-light-surface">
+        <div class="max-w-7xl mx-auto px-2xl grid grid-cols-12 gap-xl items-center">
+          <div class="col-span-12 lg:col-span-6 flex flex-col gap-lg">
+            <div class="inline-flex items-center gap-sm self-start px-md py-xs rounded-full bg-light-surface-container border border-light-outline">
+              <span class="w-2 h-2 rounded-full bg-brand-blue" aria-hidden="true"></span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-navy">4 ROLE-BASED TRACKS · BUILT FOR PRODUCTION</span>
             </div>
-            <button class="sfx-btn" id="sfxToggle" aria-pressed="false" title="Toggle mechanical sound effects">
-              <svg style="display:none" id="sfxIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <svg id="sfxIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-              <span>SFX</span>
-            </button>
+
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl text-brand-navy text-balance">
+              Choose your career track. Ship real engineering work.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-lg text-pretty">
+              Pick one of four role-based roadmaps and progress from guided labs to tested, mentor-reviewed projects.
+            </p>
+
+            <div class="flex items-center pt-xs">
+              <a href="#roadmaps" class="pw-btn pw-btn-primary">
+                <span data-design-text-token="label-lg">Explore roadmaps</span>
+                <span class="material-symbols-outlined pw-btn-arrow" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-6">
+            <img src="/images/hero_roadmap_illustration.jpg" alt="Flat geometric illustration of a winding career roadmap with milestone nodes" class="w-full h-auto rounded-xl shadow-md block">
           </div>
         </div>
+      </section>
 
-        <!-- Persistent Browser Stage -->
-        <div class="browser-stage">
-          <!-- TAB 1: Personalised Learning (with Tactile Fader) -->
-          <div class="tabpanel" role="tabpanel" id="panel-learn" aria-labelledby="tab-learn">
-            <div class="app-grid">
-              <div class="card">
-                <div class="card-head">
-                  <h3 id="learnHeading">Product Manager Roadmap</h3>
-                  <span class="tag" id="learnEstTag">Est. 8 weeks</span>
+      <!-- 3. ROADMAPS (4 COLOUR-CODED TRACKS) -->
+      <section id="roadmaps" class="py-section bg-light-surface border-t border-light-outline">
+        <div class="max-w-7xl mx-auto px-2xl flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-end justify-between gap-lg">
+            <div class="flex flex-col gap-sm max-w-2xl">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">ROLE-BASED ROADMAPS</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-navy text-balance">Four tracks built for real engineering roles</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">
+              Each track has its own colour, sequential weekly milestones, and production-grade project briefs.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <!-- Track 1: Forward Deployed Engineer (#EEF3FF Blue) -->
+            <article id="program-fde" class="group h-full rounded-2xl bg-tint-blue border border-track-fde/25 hover:border-track-fde hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col overflow-hidden">
+              <div class="p-3 pb-0 shrink-0">
+                <div class="w-full h-[220px] rounded-xl overflow-hidden">
+                  <img src="/images/roadmap_fde.jpg" alt="Illustration of a Forward Deployed Engineer connecting an AI app to customer systems with a Deployed badge" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out">
                 </div>
-
-                <!-- Tactile Fader Component (Web Audio API Detent Ticks) -->
-                <div class="fader-box">
-                  <div class="fader-top">
-                    <div class="fader-title">
-                      <strong>Learning Pace &amp; Depth Fader</strong>
-                      <small>Drag or use arrow keys to calibrate weekly commitment</small>
-                    </div>
-                    <div class="fader-readout">
-                      <span class="fader-hrs" id="faderHrs">10 hrs/wk</span>
-                      <span class="fader-lvl" id="faderLvl">Builder</span>
-                    </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-lg">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span data-design-text-token="mono-md" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-mono text-mono-md font-semibold text-success">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>Live
+                    </span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md font-medium text-brand-navy tabular-nums">10 weeks</span>
                   </div>
-                  <div class="fader-control" id="paceFader" role="slider" tabindex="0" aria-label="Weekly learning pace in hours" aria-valuemin="2" aria-valuemax="20" aria-valuenow="10" aria-valuetext="10 hours per week, Builder level">
-                    <div class="fader-track">
-                      <div class="fader-fill" id="faderFill" style="width:44.4%"></div>
-                    </div>
-                    <div class="fader-thumb" id="faderThumb" style="left:44.4%">
-                      <i></i><i></i><i></i>
-                    </div>
-                    <div class="fader-ticks" id="faderTicks" aria-hidden="true"></div>
-                  </div>
-                  <div class="fader-meta">
-                    <span>Projected completion: <strong id="faderWeeks">8 weeks</strong></span>
-                    <span id="faderDepthNote">Balanced practice + 2 portfolio sprints</span>
+                  <h3 class="font-headline text-2xl font-bold text-brand-navy">Forward Deployed Engineer</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Ship customer integrations, connectors, and live prototypes.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">7 labs</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">4 projects</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">Mentor reviews</span>
                   </div>
                 </div>
-
-                <div class="roadmap" id="roadmapList"></div>
-              </div>
-
-              <div class="card">
-                <div class="card-head">
-                  <h3>Quick Concept Check</h3>
-                  <span class="tag">+40 XP</span>
-                </div>
-                <p class="quiz-q" id="quizQuestion"></p>
-                <div class="quiz-opts" id="quizOpts"></div>
-                <div class="quiz-fb">
-                  <span id="quizFeedback">Select an answer to test your intuition.</span>
-                  <span class="xp-pill" id="xpPill">+40 XP Earned</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 2: Job Simulations -->
-          <div class="tabpanel" role="tabpanel" id="panel-sim" aria-labelledby="tab-sim" hidden>
-            <div class="app-grid">
-              <div class="card">
-                <div class="card-head">
-                  <h3 id="simTitle">Live Stakeholder Escalation</h3>
-                  <span class="sla-timer" id="slaTimer">SLA 14:59</span>
-                </div>
-                <div class="slack-msg">
-                  <div class="slack-meta"><strong id="simSender">#exec-alerts · Maya (VP Product)</strong><span>Just now</span></div>
-                  <p id="simPrompt"></p>
-                  <button class="clue-btn" id="clueToggle">Inspect diagnostic evidence ▾</button>
-                  <div class="clue-box" id="clueBox" hidden></div>
-                </div>
-                <div class="sim-opts" id="simOpts"></div>
-                <button class="pill green" id="simRunBtn" style="width:100%;min-height:42px;font-size:13px">Execute &amp; Measure Impact →</button>
-              </div>
-
-              <div class="card">
-                <div class="card-head">
-                  <h3 id="simChartLabel">Live Telemetry</h3>
-                  <span class="tag" id="simStateTag">INCIDENT ACTIVE</span>
-                </div>
-                <div class="chart-wrap">
-                  <div class="chart-kpi">
-                    <strong id="simKpiVal">28.4%</strong>
-                    <span class="kpi-bad" id="simKpiDelta">▼ -14.2% vs baseline</span>
+                <div class="pt-md border-t border-track-fde/20 flex items-center justify-between gap-md">
+                  <div class="flex items-center -space-x-2" aria-label="Included tools: TypeScript, PostgreSQL, Docker, REST APIs">
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-blue flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">TS</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-blue flex items-center justify-center font-mono text-[10px] font-semibold text-brand-blue">PG</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-blue flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">DK</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-blue flex items-center justify-center font-mono text-[10px] font-semibold text-brand-blue">API</span>
                   </div>
-                  <svg viewBox="0 0 360 150" width="100%" aria-hidden="true">
-                    <path d="M0 30H360M0 75H360M0 120H360" stroke="var(--line)" stroke-width="1"/>
-                    <path id="simSpark" d="M10 42 L70 46 L130 52 L190 96 L250 112 L345 118" fill="none" stroke="var(--danger)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transition:all 480ms var(--ease)"/>
-                    <circle id="simDot" cx="345" cy="118" r="5" fill="var(--danger)" stroke="var(--panel)" stroke-width="2" style="transition:all 480ms var(--ease)"/>
-                  </svg>
-                </div>
-                <p id="simOutcome" style="font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5">Inspect the evidence, pick a mitigation, and run it to see the real-time metric response.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 3: Real-World Projects -->
-          <div class="tabpanel" role="tabpanel" id="panel-proj" aria-labelledby="tab-proj" hidden>
-            <div class="app-grid">
-              <div class="card">
-                <div class="card-head">
-                  <h3 id="projDocTitle">Deliverable Workspace</h3>
-                  <span class="tag">PORTFOLIO ARTIFACT</span>
-                </div>
-                <div class="proj-brief" id="projBrief"></div>
-                <div class="file-tabs" id="fileTabs" role="tablist"></div>
-                <div class="code-box">
-                  <button class="copy-btn" id="copyCodeBtn">Copy</button>
-                  <div id="codeContent"></div>
+                  <a href="/roadmaps/forward-deployed-engineer" class="pw-btn pw-btn-primary">
+                    <span data-design-text-token="label-lg">Start roadmap</span>
+                    <span class="material-symbols-outlined pw-btn-arrow" aria-hidden="true">arrow_forward</span>
+                  </a>
                 </div>
               </div>
+            </article>
 
-              <div class="card">
-                <div class="card-head">
-                  <h3>Hiring-Manager Rubric</h3>
-                  <span class="tag" id="rubricTag">READY</span>
+            <!-- Track 2: System Design (#F1EFFF Violet) -->
+            <article id="program-system-design" class="group h-full rounded-2xl bg-tint-violet border border-track-sys/25 hover:border-track-sys hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col overflow-hidden">
+              <div class="p-3 pb-0 shrink-0">
+                <div class="w-full h-[220px] rounded-xl overflow-hidden">
+                  <img src="/images/roadmap_system_design.jpg" alt="Illustration of an engineer arranging servers, databases, and load balancers on a blueprint board" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out">
                 </div>
-                <div class="score-ring-wrap">
-                  <svg class="ring-svg" viewBox="0 0 60 60" aria-hidden="true">
-                    <circle class="ring-bg" cx="30" cy="30" r="26"/>
-                    <circle class="ring-fg" id="proofRing" cx="30" cy="30" r="26"/>
-                  </svg>
-                  <div>
-                    <strong style="font-size:20px;display:block" id="proofScore">— / 100</strong>
-                    <small style="font-size:11.5px;color:var(--muted)" id="proofSub">Run evaluation to generate Proof Score</small>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-lg">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span data-design-text-token="mono-md" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-mono text-mono-md font-semibold text-success">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>Live
+                    </span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md font-medium text-brand-navy tabular-nums">9 weeks</span>
+                  </div>
+                  <h3 class="font-headline text-2xl font-bold text-brand-navy">System Design</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Design distributed storage, caching tiers, and queues.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">6 labs</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">4 projects</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">Mentor reviews</span>
                   </div>
                 </div>
-                <div class="rubric-list" id="rubricList"></div>
-                <button class="pill dark" id="runRubricBtn" style="width:100%;min-height:42px;font-size:13px">Run Rubric Review ↗</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 4: Community -->
-          <div class="tabpanel" role="tabpanel" id="panel-comm" aria-labelledby="tab-comm" hidden>
-            <div class="app-grid">
-              <div class="card">
-                <div class="card-head">
-                  <h3>Peer Teardowns &amp; Critiques</h3>
-                  <span class="tag">142 ONLINE</span>
-                </div>
-                <div class="ch-filters" id="chFilters">
-                  <button class="cfilter" data-ch="all" aria-pressed="true">All channels</button>
-                  <button class="cfilter" data-ch="product" aria-pressed="false">#product-teardowns</button>
-                  <button class="cfilter" data-ch="growth" aria-pressed="false">#growth-experiments</button>
-                  <button class="cfilter" data-ch="ai" aria-pressed="false">#ai-systems</button>
-                </div>
-                <div class="post-list" id="postList"></div>
-              </div>
-
-              <div class="card">
-                <div class="card-head">
-                  <h3>Office Hours Preview</h3>
-                  <span class="tag">ILLUSTRATIVE SESSION</span>
-                </div>
-                <div class="office-card">
-                  <span class="eyebrow" style="color:var(--amber)"><span class="dot"></span> Cross-Functional Review</span>
-                  <h4>Portfolio &amp; Case Study Teardown</h4>
-                  <p>Bring your PRD, GTM campaign brief, or AI evaluation repo for live feedback from Staff PMs, Growth Leads, and Principal Engineers.</p>
-                  <button class="pill green" id="reserveBtn" aria-pressed="false" style="width:100%;min-height:40px;font-size:12.5px">Try reservation →</button>
+                <div class="pt-md border-t border-track-sys/20 flex items-center justify-between gap-md">
+                  <div class="flex items-center -space-x-2" aria-label="Included tools: Go, Redis, Kafka, k6">
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-violet flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">Go</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-violet flex items-center justify-center font-mono text-[10px] font-semibold text-track-sys">RD</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-violet flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">KF</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-violet flex items-center justify-center font-mono text-[10px] font-semibold text-track-sys">k6</span>
+                  </div>
+                  <a href="#pricing" class="pw-btn pw-btn-dark">
+                    <span data-design-text-token="label-lg">Start roadmap</span>
+                    <span class="material-symbols-outlined pw-btn-arrow" aria-hidden="true">arrow_forward</span>
+                  </a>
                 </div>
               </div>
-            </div>
+            </article>
+
+            <!-- Track 3: AI Engineer (#FFF6E5 Amber) -->
+            <article class="group h-full rounded-2xl bg-tint-amber border border-track-ai/30 hover:border-track-ai hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col overflow-hidden">
+              <div class="p-3 pb-0 shrink-0">
+                <div class="w-full h-[220px] rounded-xl overflow-hidden">
+                  <img src="/images/roadmap_ai_engineer.jpg" alt="Illustration of an AI Engineer training a model with a neural network graph and data cards" class="w-full h-full object-cover saturate-[0.85] group-hover:scale-[1.03] transition-transform duration-300 ease-out">
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-lg">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span data-design-text-token="mono-md" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-mono text-mono-md font-semibold text-brand-navy">Coming soon</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md font-medium text-brand-navy tabular-nums">8 weeks</span>
+                  </div>
+                  <h3 class="font-headline text-2xl font-bold text-brand-navy">AI Engineer</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Build hybrid retrieval, structured outputs, and eval suites.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">6 labs</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">4 projects</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">Mentor reviews</span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-track-ai/25 flex items-center justify-between gap-md">
+                  <div class="flex items-center -space-x-2" aria-label="Included tools: Python, pgvector, FastAPI, Promptfoo">
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-amber flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">PY</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-amber flex items-center justify-center font-mono text-[10px] font-semibold text-amber-900">VEC</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-amber flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">FA</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-amber flex items-center justify-center font-mono text-[10px] font-semibold text-amber-900">EV</span>
+                  </div>
+                  <a href="#pricing" class="pw-btn pw-btn-secondary">
+                    <span data-design-text-token="label-lg">Notify me</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Track 4: Agentic AI (#FFF0EC Coral) -->
+            <article class="group h-full rounded-2xl bg-tint-coral border border-track-agentic/30 hover:border-track-agentic hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col overflow-hidden">
+              <div class="p-3 pb-0 shrink-0">
+                <div class="w-full h-[220px] rounded-xl overflow-hidden">
+                  <img src="/images/roadmap_agentic_ai.jpg" alt="Illustration of an engineer at a desk with a glowing AI agent orb connected to calendar, email, database, browser, and code tools with Plan, Search, Act, and Approve steps" class="w-full h-full object-cover saturate-[0.85] group-hover:scale-[1.03] transition-transform duration-300 ease-out">
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-lg">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span data-design-text-token="mono-md" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-mono text-mono-md font-semibold text-brand-navy">Coming soon</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md font-medium text-brand-navy tabular-nums">8 weeks</span>
+                  </div>
+                  <h3 class="font-headline text-2xl font-bold text-brand-navy">Agentic AI</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Architect tool-using agents with approvals and guardrails.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">5 labs</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">4 projects</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-light-surface-container border border-light-outline font-body text-body-sm font-medium text-brand-navy">Mentor reviews</span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-track-agentic/25 flex items-center justify-between gap-md">
+                  <div class="flex items-center -space-x-2" aria-label="Included tools: LangGraph, MCP, OpenTelemetry, Playwright">
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-coral flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">LG</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-coral flex items-center justify-center font-mono text-[10px] font-semibold text-orange-800">MCP</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-coral flex items-center justify-center font-mono text-[10px] font-semibold text-brand-navy">OT</span>
+                    <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline ring-2 ring-tint-coral flex items-center justify-center font-mono text-[10px] font-semibold text-orange-800">PW</span>
+                  </div>
+                  <a href="#pricing" class="pw-btn pw-btn-secondary">
+                    <span data-design-text-token="label-lg">Notify me</span>
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 04. Shared Around the World (Reusable GlobalLogoWall Component) -->
-    <section class="band community-action" id="community-in-action" aria-labelledby="commActionTitle" data-reveal>
-      <div class="comm-head">
-        <span class="eyebrow"><span class="dot"></span> COMMUNITY IN ACTION · PEER-TO-PEER NETWORK</span>
-        <h2 id="commActionTitle">Different backgrounds. Shared ambitions.</h2>
-        <p>Where students and working professionals connect, co-create, and bridge the gap between curiosity and industry execution.</p>
-        <div class="comm-filters" role="group" aria-label="Filter project collaborations">
-          <button type="button" class="filter-pill is-active" data-comm-cat="all" aria-pressed="true">All Collaborations</button>
-          <button type="button" class="filter-pill" data-comm-cat="software" aria-pressed="false">Software &amp; AI</button>
-          <button type="button" class="filter-pill" data-comm-cat="product" aria-pressed="false">Product &amp; Design</button>
-          <button type="button" class="filter-pill" data-comm-cat="salesforce" aria-pressed="false">Salesforce &amp; Cloud</button>
-        </div>
-      </div>
-
-      <div class="collab-grid">
-        <article class="collab-card" data-comm-cat="software">
-          <div class="collab-pair">
-            <div class="collab-person">
-              <div class="collab-avatar">MW</div>
-              <a class="collab-name" href="https://www.linkedin.com/in/mdwahabg/" target="_blank" rel="noopener noreferrer">Mohammad Wahab ↗</a>
-              <span class="collab-role">Working Professional · LinkedIn</span>
-            </div>
-            <div class="collab-link">
-              <span>BUILDING TOGETHER</span>
-              <i></i>
-              <small>Worked with student</small>
-            </div>
-            <div class="collab-person">
-              <div class="collab-avatar is-student">ST</div>
-              <span class="collab-name">Student Co-Builder</span>
-              <span class="collab-role">Student · Project Partner</span>
-            </div>
+      <!-- 4. PRODUCT TOUR (READABLE DASHBOARD + INTERACTIVE FILTER CHAPTERS) -->
+      <section id="demo" class="py-section bg-light-surface-container-low border-y border-light-outline" aria-labelledby="workspace-heading">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <h2 id="workspace-heading" class="font-display text-[32px] md:text-[48px] leading-[1.08] tracking-[-0.03em] font-bold text-brand-navy">
+              Explore the Pathwisse workspace
+            </h2>
+            <p class="font-body text-[16px] md:text-[17px] leading-[1.55] text-light-on-surface-variant">
+              From career goals to proven capabilities.
+            </p>
           </div>
-          <div class="collab-proj">
-            <div>
-              <strong>End-to-End Platform &amp; API Project</strong>
-              <div class="collab-tags"><span>Software &amp; AI</span><span>Architecture</span></div>
-            </div>
-            <svg viewBox="0 0 76 44" fill="none" aria-hidden="true"><rect x="4" y="6" width="68" height="32" rx="6" fill="#0F172A"/><path d="M14 16h20M14 23h34M14 30h26" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/><circle cx="58" cy="22" r="5" fill="#16856B"/></svg>
-          </div>
-          <p class="collab-summary">Worked with a student in a project — scoping requirements, reviewing architecture trade-offs, and shipping production-ready code together.</p>
-        </article>
 
-        <article class="collab-card" data-comm-cat="software">
-          <div class="collab-pair">
-            <div class="collab-person">
-              <div class="collab-avatar">VS</div>
-              <a class="collab-name" href="https://www.linkedin.com/in/vishnuvardhansudulagunta/" target="_blank" rel="noopener noreferrer">Vishnuvardhan Sudulagunta ↗</a>
-              <span class="collab-role">Working Professional · LinkedIn</span>
-            </div>
-            <div class="collab-link">
-              <span>MENTORING &amp; CO-BUILD</span>
-              <i></i>
-              <small>Worked with student</small>
-            </div>
-            <div class="collab-person">
-              <div class="collab-avatar is-student">ST</div>
-              <span class="collab-name">Student Co-Builder</span>
-              <span class="collab-role">Student · Project Partner</span>
-            </div>
-          </div>
-          <div class="collab-proj">
-            <div>
-              <strong>Backend Systems &amp; Data Pipeline</strong>
-              <div class="collab-tags"><span>Software &amp; AI</span><span>Systems</span></div>
-            </div>
-            <svg viewBox="0 0 76 44" fill="none" aria-hidden="true"><rect x="4" y="6" width="68" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="12" y="14" width="16" height="16" rx="3" fill="#EDF2FC" stroke="#2652D5"/><rect x="48" y="14" width="16" height="16" rx="3" fill="#E6F4F0" stroke="#16856B"/><path d="M28 22h20" stroke="#132B4F" stroke-width="1.5"/></svg>
-          </div>
-          <p class="collab-summary">Worked with a student in a project — pairing on system design, debugging edge cases, and validating reliability under real constraints.</p>
-        </article>
-
-        <article class="collab-card" data-comm-cat="product">
-          <div class="collab-pair">
-            <div class="collab-person">
-              <div class="collab-avatar">SK</div>
-              <a class="collab-name" href="https://www.linkedin.com/in/sachin-kumar-5b07aa210/" target="_blank" rel="noopener noreferrer">Sachin Kumar ↗</a>
-              <span class="collab-role">Working Professional · LinkedIn</span>
-            </div>
-            <div class="collab-link">
-              <span>CO-DESIGN &amp; DELIVERY</span>
-              <i></i>
-              <small>Worked with student</small>
-            </div>
-            <div class="collab-person">
-              <div class="collab-avatar is-student">ST</div>
-              <span class="collab-name">Student Co-Builder</span>
-              <span class="collab-role">Student · Project Partner</span>
-            </div>
-          </div>
-          <div class="collab-proj">
-            <div>
-              <strong>Product Workflow &amp; User Experience</strong>
-              <div class="collab-tags"><span>Product &amp; Design</span><span>Execution</span></div>
-            </div>
-            <svg viewBox="0 0 76 44" fill="none" aria-hidden="true"><rect x="4" y="6" width="68" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="12" y="13" width="24" height="18" rx="3" fill="#FFFFFF" stroke="#2652D5"/><rect x="42" y="13" width="22" height="8" rx="2" fill="#FFF7EB" stroke="#E8A13A"/><rect x="42" y="24" width="22" height="7" rx="2" fill="#EDF2FC"/></svg>
-          </div>
-          <p class="collab-summary">Worked with a student in a project — turning user problems into structured product specs, interactive flows, and reviewed deliverables.</p>
-        </article>
-
-        <article class="collab-card" data-comm-cat="salesforce">
-          <div class="collab-pair">
-            <div class="collab-person">
-              <div class="collab-avatar">SS</div>
-              <a class="collab-name" href="https://www.linkedin.com/in/seeram-satya-narayana-swamy-sfdeveloper/" target="_blank" rel="noopener noreferrer">Seeram Satya Narayana Swamy ↗</a>
-              <span class="collab-role">Salesforce Developer · LinkedIn</span>
-            </div>
-            <div class="collab-link">
-              <span>CROSS-FUNCTIONAL</span>
-              <i></i>
-              <small>Worked with student</small>
-            </div>
-            <div class="collab-person">
-              <div class="collab-avatar is-student">ST</div>
-              <span class="collab-name">Student Co-Builder</span>
-              <span class="collab-role">Student · Project Partner</span>
-            </div>
-          </div>
-          <div class="collab-proj">
-            <div>
-              <strong>CRM Automation &amp; Cloud Integration</strong>
-              <div class="collab-tags"><span>Salesforce &amp; Cloud</span><span>CRM</span></div>
-            </div>
-            <svg viewBox="0 0 76 44" fill="none" aria-hidden="true"><rect x="4" y="6" width="68" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/><circle cx="24" cy="22" r="8" fill="#EDF2FC" stroke="#2652D5"/><circle cx="52" cy="22" r="8" fill="#E6F4F0" stroke="#16856B"/><path d="M32 22h12" stroke="#E8A13A" stroke-width="2"/></svg>
-          </div>
-          <p class="collab-summary">Worked with a student in a project — building Salesforce workflows, data models, and cloud integrations with hands-on code review.</p>
-        </article>
-      </div>
-
-      <div class="comm-foot">
-        <span class="comm-foot-note"><strong>Real collaboration:</strong> Professionals and students building projects side by side.</span>
-        <div class="comm-foot-actions">
-          <a class="outline" href="/community">Explore community projects →</a>
-          <span class="comm-join">Join as <a href="/signup?role=student">Student</a> or <a href="/signup?role=professional">Professional</a></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="glw-section" id="shared-around-world" aria-labelledby="netTitle" data-reveal></section>
-
-    <!-- 05. Programmes -->
-    <section class="band programs-section" id="available-programs" aria-labelledby="progTitle" data-reveal>
-      <header class="section-intro">
-        <span class="eyebrow"><span class="dot"></span> Programmes</span>
-        <h2 id="progTitle">Pick a direction. Start building.</h2>
-        <div class="prog-filters" role="group" aria-label="Filter programmes by category">
-          <button type="button" class="filter-pill is-active" data-prog-cat="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-pill" data-prog-cat="Technology" aria-pressed="false">Technology</button>
-          <button type="button" class="filter-pill" data-prog-cat="Product &amp; Design" aria-pressed="false">Product &amp; Design</button>
-          <button type="button" class="filter-pill" data-prog-cat="Business" aria-pressed="false">Business</button>
-          <button type="button" class="filter-pill" data-prog-cat="Data &amp; Finance" aria-pressed="false">Data &amp; Finance</button>
-        </div>
-      </header>
-
-      <div class="prog-grid">
-        <article class="prog-card" id="program-fde" data-cat="Technology">
-          <span class="prog-cat">Technology</span>
-          <h3>Forward Deployed Engineer</h3>
-          <p class="prog-lead">Solve customer problems with technology.</p>
-          <p class="prog-who">For people who want to work closely with users and ship working solutions.</p>
-          <ul class="prog-outcomes">
-            <li>Understand a user's workflow and spot what is slowing them down</li>
-            <li>Build and test a working fix quickly</li>
-            <li>Hand over reliable tools that teams can use every day</li>
-          </ul>
-          <button type="button" class="outline" data-waitlist="Forward Deployed Engineer">Join the waitlist</button>
-        </article>
-
-        <article class="prog-card" id="program-system-design" data-cat="Technology">
-          <span class="prog-cat">Technology</span>
-          <h3>System Design</h3>
-          <p class="prog-lead">Plan software that holds up as it grows.</p>
-          <p class="prog-who">For developers who want to design dependable software for large teams and products.</p>
-          <ul class="prog-outcomes">
-            <li>Spot where an app slows down as more people use it</li>
-            <li>Choose the right way to store and speed up data</li>
-            <li>Keep services working when parts of a system fail</li>
-          </ul>
-          <button type="button" class="outline" data-waitlist="System Design">Join the waitlist</button>
-        </article>
-
-        <article class="prog-card" data-cat="Product &amp; Design">
-          <span class="prog-cat">Product &amp; Design</span>
-          <h3>Product Strategy &amp; Growth</h3>
-          <p class="prog-lead">Decide what to build, and why.</p>
-          <p class="prog-who">For aspiring product managers, designers and builders shaping user-facing products.</p>
-          <ul class="prog-outcomes">
-            <li>Turn customer interviews into clear product priorities</li>
-            <li>Test ideas with small, measurable experiments</li>
-            <li>Explain product trade-offs clearly to your team</li>
-          </ul>
-          <button type="button" class="outline" data-waitlist="Product Strategy &amp; Growth">Join the waitlist</button>
-        </article>
-
-        <article class="prog-card" data-cat="Business">
-          <span class="prog-cat">Business</span>
-          <h3>Technical Operations</h3>
-          <p class="prog-lead">Keep complex work running smoothly.</p>
-          <p class="prog-who">For coordinators and managers running projects across multiple teams.</p>
-          <ul class="prog-outcomes">
-            <li>Map processes so nothing falls through the cracks</li>
-            <li>Track delivery timelines and catch risks early</li>
-            <li>Improve team handoffs with simple, repeatable habits</li>
-          </ul>
-          <button type="button" class="outline" data-waitlist="Technical Operations">Join the waitlist</button>
-        </article>
-
-        <article class="prog-card" data-cat="Data &amp; Finance">
-          <span class="prog-cat">Data &amp; Finance</span>
-          <h3>Financial Analytics</h3>
-          <p class="prog-lead">Turn numbers into decisions.</p>
-          <p class="prog-who">For students and analysts who want to connect business metrics to strategy.</p>
-          <ul class="prog-outcomes">
-            <li>Build clean forecasts from real business assumptions</li>
-            <li>Spot cost and revenue drivers in a clear summary</li>
-            <li>Present financial recommendations anyone can follow</li>
-          </ul>
-          <button type="button" class="outline" data-waitlist="Financial Analytics">Join the waitlist</button>
-        </article>
-
-        <article class="prog-card" data-cat="Technology">
-          <span class="prog-cat">Technology</span>
-          <h3>Applied AI</h3>
-          <p class="prog-lead">Put AI to work on real problems.</p>
-          <p class="prog-who">For builders who want to turn AI tools into useful, trustworthy features.</p>
-          <ul class="prog-outcomes">
-            <li>Choose where AI helps and where simpler rules work better</li>
-            <li>Check AI outputs for accuracy before users see them</li>
-            <li>Build practical workflows that save people real time</li>
-          </ul>
-          <button type="button" class="outline" data-waitlist="Applied AI">Join the waitlist</button>
-        </article>
-      </div>
-
-      <div class="prog-foot">
-        <a class="text-cta" href="/ideas">Request a path <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
-      </div>
-    </section>
-
-    <!-- 06. Meet Pathwisse: Student & Professional Experience -->
-    <section class="partner-section" id="career-discovery-story" aria-labelledby="partnerTitle" data-reveal>
-      <div class="partner-head">
-        <svg class="partner-mark" viewBox="0 0 48 48" width="38" height="38" fill="none" aria-hidden="true">
-          <path fill="#132B4F" d="M15.5 6H33.8A1.2 1.2 0 0 1 35 7.2V10.8A1.2 1.2 0 0 1 33.8 12H20.5A1.5 1.5 0 0 0 19 13.5V19.8A1.2 1.2 0 0 1 17.8 21H14.2A1.2 1.2 0 0 1 13 19.8V8.5A2.5 2.5 0 0 1 15.5 6Z"/>
-          <path fill="#132B4F" fill-rule="evenodd" d="M25.5 18H37.5A1.5 1.5 0 0 0 39 16.5V16.2A1.2 1.2 0 0 1 40.2 15H43.8A1.2 1.2 0 0 1 45 16.2V21.5A2.5 2.5 0 0 1 42.5 24H29V38.5A2.5 2.5 0 0 1 26.5 41H5.5A2.5 2.5 0 0 1 3 38.5V27.5A2.5 2.5 0 0 1 5.5 25H21.5A1.5 1.5 0 0 0 23 23.5V20.5A2.5 2.5 0 0 1 25.5 18ZM10 31A1 1 0 0 0 9 32V34A1 1 0 0 0 10 35H22A1 1 0 0 0 23 34V32A1 1 0 0 0 22 31H10Z"/>
-          <circle fill="#E8A13A" cx="42" cy="9" r="3.5"/>
-        </svg>
-        <h2 id="partnerTitle">Meet Pathwisse, your career growth partner</h2>
-        <div class="partner-toggle" role="tablist" aria-label="Choose your perspective">
-          <button type="button" class="ptog-btn is-active" role="tab" id="ptogStudent" data-partner-mode="student" aria-selected="true">For Students</button>
-          <button type="button" class="ptog-btn" role="tab" id="ptogPro" data-partner-mode="pro" aria-selected="false">For Professionals</button>
-        </div>
-      </div>
-
-      <!-- Band 1: Immersive Practice (Left Copy / Right Visual) -->
-      <div class="partner-band">
-        <div class="partner-row">
-          <div class="partner-copy">
-            <h3 id="pBand1Title">Learn through immersive practice, not passive lectures</h3>
-            <p id="pBand1Desc">Work on authentic, real-world simulations. Face actual workplace challenges, make critical trade-offs, and receive code and design reviews without just watching videos.</p>
-            <a class="text-cta" id="pBand1Cta" href="/job-simulations">Explore live simulations <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
-          </div>
-          <div class="partner-stage">
-            <div class="partner-card sim-preview-card">
-              <span class="pcard-eyebrow" id="pSimEyebrow">SIMULATION · PRODUCT &amp; ENGINEERING</span>
-              <h4 id="pSimTitle">System Bottleneck &amp; API Gateway</h4>
-              <div class="pcard-opts" id="pSimOpts" role="radiogroup" aria-label="Simulation decision options">
-                <button type="button" class="pcard-opt" data-psim-opt="0" aria-checked="false" role="radio">
-                  <span class="pcard-radio"></span>
-                  <span id="pSimOpt0">Option A: Scale queue workers</span>
-                </button>
-                <button type="button" class="pcard-opt is-selected" data-psim-opt="1" aria-checked="true" role="radio">
-                  <span class="pcard-radio">✓</span>
-                  <span id="pSimOpt1">Option B: Add edge caching</span>
+          <div class="grid grid-cols-12 gap-5 items-stretch">
+            <!-- Left Featured Preview (7 cols ~58%) -->
+            <article class="col-span-12 lg:col-span-7 rounded-[12px] border border-light-outline bg-light-surface-container overflow-hidden flex flex-col">
+              <button type="button" id="ws-lightbox-trigger" class="group relative block w-full text-left bg-light-surface overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue" aria-label="Enlarge workspace screenshot preview">
+                <img
+                  id="ws-featured-img"
+                  src="/images/v2-roadmap-fde.png"
+                  alt="Pathwisse Forward Deployed Engineer career roadmap workspace showing progress, modules, and lessons"
+                  class="w-full aspect-[16/10] object-cover object-top transition-opacity duration-200"
+                  loading="lazy"
+                >
+                <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white/95 border border-light-outline text-[12px] font-semibold text-brand-navy">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_full</span>
+                  <span>Expand</span>
+                </span>
+              </button>
+              <div class="p-6 border-t border-light-outline flex flex-wrap items-center justify-between gap-4 mt-auto">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <h3 id="ws-featured-title" class="font-display text-[24px] md:text-[28px] leading-[1.2] tracking-[-0.02em] font-bold text-brand-navy">
+                    Find your career path
+                  </h3>
+                  <p id="ws-featured-desc" class="font-body text-[15px] md:text-[16px] leading-[1.5] text-light-on-surface-variant">
+                    A roadmap shaped around your goals.
+                  </p>
+                </div>
+                <button type="button" id="ws-reset-roadmap" hidden class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[8px] border border-light-outline bg-light-surface text-[13px] font-semibold text-brand-navy hover:border-brand-blue transition-colors duration-200">
+                  <span>View roadmap</span>
                 </button>
               </div>
-              <div class="pcard-sim-foot">
-                <div class="pcard-callout">
-                  <strong id="pSimReviewLabel">Mentor Review:</strong>
-                  <span id="pSimReviewText">Option B reduced latency by 42% — now optimize database writes.</span>
+            </article>
+
+            <!-- Right Stacked Capabilities (5 cols ~42%) -->
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-4" role="group" aria-label="Workspace capabilities">
+              <button
+                type="button"
+                data-ws-card="learning"
+                aria-pressed="false"
+                class="ws-card group flex-1 w-full rounded-[12px] border border-light-outline bg-light-surface-container p-5 text-left flex items-center gap-4 hover:border-brand-blue transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
+              >
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <span class="font-display text-[22px] leading-[1.2] tracking-[-0.02em] font-bold text-brand-navy group-hover:text-brand-blue transition-colors duration-200">Learn by doing</span>
+                  <span class="font-body text-[15px] leading-[1.45] text-light-on-surface-variant">Develop skills through hands-on lessons and job simulations.</span>
                 </div>
-                <svg class="pcard-diagram" viewBox="0 0 130 72" fill="none" aria-hidden="true">
-                  <rect x="6" y="24" width="26" height="22" rx="4" fill="#FAF9F5" stroke="#132B4F" stroke-width="1.2"/>
-                  <rect x="52" y="6" width="26" height="20" rx="4" id="pDiagNodeA" fill="#FAF9F5" stroke="#CBD5E1" stroke-width="1.2"/>
-                  <rect x="52" y="44" width="26" height="20" rx="4" id="pDiagNodeB" fill="#E6F4F0" stroke="#16856B" stroke-width="1.5"/>
-                  <rect x="98" y="24" width="26" height="22" rx="4" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.3"/>
-                  <path d="M32 35 H42 V16 H52 M42 35 V54 H52 M78 16 H88 V35 H98 M78 54 H88 V35" stroke="#94A3B8" stroke-width="1.2"/>
-                </svg>
-              </div>
+                <img
+                  src="/images/v2-roadmap-sim.png"
+                  alt="Pathwisse job simulation workspace screenshot"
+                  class="w-28 sm:w-32 aspect-[16/10] shrink-0 rounded-[8px] border border-light-outline object-cover object-top"
+                  loading="eager"
+                >
+              </button>
+
+              <button
+                type="button"
+                data-ws-card="projects"
+                aria-pressed="false"
+                class="ws-card group flex-1 w-full rounded-[12px] border border-light-outline bg-light-surface-container p-5 text-left flex items-center gap-4 hover:border-brand-blue transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
+              >
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <span class="font-display text-[22px] leading-[1.2] tracking-[-0.02em] font-bold text-brand-navy group-hover:text-brand-blue transition-colors duration-200">Build real-world projects</span>
+                  <span class="font-body text-[15px] leading-[1.45] text-light-on-surface-variant">Apply your skills to industry-relevant challenges.</span>
+                </div>
+                <img
+                  src="/images/v2-roadmap-projects.png"
+                  alt="Pathwisse real-world projects workspace screenshot"
+                  class="w-28 sm:w-32 aspect-[16/10] shrink-0 rounded-[8px] border border-light-outline object-cover object-top"
+                  loading="eager"
+                >
+              </button>
+
+              <button
+                type="button"
+                data-ws-card="proof"
+                aria-pressed="false"
+                class="ws-card group flex-1 w-full rounded-[12px] border border-light-outline bg-light-surface-container p-5 text-left flex items-center gap-4 hover:border-brand-blue transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
+              >
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <span class="font-display text-[22px] leading-[1.2] tracking-[-0.02em] font-bold text-brand-navy group-hover:text-brand-blue transition-colors duration-200">Prove your skills</span>
+                  <span class="font-body text-[15px] leading-[1.45] text-light-on-surface-variant">Demonstrate your capabilities through evaluated work.</span>
+                </div>
+                <img
+                  src="/images/v2-roadmap-tools.png"
+                  alt="Pathwisse tools and practical workflow screenshot"
+                  class="w-28 sm:w-32 aspect-[16/10] shrink-0 rounded-[8px] border border-light-outline object-cover object-top"
+                  loading="eager"
+                >
+              </button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Band 2: Adaptive Plan (Full-bleed White Band — Left Visual / Right Copy) -->
-      <div class="partner-band is-white">
-        <div class="partner-row reverse">
-          <div class="partner-stage">
-            <div class="partner-card road-preview-card">
-              <h4 id="pRoadTitle">Personalized Roadmap</h4>
-              <div class="pcard-pace-head">
-                <span>Weekly commitment: <strong id="partnerHours">8 h/wk</strong></span>
-                <span class="pcard-adapts">Adapts to <strong id="partnerWeeks">10 weeks</strong></span>
+        <dialog id="ws-lightbox" class="p-0 rounded-[12px] border border-light-outline bg-white max-w-[1200px] w-[calc(100%-32px)] overflow-hidden shadow-2xl backdrop:bg-brand-navy/60">
+          <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-light-outline">
+            <div class="min-w-0">
+              <strong id="ws-lightbox-title" class="block font-display text-[16px] font-bold text-brand-navy">Find your career path</strong>
+              <span id="ws-lightbox-desc" class="block font-body text-[13px] text-light-on-surface-variant">A roadmap shaped around your goals.</span>
+            </div>
+            <button type="button" id="ws-lightbox-close" class="w-11 h-11 rounded-[8px] border border-light-outline bg-light-surface text-brand-navy flex items-center justify-center hover:border-brand-blue" aria-label="Close enlarged preview">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="bg-light-surface p-3 max-h-[82vh] overflow-auto">
+            <img id="ws-lightbox-img" src="/images/v2-roadmap-fde.png" alt="Enlarged Pathwisse workspace screenshot" class="w-full h-auto rounded-[8px] border border-light-outline block">
+          </div>
+        </dialog>
+      </section>
+
+      <!-- 5. MERGED BENEFITS SECTION (REPLACES REPEATED "WHAT YOU GET" + "EVERYTHING ELSE YOU GET") -->
+      <section id="included" class="py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-2xl flex flex-col gap-2xl">
+          <div class="grid grid-cols-12 gap-2xl items-center">
+            <div class="col-span-12 lg:col-span-5">
+              <div class="p-lg rounded-xl bg-light-surface-container border border-light-outline shadow-sm">
+                <img src="/images/what_you_get_projects.jpg" alt="Flat geometric illustration of modular engineering building blocks and connected nodes" class="w-full h-80 object-cover rounded-md">
               </div>
-              <input class="pcard-slider" id="partnerPace" type="range" min="4" max="20" step="1" value="8" aria-label="Weekly commitment hours">
-              <ul class="pcard-milestones" id="pMilestones">
-                <li class="is-done"><span class="pm-dot"></span><div><strong id="pMs1">01 &nbsp;Discovery &amp; Scoping</strong><small>Completed</small></div></li>
-                <li class="is-current"><span class="pm-dot"></span><div><strong id="pMs2">02 &nbsp;Prototyping &amp; Live Data</strong><small>In Progress</small></div></li>
-                <li><span class="pm-dot"></span><div><strong id="pMs3">03 &nbsp;Production Deployment &amp; Hardening</strong><small>Upcoming</small></div></li>
-              </ul>
-              <div class="pcard-float-note" id="pRoadNote">Adjust weekly hours to update your timeline anytime.</div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-7 flex flex-col gap-xl">
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">WHAT'S INCLUDED</span>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-navy text-balance">Everything required to go from roadmap to shipped code</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  One structured system combining sequential milestones, tested project repos, technical reading, and engineering reviews.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                <div class="p-lg rounded-xl bg-light-surface-container border border-light-outline hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col gap-xs">
+                  <span class="material-symbols-outlined text-brand-blue text-headline-md" aria-hidden="true">route</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-brand-navy">Structured role roadmaps</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sequential weekly milestones tailored to a specific engineering role instead of random video playlists.</p>
+                </div>
+
+                <div class="p-lg rounded-xl bg-light-surface-container border border-light-outline hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col gap-xs">
+                  <span class="material-symbols-outlined text-brand-blue text-headline-md" aria-hidden="true">deployed_code</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-brand-navy">Production-spec project labs</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Written specs with automated test harnesses, Docker environments, and realistic failure modes.</p>
+                </div>
+
+                <div class="p-lg rounded-xl bg-light-surface-container border border-light-outline hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col gap-xs">
+                  <span class="material-symbols-outlined text-brand-blue text-headline-md" aria-hidden="true">menu_book</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-brand-navy">Blogs, papers &amp; case studies</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Architecture teardowns, research summaries, and production postmortems paired with each module.</p>
+                </div>
+
+                <div class="p-lg rounded-xl bg-light-surface-container border border-light-outline hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col gap-xs">
+                  <span class="material-symbols-outlined text-brand-blue text-headline-md" aria-hidden="true">rate_review</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-brand-navy">Working-engineer PR reviews</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Line-by-line feedback on edge cases, API boundaries, and code structure before you ship.</p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="partner-copy">
-            <h3 id="pBand2Title">Start at your level, with a plan that adapts to you</h3>
-            <p id="pBand2Desc">Whether you are launching your career or pivoting roles, Pathwisse assesses your current capabilities and builds a flexible roadmap around your schedule.</p>
-            <a class="text-cta" id="pBand2Cta" href="/career-paths">See how adaptive plans work <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+
+          <!-- Return to Track Selection CTA -->
+          <div class="p-lg rounded-xl bg-light-surface-container-low border border-light-outline flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-display text-title-md text-brand-navy">Ready to pick a direction?</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Compare the four tracks and start with the one that matches your target role.</span>
+            </div>
+            <a href="#roadmaps" class="pw-btn pw-btn-primary">
+              <span data-design-text-token="label-lg">Explore roadmaps</span>
+              <span class="material-symbols-outlined pw-btn-arrow" aria-hidden="true">arrow_upward</span>
+            </a>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Band 3: Credible Proof (Left Copy / Right Cool Visual) -->
-      <div class="partner-band">
-        <div class="partner-row">
-          <div class="partner-copy">
-            <h3 id="pBand3Title">Build credible proof of what you can actually do</h3>
-            <p id="pBand3Desc">Don't just collect attendance certificates. Document your reasoning, defend your design choices, and build a verified portfolio of real work reviewed by industry peers.</p>
-            <a class="text-cta" id="pBand3Cta" href="/projects">Explore verified student &amp; professional work <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+      <!-- 6. SUBSTANTIATED TRUST & VERIFICATION (NO INVENTED TESTIMONIALS OR FAKE METRICS) -->
+      <section id="proof" class="py-section bg-tint-blue border-y border-light-outline">
+        <div class="max-w-7xl mx-auto px-2xl flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-end justify-between gap-lg">
+            <div class="flex flex-col gap-sm max-w-2xl">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-navy uppercase">SUBSTANTIATED PROOF</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-navy text-balance">How every project is verified before completion</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-brand-navy/80 max-w-md text-pretty">
+              Progress is measured by passing automated test suites and completing structured PR reviews—never by clicking through videos.
+            </p>
           </div>
-          <div class="partner-stage is-cool">
-            <div class="partner-card proof-preview-card">
-              <div class="pcard-proof-grid">
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Proof Card 1: Curriculum Scope -->
+            <article class="h-full p-xl rounded-2xl bg-light-surface-container border border-light-outline shadow-sm flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">CURRICULUM SCOPE</span>
+                <h3 class="font-display text-title-lg text-brand-navy">2 live tracks ready today</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Start immediately with Forward Deployed Engineer (7 labs, 4 projects) and System Design (6 labs, 4 projects), with AI Engineer and Agentic AI in development.
+                </p>
+              </div>
+              <div class="pt-md border-t border-light-outline flex items-center justify-between">
+                <span class="font-mono text-mono-md font-semibold text-brand-navy">13 LIVE LABS · 8 PROJECTS</span>
+                <span class="material-symbols-outlined text-brand-blue text-title-lg" aria-hidden="true">fact_check</span>
+              </div>
+            </article>
+
+            <!-- Proof Card 2: Automated Verification -->
+            <article class="h-full p-xl rounded-2xl bg-light-surface-container border border-light-outline shadow-sm flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">TEST HARNESSES</span>
+                <h3 class="font-display text-title-lg text-brand-navy">Verified against real failure modes</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Every project repository ships with integration checks for retries, rate limits, schema validation, and concurrency before you submit.
+                </p>
+              </div>
+              <div class="pt-md border-t border-light-outline flex items-center justify-between">
+                <span class="font-mono text-mono-md font-semibold text-success">CI &amp; LOAD-TEST CHECKED</span>
+                <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">verified</span>
+              </div>
+            </article>
+
+            <!-- Proof Card 3: Engineering Review Rubric -->
+            <article class="h-full p-xl rounded-2xl bg-light-surface-container border border-light-outline shadow-sm flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">CODE REVIEW RUBRIC</span>
+                <h3 class="font-display text-title-lg text-brand-navy">Reviewed by working engineers</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Submissions receive written feedback on error handling, observability, and API trade-offs modeled on production team reviews.
+                </p>
+              </div>
+              <div class="pt-md border-t border-light-outline flex items-center justify-between">
+                <span class="font-mono text-mono-md font-semibold text-brand-navy">LINE-BY-LINE PR FEEDBACK</span>
+                <span class="material-symbols-outlined text-brand-blue text-title-lg" aria-hidden="true">code</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Repeated Track-Selection CTA after Proof -->
+          <div class="p-lg rounded-xl bg-light-surface-container border border-light-outline flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-display text-title-md text-brand-navy">See which roadmap fits your next role</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Review the four tracks and start your first lab in minutes.</span>
+            </div>
+            <a href="#roadmaps" class="pw-btn pw-btn-primary">
+              <span data-design-text-token="label-lg">Choose your roadmap</span>
+              <span class="material-symbols-outlined pw-btn-arrow" aria-hidden="true">arrow_upward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PRICING -->
+      <section id="pricing" class="py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-2xl flex flex-col gap-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">PRICING</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-navy text-balance">One membership, every roadmap</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Full access to all 4 role-based tracks, real-world projects, case studies, and PR reviews.</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-lg items-stretch">
+            <article class="col-span-12 md:col-span-4 h-full p-xl rounded-xl bg-light-surface-container border border-light-outline hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-xl">
+              <div class="flex flex-col gap-lg">
                 <div>
-                  <span class="pcard-eyebrow">CAPABILITY RECORD</span>
-                  <h4 id="pProofTitle">Customer Integration &amp; Multi-Region Sync</h4>
-                  <p class="pcard-verified" id="pProofSub"><span class="pcard-vdot">✓</span> Verified Capability · Peer &amp; Mentor Reviewed</p>
-                  <div class="pcard-ev-label">Evidence</div>
-                  <ul class="pcard-ev-list" id="pEvidenceList">
-                    <li><button type="button" class="ev-check is-checked" data-ev="0" aria-pressed="true"><span>✓</span><em id="pEv0">Problem definition &amp; user constraints</em></button></li>
-                    <li><button type="button" class="ev-check is-checked" data-ev="1" aria-pressed="true"><span>✓</span><em id="pEv1">Working prototype &amp; architecture design</em></button></li>
-                    <li><button type="button" class="ev-check is-checked" data-ev="2" aria-pressed="true"><span>✓</span><em id="pEv2">Trade-off analysis &amp; performance validation</em></button></li>
-                  </ul>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-navy uppercase">Monthly</span>
+                  <div class="flex items-baseline gap-xs mt-xs">
+                    <span data-design-text-token="display-lg" class="font-display text-display-lg text-brand-navy tabular-nums">₹699</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ month</span>
+                  </div>
                 </div>
-                <div class="pcard-proof-art" aria-hidden="true">
-                  <svg viewBox="0 0 110 130" fill="none">
-                    <rect x="14" y="18" width="82" height="94" rx="12" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.3"/>
-                    <circle cx="55" cy="52" r="18" fill="#FFFFFF" stroke="#16856B" stroke-width="1.8"/>
-                    <path d="M47 52l5 5 11-11" stroke="#16856B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="28" y="82" width="54" height="6" rx="3" fill="#2652D5" opacity=".28"/>
-                    <rect x="34" y="94" width="42" height="6" rx="3" fill="#E8A13A" opacity=".75"/>
-                  </svg>
+                <ul class="flex flex-col gap-sm pt-md border-t border-light-outline font-body text-body-sm text-light-on-surface">
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">All 4 role-based roadmaps</span></li>
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">All labs &amp; project test harnesses</span></li>
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">Blogs, research &amp; case studies</span></li>
+                </ul>
+              </div>
+              <button type="button" class="w-full py-sm px-lg rounded bg-light-surface text-brand-navy font-label text-label-lg border border-light-outline hover:border-brand-navy transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Start monthly</span>
+              </button>
+            </article>
+
+            <article class="col-span-12 md:col-span-4 h-full p-xl rounded-xl bg-light-surface-container border-2 border-light-primary hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-xl">
+              <div class="flex flex-col gap-lg">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">Yearly</span>
+                    <span data-design-text-token="mono-md" class="px-sm py-xs rounded-full bg-tint-blue text-brand-navy font-mono text-mono-md font-semibold">BEST VALUE</span>
+                  </div>
+                  <div class="flex items-baseline gap-xs mt-xs">
+                    <span data-design-text-token="display-lg" class="font-display text-display-lg text-brand-navy tabular-nums">₹4,999</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ year</span>
+                  </div>
                 </div>
+                <ul class="flex flex-col gap-sm pt-md border-t border-light-outline font-body text-body-sm text-light-on-surface">
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">Everything in Monthly</span></li>
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">Priority mentor PR reviews</span></li>
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">Weekly working-engineer office hours</span></li>
+                </ul>
               </div>
-              <div class="pcard-proof-bar">
-                <span id="pProofCounter">3 / 3 evidence items documented</span>
-                <span class="pcard-proof-tag">Ready for peer review</span>
+              <button type="button" class="w-full py-sm px-lg rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Choose yearly</span>
+              </button>
+            </article>
+
+            <article class="col-span-12 md:col-span-4 h-full p-xl rounded-xl bg-light-surface-container border border-light-outline hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-xl">
+              <div class="flex flex-col gap-lg">
+                <div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-navy uppercase">Lifetime</span>
+                  <div class="flex items-baseline gap-xs mt-xs">
+                    <span data-design-text-token="display-lg" class="font-display text-display-lg text-brand-navy tabular-nums">₹12,999</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">one-time</span>
+                  </div>
+                </div>
+                <ul class="flex flex-col gap-sm pt-md border-t border-light-outline font-body text-body-sm text-light-on-surface">
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">Permanent access to all future tracks</span></li>
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">Unlimited PR &amp; architecture reviews</span></li>
+                  <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-brand-blue text-title-md" aria-hidden="true">check</span><span data-design-text-token="body-sm">Alumni referral &amp; hiring board</span></li>
+                </ul>
               </div>
+              <button type="button" class="w-full py-sm px-lg rounded bg-light-surface text-brand-navy font-label text-label-lg border border-light-outline hover:border-brand-navy transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Get lifetime access</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FAQ -->
+      <section class="py-section bg-light-surface-container-low border-y border-light-outline">
+        <div class="max-w-7xl mx-auto px-2xl grid grid-cols-12 gap-xl">
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">FAQ</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-navy text-balance">Common questions</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Need help picking a track? Email <a href="mailto:hello@pathwisse.in" class="text-brand-blue font-medium hover:underline">hello@pathwisse.in</a>.
+            </p>
+          </div>
+
+          <div class="col-span-12 lg:col-span-8">
+            <div class="rounded-xl bg-light-surface-container border border-light-outline divide-y divide-light-outline">
+              <details class="group px-xl py-lg" open>
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-brand-navy">Which roadmap should I pick first?</span>
+                  <span class="material-symbols-outlined text-brand-navy group-open:rotate-180 transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-sm">
+                  If you want broad full-stack and customer integration skills, start with Forward Deployed Engineer. If you are preparing for backend or distributed systems roles, pick System Design.
+                </p>
+              </details>
+              <details class="group px-xl py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-brand-navy">Can I switch tracks after joining?</span>
+                  <span class="material-symbols-outlined text-brand-navy group-open:rotate-180 transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-sm text-pretty">
+                  Yes. Your membership unlocks all four roadmaps, all project labs, and the entire reading library at once.
+                </p>
+              </details>
+              <details class="group px-xl py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-brand-navy">Who reviews the real-world projects?</span>
+                  <span class="material-symbols-outlined text-brand-navy group-open:rotate-180 transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-sm">
+                  Automated test suites verify correctness first, followed by line-by-line PR reviews from working engineers.
+                </p>
+              </details>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 12. Frequently Asked Questions -->
-    <section class="band faq-section" id="faq" aria-labelledby="faqTitle" data-reveal>
-      <div class="faq-layout">
-        <div class="faq-intro">
-          <span class="eyebrow"><span class="dot"></span> Frequently Asked Questions</span>
-          <h2 id="faqTitle">Clear answers on how Pathwisse works.</h2>
-          <p class="faq-lead">Everything you need to know about our simulation-first learning model, career discovery, mentorship, and accessibility.</p>
-          <a class="text-cta" href="/help">Visit the help center →</a>
-        </div>
-        <div class="faq-list" role="region" aria-label="Frequently asked questions">
-          <article class="faq-item is-open">
-            <h3>
-              <button type="button" class="faq-trigger" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1">
-                <span class="faq-num">01</span>
-                <span class="faq-q">How is Pathwisse different from video-course platforms?</span>
-                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
-              <div class="faq-panel-inner">
-                <p>Instead of passive lectures, every skill connects directly to interactive simulations, real-world project briefs, and rubric-backed evaluation.</p>
+      <!-- 9. FINAL CTA (OUTCOME-FOCUSED) -->
+      <section class="py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-2xl">
+          <div class="p-2xl rounded-xl bg-light-surface-container border border-light-outline shadow-sm grid grid-cols-12 gap-xl items-center">
+            <div class="col-span-12 lg:col-span-8 flex flex-col gap-sm">
+              <div class="inline-flex items-center gap-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-blue" aria-hidden="true"></span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-navy uppercase">START TODAY</span>
               </div>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-brand-navy text-balance">Choose your roadmap and ship your first project.</h2>
             </div>
-          </article>
-          <article class="faq-item">
-            <h3>
-              <button type="button" class="faq-trigger" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
-                <span class="faq-num">02</span>
-                <span class="faq-q">How do I know which career path fits me?</span>
-                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
-              <div class="faq-panel-inner">
-                <p>Use <a href="/career-discovery">Career Discovery</a> to compare how Product, Growth, and Systems roles actually solve problems before committing to a full roadmap.</p>
-              </div>
+            <div class="col-span-12 lg:col-span-4 flex flex-wrap lg:justify-end gap-md">
+              <a href="#roadmaps" class="pw-btn pw-btn-primary">
+                <span data-design-text-token="label-lg">Choose your roadmap</span>
+                <span class="material-symbols-outlined pw-btn-arrow" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
-          </article>
-          <article class="faq-item">
-            <h3>
-              <button type="button" class="faq-trigger" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
-                <span class="faq-num">03</span>
-                <span class="faq-q">What are job simulations and real-world projects?</span>
-                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
-              <div class="faq-panel-inner">
-                <p>Job simulations let you investigate realistic workplace incidents under time and metric constraints. Real-world projects produce portfolio-ready specifications, models, or code.</p>
-              </div>
-            </div>
-          </article>
-          <article class="faq-item">
-            <h3>
-              <button type="button" class="faq-trigger" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
-                <span class="faq-num">04</span>
-                <span class="faq-q">How do mentorship and peer reviews work?</span>
-                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
-              <div class="faq-panel-inner">
-                <p>Learners share drafts in channel teardowns and receive structured feedback against explicit rubrics during community reviews and office hours.</p>
-              </div>
-            </div>
-          </article>
-          <article class="faq-item">
-            <h3>
-              <button type="button" class="faq-trigger" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
-                <span class="faq-num">05</span>
-                <span class="faq-q">What does pricing look like?</span>
-                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
-              <div class="faq-panel-inner">
-                <p>Public exploration and interactive previews are free. Paid workspace access and billing details are documented on the <a href="/pricing">Pricing</a> page.</p>
-              </div>
-            </div>
-          </article>
-          <article class="faq-item">
-            <h3>
-              <button type="button" class="faq-trigger" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6">
-                <span class="faq-num">06</span>
-                <span class="faq-q">Is Pathwisse accessible with keyboard navigation and reduced motion?</span>
-                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
-              <div class="faq-panel-inner">
-                <p>Yes. All interactive tabs, sliders, accordions, and dialogs support full keyboard navigation, WCAG 2.2 AA contrast, and <code>prefers-reduced-motion</code>.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. Final Call to Action (Interactive Human Transformation) -->
-    <section class="final-cta" id="pre-footer" aria-labelledby="finalCtaTitle" data-reveal>
-      <div class="final-cta-grid">
-        <div class="final-cta-copy">
-          <span class="eyebrow"><span class="dot"></span> Human Transformation</span>
-          <h2 id="finalCtaTitle">Potential is everywhere.<br><span>Proof changes everything.</span></h2>
-          <p>Discover your direction, build real work, and demonstrate what you can do.</p>
-          <div class="hero-ctas">
-            <button class="pill green" data-start>Start for free <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
-            <a class="text-cta" href="/career-paths">Explore all paths →</a>
           </div>
         </div>
+      </section>
 
-        <div class="pf-stage-box">
-          <div class="pf-visual" id="prefooterArch" data-stage="5">
-            <svg viewBox="0 0 440 280" fill="none" aria-label="Interactive architectural diagram of human transformation across 5 stages">
-              <!-- Isometric Foundation Grid (Stage 1+) -->
-              <g class="pf-layer pf-s1">
-                <polygon points="220,234 388,162 220,90 52,162" fill="#FAF9F5" stroke="#DCE2EC" stroke-width="1.2"/>
-                <polygon points="220,214 348,162 220,110 92,162" fill="#EDF2FC" stroke="#B8C5D8" stroke-width="1.1"/>
-                <line x1="136" y1="126" x2="304" y2="198" stroke="#DCE2EC" stroke-width="1" stroke-dasharray="3 3"/>
-                <line x1="304" y1="126" x2="136" y2="198" stroke="#DCE2EC" stroke-width="1" stroke-dasharray="3 3"/>
-              </g>
+    </main>
 
-              <!-- Stage 2: Discovery (Cobalt Blue #2652D5 branching pathways) -->
-              <g class="pf-layer pf-s2">
-                <path d="M220 162 L112 118 L86 118" stroke="#2652D5" stroke-width="2" stroke-linecap="round"/>
-                <path d="M220 162 L328 118 L354 118" stroke="#2652D5" stroke-width="2" stroke-linecap="round"/>
-                <path d="M220 162 L134 206" stroke="#2652D5" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
-                <path d="M220 162 L306 206" stroke="#2652D5" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
-                <circle cx="86" cy="118" r="5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.8"/>
-                <circle cx="354" cy="118" r="5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.8"/>
-                <circle cx="134" cy="206" r="4.5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.6"/>
-                <circle cx="306" cy="206" r="4.5" fill="#EDF2FC" stroke="#2652D5" stroke-width="1.6"/>
-              </g>
+    <!--FOOTER-->
 
-              <!-- Stage 3: Development (Emerald Teal #16856B structural capability layers) -->
-              <g class="pf-layer pf-s3">
-                <polygon points="220,188 286,162 220,136 154,162" fill="#E6F4F0" fill-opacity="0.85" stroke="#16856B" stroke-width="1.6"/>
-                <polygon points="220,174 266,156 220,138 174,156" fill="#FFFFFF" fill-opacity="0.9" stroke="#16856B" stroke-width="1.5"/>
-                <line x1="174" y1="156" x2="174" y2="170" stroke="#16856B" stroke-width="1.4"/>
-                <line x1="266" y1="156" x2="266" y2="170" stroke="#16856B" stroke-width="1.4"/>
-                <line x1="220" y1="174" x2="220" y2="188" stroke="#16856B" stroke-width="1.4"/>
-              </g>
+  </div>
 
-              <!-- Stage 4: Experience (Golden Amber #E8A13A functional bridges & applied work) -->
-              <g class="pf-layer pf-s4">
-                <path d="M154 162 Q120 140 86 118" stroke="#E8A13A" stroke-width="2.2" fill="none"/>
-                <path d="M286 162 Q320 140 354 118" stroke="#E8A13A" stroke-width="2.2" fill="none"/>
-                <rect x="64" y="92" width="44" height="20" rx="5" fill="#FDF3E2" stroke="#E8A13A" stroke-width="1.5"/>
-                <rect x="332" y="92" width="44" height="20" rx="5" fill="#FDF3E2" stroke="#E8A13A" stroke-width="1.5"/>
-                <circle cx="120" cy="140" r="3.5" fill="#E8A13A"/>
-                <circle cx="320" cy="140" r="3.5" fill="#E8A13A"/>
-              </g>
+  <script>
+    (function () {
+      const chapters = {
+        roadmaps: {
+          title: 'Pathwisse · Forward Deployed Engineer',
+          badge: '4 / 7 MODULES',
+          caption: 'Chapter 1 · Role-based roadmaps',
+          duration: '0:45',
+          playedTime: '0:18 / 0:45',
+          idleTime: '0:00 / 0:45',
+          progressWidth: 'w-2/5'
+        },
+        lessons: {
+          title: 'Pathwisse · Lesson 4.1 Interactive Lab',
+          badge: 'CONCEPT CHECK',
+          caption: 'Chapter 2 · Lessons & practice',
+          duration: '0:50',
+          playedTime: '0:22 / 0:50',
+          idleTime: '0:00 / 0:50',
+          progressWidth: 'w-1/2'
+        },
+        projects: {
+          title: 'Pathwisse · Multi-Tenant Webhook Relay',
+          badge: '4 / 4 TESTS PASSING',
+          caption: 'Chapter 3 · Real-world projects',
+          duration: '0:45',
+          playedTime: '0:30 / 0:45',
+          idleTime: '0:00 / 0:45',
+          progressWidth: 'w-2/3'
+        },
+        reviews: {
+          title: 'Pathwisse · Pull Request #42 Review',
+          badge: 'RUBRIC ACTIVE',
+          caption: 'Chapter 4 · PR reviews',
+          duration: '0:40',
+          playedTime: '0:25 / 0:40',
+          idleTime: '0:00 / 0:40',
+          progressWidth: 'w-3/5'
+        }
+      };
 
-              <!-- Stage 5: Transformation (Ecosystem nodes & verified crown) -->
-              <g class="pf-layer pf-s5">
-                <polygon points="220,44 294,76 220,108 146,76" fill="none" stroke="#132B4F" stroke-width="1.2" stroke-dasharray="4 3"/>
-                <line x1="220" y1="44" x2="220" y2="96" stroke="#2652D5" stroke-width="1.3"/>
-                <line x1="146" y1="76" x2="174" y2="156" stroke="#16856B" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <line x1="294" y1="76" x2="266" y2="156" stroke="#E8A13A" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <circle cx="220" cy="44" r="5" fill="#2652D5" stroke="#132B4F" stroke-width="1.4"/>
-                <circle cx="146" cy="76" r="4.5" fill="#16856B" stroke="#132B4F" stroke-width="1.4"/>
-                <circle cx="294" cy="76" r="4.5" fill="#E8A13A" stroke="#132B4F" stroke-width="1.4"/>
-              </g>
+      let activeTab = 'roadmaps';
+      let playing = false;
 
-              <!-- Persistent Central Human Entity (Present in all 5 stages) -->
-              <g class="pf-entity">
-                <ellipse cx="220" cy="162" rx="18" ry="8" fill="#132B4F" fill-opacity="0.14"/>
-                <path d="M208 158 C208 142 232 142 232 158 Z" fill="#132B4F"/>
-                <polygon points="220,104 231,111 231,146 220,153" fill="#2652D5"/>
-                <polygon points="220,104 209,111 209,146 220,153" fill="#132B4F"/>
-                <circle cx="220" cy="95" r="7.5" fill="#E8A13A" stroke="#132B4F" stroke-width="1.8"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
+      const tabs = document.querySelectorAll('.tour-tab');
+      const panels = document.querySelectorAll('.tour-panel');
+      const workspaceTitle = document.getElementById('tour-workspace-title');
+      const workspaceBadge = document.getElementById('tour-workspace-badge');
+      const chapterCaption = document.getElementById('tour-chapter-caption');
+      const barPlay = document.getElementById('tour-bar-play');
+      const barIcon = document.getElementById('tour-bar-icon');
+      const barLabel = document.getElementById('tour-bar-label');
+      const progress = document.getElementById('tour-progress');
+      const timeEl = document.getElementById('tour-time');
 
-    <div class="support" aria-label="Learning experience">
-      <div class="support-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg> Project-based learning</div>
-      <div class="support-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-4A8 8 0 1 1 20 11Z"/><path d="M8 11h8m-8 3h5"/></svg> Real-time mentorship</div>
-      <div class="support-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M1 19v-2a4 4 0 0 1 4-4m18 6v-2a4 4 0 0 0-4-4"/></svg> A community that grows with you</div>
-    </div>
-    <div class="footer-note">Potential is everywhere. Proof changes everything.</div>
-</main>
-<!--FOOTER-->
+      function renderTour() {
+        const data = chapters[activeTab];
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.tourTab === activeTab;
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            tab.className = 'tour-tab inline-flex items-center gap-xs px-md py-sm rounded-full bg-brand-navy text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          } else {
+            tab.className = 'tour-tab inline-flex items-center gap-xs px-md py-sm rounded-full bg-light-surface-container border border-light-outline text-brand-navy hover:border-brand-blue font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          }
+        });
 
-<dialog class="dialog" id="detail">
-  <button class="dialog-close" aria-label="Close dialog">×</button>
-  <div id="dialogContent"></div>
-</dialog>
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== 'tour-panel-' + activeTab;
+        });
 
-<script src="/global-logo-wall.js" defer></script>
-<script src="/header.js" defer></script>
-<script src="/home.js" defer></script>
+        if (workspaceTitle) workspaceTitle.textContent = data.title;
+        if (workspaceBadge) workspaceBadge.textContent = data.badge;
+        if (chapterCaption) chapterCaption.textContent = data.caption;
+        if (barIcon) barIcon.textContent = playing ? 'pause' : 'play_arrow';
+        if (barLabel) barLabel.textContent = playing ? 'Pause chapter' : 'Play chapter';
+        if (progress) progress.className = (playing ? data.progressWidth : 'w-0') + ' h-full bg-brand-blue rounded-full transition-all duration-state-change ease-state-change';
+        if (timeEl) timeEl.textContent = playing ? data.playedTime : data.idleTime;
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', function () {
+          activeTab = tab.dataset.tourTab;
+          playing = true;
+          renderTour();
+
+      document.querySelectorAll('[data-start]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.dispatchEvent(new Event('pw:header-close'));
+          const target = document.getElementById('roadmaps');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          else window.location.href = '/signup';
+        });
+      });
+        });
+      });
+
+      if (barPlay) {
+        barPlay.addEventListener('click', function () {
+          playing = !playing;
+          renderTour();
+        });
+      }
+
+      renderTour();
+
+      const megaTriggers = Array.from(document.querySelectorAll('[data-mega-trigger]'));
+      const megaPanel = document.getElementById('mega-menu-panel');
+      const megaBackdrop = document.getElementById('mega-menu-backdrop');
+      const megaPanes = Array.from(document.querySelectorAll('[data-mega-pane]'));
+      const megaLinks = document.querySelectorAll('[data-mega-link]');
+      const headerWrapper = document.getElementById('site-header-wrapper');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobilePanel = document.getElementById('mobile-nav-panel');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+      const mobileAccordions = document.querySelectorAll('[data-mobile-accordion]');
+      const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+
+      let activeCategory = null;
+
+      function setTriggerActiveState(btn, isActive) {
+        const chevron = btn.querySelector('[data-chevron]');
+        btn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.classList.add('bg-light-primary-container', 'text-brand-blue');
+          btn.classList.remove('text-brand-navy');
+        } else {
+          btn.classList.remove('bg-light-primary-container', 'text-brand-blue');
+          btn.classList.add('text-brand-navy');
+        }
+        if (chevron) {
+          chevron.style.transform = isActive ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+      }
+
+      function openMegaMenu(category) {
+        activeCategory = category;
+        megaTriggers.forEach((btn) => {
+          setTriggerActiveState(btn, btn.getAttribute('data-mega-trigger') === category);
+        });
+        megaPanes.forEach((pane) => {
+          pane.hidden = pane.getAttribute('data-mega-pane') !== category;
+        });
+        if (megaPanel) megaPanel.setAttribute('data-open', 'true');
+        if (megaBackdrop) megaBackdrop.setAttribute('data-open', 'true');
+      }
+
+      function closeMegaMenu(returnFocus) {
+        const previousCategory = activeCategory;
+        activeCategory = null;
+        megaTriggers.forEach((btn) => setTriggerActiveState(btn, false));
+        if (megaPanel) megaPanel.setAttribute('data-open', 'false');
+        if (megaBackdrop) megaBackdrop.setAttribute('data-open', 'false');
+        if (returnFocus && previousCategory) {
+          const prevBtn = megaTriggers.find((b) => b.getAttribute('data-mega-trigger') === previousCategory);
+          if (prevBtn) prevBtn.focus();
+        }
+      }
+
+      megaTriggers.forEach((btn, index) => {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const category = btn.getAttribute('data-mega-trigger');
+          if (activeCategory === category) {
+            closeMegaMenu(false);
+          } else {
+            openMegaMenu(category);
+          }
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = megaTriggers[(index + 1) % megaTriggers.length];
+            next.focus();
+            if (activeCategory) openMegaMenu(next.getAttribute('data-mega-trigger'));
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = megaTriggers[(index - 1 + megaTriggers.length) % megaTriggers.length];
+            prev.focus();
+            if (activeCategory) openMegaMenu(prev.getAttribute('data-mega-trigger'));
+          }
+        });
+      });
+
+      megaLinks.forEach((link) => {
+        link.addEventListener('click', function () {
+          closeMegaMenu(false);
+        });
+      });
+
+      if (megaBackdrop) {
+        megaBackdrop.addEventListener('click', function () {
+          closeMegaMenu(false);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (activeCategory && headerWrapper && !headerWrapper.contains(e.target)) {
+          closeMegaMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (activeCategory) {
+            closeMegaMenu(true);
+          }
+          if (mobilePanel && !mobilePanel.hidden) {
+            mobilePanel.hidden = true;
+            if (mobileToggle) {
+              mobileToggle.setAttribute('aria-expanded', 'false');
+              mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+              mobileToggle.focus();
+            }
+            if (mobileIcon) mobileIcon.textContent = 'menu';
+          }
+        }
+      });
+
+      if (mobileToggle && mobilePanel) {
+        mobileToggle.addEventListener('click', function () {
+          const willOpen = mobilePanel.hidden;
+          mobilePanel.hidden = !willOpen;
+          mobileToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          mobileToggle.setAttribute('aria-label', willOpen ? 'Close navigation menu' : 'Open navigation menu');
+          if (mobileIcon) mobileIcon.textContent = willOpen ? 'close' : 'menu';
+        });
+      }
+
+      mobileAccordions.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('aria-controls');
+          const panel = document.getElementById(targetId);
+          const chevron = btn.querySelector('[data-chevron]');
+          const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (panel) panel.hidden = !willOpen;
+          if (chevron) chevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', function () {
+          if (mobilePanel) mobilePanel.hidden = true;
+          if (mobileToggle) {
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+          }
+          if (mobileIcon) mobileIcon.textContent = 'menu';
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const views = {
+        roadmap: {
+          title: 'Find your career path',
+          desc: 'A roadmap shaped around your goals.',
+          src: '/images/v2-roadmap-fde.png',
+          alt: 'Pathwisse Forward Deployed Engineer career roadmap workspace showing progress, modules, and lessons'
+        },
+        learning: {
+          title: 'Learn by doing',
+          desc: 'Develop skills through hands-on lessons and job simulations.',
+          src: '/images/v2-roadmap-sim.png',
+          alt: 'Pathwisse job simulation workspace screenshot'
+        },
+        projects: {
+          title: 'Build real-world projects',
+          desc: 'Apply your skills to industry-relevant challenges.',
+          src: '/images/v2-roadmap-projects.png',
+          alt: 'Pathwisse real-world projects workspace screenshot'
+        },
+        proof: {
+          title: 'Prove your skills',
+          desc: 'Demonstrate your capabilities through evaluated work.',
+          src: '/images/v2-roadmap-tools.png',
+          alt: 'Pathwisse tools and practical workflow screenshot'
+        }
+      };
+
+      const img = document.getElementById('ws-featured-img');
+      const title = document.getElementById('ws-featured-title');
+      const desc = document.getElementById('ws-featured-desc');
+      const resetBtn = document.getElementById('ws-reset-roadmap');
+      const cards = Array.from(document.querySelectorAll('[data-ws-card]'));
+      const dialog = document.getElementById('ws-lightbox');
+      const trigger = document.getElementById('ws-lightbox-trigger');
+      const closeBtn = document.getElementById('ws-lightbox-close');
+      const lbImg = document.getElementById('ws-lightbox-img');
+      const lbTitle = document.getElementById('ws-lightbox-title');
+      const lbDesc = document.getElementById('ws-lightbox-desc');
+      let currentKey = 'roadmap';
+
+      function setView(key) {
+        const next = views[key] || views.roadmap;
+        currentKey = views[key] ? key : 'roadmap';
+        if (img) {
+          img.style.opacity = '0.35';
+          window.setTimeout(() => {
+            img.src = next.src;
+            img.alt = next.alt;
+            img.style.opacity = '1';
+          }, 90);
+        }
+        if (title) title.textContent = next.title;
+        if (desc) desc.textContent = next.desc;
+        if (resetBtn) resetBtn.hidden = currentKey === 'roadmap';
+        cards.forEach((c) => {
+          const active = c.dataset.wsCard === currentKey;
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.classList.toggle('border-brand-blue', active);
+          c.classList.toggle('bg-tint-blue', active);
+        });
+      }
+
+      cards.forEach((c) => {
+        c.addEventListener('click', () => {
+          const key = c.dataset.wsCard;
+          setView(currentKey === key ? 'roadmap' : key);
+        });
+      });
+
+      if (resetBtn) resetBtn.addEventListener('click', () => setView('roadmap'));
+
+      if (trigger && dialog && lbImg && lbTitle && lbDesc) {
+        trigger.addEventListener('click', () => {
+          const v = views[currentKey] || views.roadmap;
+          lbImg.src = v.src;
+          lbImg.alt = v.alt;
+          lbTitle.textContent = v.title;
+          lbDesc.textContent = v.desc;
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+        });
+      }
+      if (closeBtn && dialog) {
+        closeBtn.addEventListener('click', () => dialog.close());
+      }
+      if (dialog) {
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -6,3 +6,5 @@ dist/
 docs/*.png
 .DS_Store
 Thumbs.db
+.amplify/
+amplify_outputs.json
