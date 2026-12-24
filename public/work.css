@@ -83,7 +83,19 @@ div.chips.wrap{margin-bottom:18px}
 .chips input:focus-visible+span{outline:2px solid var(--focus);outline-offset:3px}
 .preview-brief{position:sticky;top:110px;border:2px dashed #B8C5D8;border-radius:24px;padding:26px;display:grid;gap:10px;overflow-wrap:anywhere}
 .pw main .preview-brief h2{font-size:24px}.pw main .preview-brief h3{font-size:14px;margin-top:10px}
+/* For companies */
+.phero h1{text-wrap:balance}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fit>div{border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:16px;align-content:start}
+.fit>.yes{background:var(--ice);border-color:var(--line-strong)}
+.pw main .fit h2{font-size:22px}
+.suits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:10px}
+.suits>div{border-top:2px solid var(--line-strong);padding-top:14px;display:grid;gap:6px;align-content:start}
+.suits p{color:var(--muted);line-height:1.55;font-size:15px}
+.pw .brief-head{padding-bottom:28px;scroll-margin-top:40px}
+[data-copy][hidden]{display:none}
 @media(max-width:1000px){
+.fit,.suits{grid-template-columns:minmax(0,1fr)}
 .pw main .rungs,.cards,.from,.make,.brief{grid-template-columns:minmax(0,1fr)}
 .pw main .rungs li{min-height:0}
 .brief>nav{position:static;display:flex;flex-wrap:wrap;gap:4px 18px}

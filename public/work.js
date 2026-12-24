@@ -87,20 +87,29 @@
     const fallback = { title: 'Your problem appears here', problem: 'Not described yet.', done: 'Not described yet.' };
     const paint = () => { const d = new FormData(form); $$('[data-v]').forEach(n => n.textContent = String(d.get(n.dataset.v) || '').trim() || fallback[n.dataset.v]); };
     form.addEventListener('input', paint); paint();
+    // Outreach links carry ?ref=campaign-name, so a brief shows which message it came from.
+    const tag = new URLSearchParams(location.search).get('ref') || '', ref = /^[a-z0-9-]{1,40}$/i.test(tag) ? tag : '';
+    const copy = $('[data-copy]', form);
+    let brief = '';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(brief); $('[data-out]', form).textContent = 'Copied. You can paste it into your reply to us.'; }
+      catch { $('[data-out]', form).textContent = 'Copying is blocked in this browser. Select the text in the form instead.'; }
+    });
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
       const d = new FormData(form), get = k => String(d.get(k) || '').trim(), out = $('[data-out]', form);
-      const missing = [['title', 'the one-line problem'], ['problem', 'what happens today'], ['name', 'your name'], ['email', 'your email']].filter(([k]) => !get(k));
+      const missing = [['title', 'the one-line problem'], ['problem', 'what happens today'], ['name', 'your name'], ['email', 'your email'], ['company', 'your company']].filter(([k]) => !get(k));
       if (missing.length || !form.elements.email.checkValidity() || !d.get('consent')) {
         out.textContent = missing.length ? `Add ${missing.map(m => m[1]).join(', ')}.` : !d.get('consent') ? 'Tick the box so we can reply.' : 'Check the email address.';
         form.elements[missing[0]?.[0] || (d.get('consent') ? 'email' : 'consent')].focus(); return;
       }
-      const button = $('[type=submit]', form); button.disabled = true; out.textContent = 'Sending…';
+      const button = $('[type=submit]', form); button.disabled = true; copy.hidden = true; out.textContent = 'Sending…';
+      brief = `From: ${get('name')}, ${get('company')}\n${get('format')} · ${get('kind')} · ${get('size')} people\nAn hour a week: ${d.get('time') ? 'yes' : 'not confirmed'}${ref ? `\nRef: ${ref}` : ''}\n\n${get('title')}\n${get('problem')}\n\nGood result: ${get('done') || 'not described'}`;
       try {
-        const r = await fetch('/api/public/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: get('email'), topic: 'Companies', consent: true, message: `From: ${get('name')}\n${get('format')} · ${get('kind')}\n\n${get('title')}\n${get('problem')}\n\nGood result: ${get('done')}` }) });
-        if (!r.ok) throw Error(r.status === 503 ? 'We can’t receive briefs here yet. Copy your text before you leave.' : 'That did not send. Try again in a minute.');
+        const r = await fetch('/api/public/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: get('email'), topic: 'Companies', consent: true, message: brief }) });
+        if (!r.ok) throw Error(r.status === 429 ? 'Too many briefs just now. Try again in a few minutes.' : 'Your brief did not send. Copy it and send it in a reply to our message.');
         out.textContent = 'Brief received. We will reply by email.';
-      } catch (err) { out.textContent = err.message; button.disabled = false; }
+      } catch (err) { out.textContent = err instanceof TypeError ? 'You seem to be offline. Your brief is still here.' : err.message; copy.hidden = false; button.disabled = false; }
     });
   }
 })();

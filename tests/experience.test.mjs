@@ -15,3 +15,9 @@ test('studio is gated and writes are refused until storage exists',async()=>{
  assert.ok([401,403,503].includes(w.status),String(w.status));
 });
 test('sitemap lists public resources and omits private pages',()=>{const x=sitemap();assert.match(x,/https:\/\/pathwisse.com\/experience</);assert.match(x,/https:\/\/pathwisse.com\/resources</);assert.doesNotMatch(x,/resources\/studio|resources\/saved|resources\/sign-in|pricing\/checkout/);});
+test('company page states who it is for and collects what is needed to qualify a brief',async()=>{
+ const x=await(await get('/experience/companies?ref=email-1')).text();
+ assert.match(x,/10 to 100 people/);assert.match(x,/id="brief"/);
+ for(const n of ['kind','size','format','title','problem','done','name','email','company','time','consent'])assert.ok(x.includes(`name="${n}"`),n);
+ assert.match(await(await get('/companies')).text(),/href="\/experience\/companies"/);
+});

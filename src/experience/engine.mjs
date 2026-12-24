@@ -2299,24 +2299,52 @@ ${block("rules", "Timeline and rules", `<ol class="time">${["Register and read t
 <section class="block"><h2>Before you join</h2><p>Confidentiality, ownership of the work, any payment and whether you may show it in your portfolio are agreed in writing for each project.</p></section></div>
 <aside class="summary"><h2>At a glance</h2><dl><dt>Length</dt><dd>${p.weeks} weeks</dd><dt>Team</dt><dd>${p.team}</dd><dt>Roles</dt><dd>${p.roles}</dd><dt>Support</dt><dd>Mentor and company contact</dd></dl><button type="button" class="pill green wide" disabled>Apply</button><p class="small">Applications are not open for this sample.</p></aside></div>`;
   }
+  var companyFit = [
+    ["A good fit", ["You run a startup or growing business of about 10 to 100 people", "You have a useful piece of work nobody has time for", "One person can decide, and can give an hour a week", "You may want to hire interns or junior people"]],
+    ["Not a fit yet", ["The work is urgent, or your live product depends on it", "It needs real customer data that cannot be removed or replaced", "The request is a whole product, not one problem", "Nobody on your side can answer questions"]]
+  ];
+  var companyWork = [
+    ["Internal tools", "Replace a spreadsheet or a chat group with a simple tool your staff can run."],
+    ["Dashboards and reports", "Bring scattered numbers into one view, with a note on what they mean."],
+    ["AI assistants", "Sort requests, draft replies or search documents, with a person checking."],
+    ["Prototypes", "Turn one idea into something you can put in front of customers."],
+    ["User research", "Talk to users, find where they get stuck and suggest what to change."],
+    ["Testing", "Check a product or feature step by step and report what breaks."]
+  ];
+  var companyTerms = [
+    ["What does it cost?", "We agree the price with you after we understand the problem, and before any work starts."],
+    ["Who owns the work?", "Ownership, confidentiality and whether students may show the work are agreed in writing for each project."],
+    ["Who checks the students’ work?", "Every team is supervised. You see progress each week, so problems show up early."],
+    ["Can we hire someone from the team?", "Yes, you can talk to students about a role after the project. Neither side is obliged to."],
+    ["What happens after I send a brief?", "We read it and reply by email. If it fits, we set up a short call to agree the scope. If it doesn’t, we tell you."]
+  ];
+  var companySizes = ["1 to 9", "10 to 100", "101 to 500", "More than 500"];
   function companies() {
-    return `${sub("/experience/companies")}${head2("Bring us a problem.", "Describe it once. On the right you see the brief as students would read it.")}
+    return `${sub("/experience/companies")}${head2("Hand us the work your team never gets to.", "A supervised student team takes on one clear problem and hands over something you can use. Most projects are planned for 4 to 8 weeks.", '<p class="actions-row"><a class="pill green" href="#brief">Share a problem</a><a class="pill line" href="/projects">See sample projects</a></p>')}
+<section class="wrap fit" aria-label="Is this right for you?">${companyFit.map(([t, items], i) => `<div${i ? "" : ' class="yes"'}><h2>${t}</h2>${list2(items)}</div>`).join("")}</section>
+<section class="wrap sec"><h2>Work that suits a student team</h2><div class="suits">${companyWork.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></section>
+<section class="pband"><div class="wrap"><h2>How a project runs</h2><ol class="loop">${[["Share", "Send the problem using the form below."], ["Scope", "We agree one outcome, the length and the terms."], ["Match", "We pick a small team and a supervisor."], ["Build", "You see progress and give feedback each week."], ["Hand over", "You get the work and a guide to using it."]].map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol></div></section>
+<section class="wrap sec brief-head" id="brief"><h2>Tell us the problem</h2><p class="lead">A few lines are enough. The preview shows the brief as students would read it.</p></section>
 <div class="wrap make"><form class="cform" data-brief novalidate>
 <fieldset><legend>Your business</legend><div class="chips pick-kind">${Object.entries(kinds).map(([k, t], i) => `<label><input type="radio" name="kind" value="${t}"${i ? "" : " checked"}><span>${t}</span></label>`).join("")}</div></fieldset>
+<fieldset><legend>How many people work there?</legend><div class="chips pick-kind">${companySizes.map((t, i) => `<label><input type="radio" name="size" value="${t}"${i === 1 ? " checked" : ""}><span>${t}</span></label>`).join("")}</div></fieldset>
 <fieldset><legend>What do you want?</legend><div class="chips pick-kind"><label><input type="radio" name="format" value="Company project" checked><span>A team to work on it</span></label><label><input type="radio" name="format" value="Company challenge"><span>A challenge many can enter</span></label></div></fieldset>
 <p><label for="b-title">The problem in one line</label><input id="b-title" name="title" maxlength="100" placeholder="Orders get lost between phone and chat"></p>
 <p><label for="b-problem">What happens today?</label><textarea id="b-problem" name="problem" rows="3" maxlength="600"></textarea></p>
 <p><label for="b-done">What would a good result look like?</label><textarea id="b-done" name="done" rows="2" maxlength="300"></textarea></p>
 <div class="two"><p><label for="b-name">Your name</label><input id="b-name" name="name" maxlength="80" autocomplete="name"></p><p><label for="b-email">Work email</label><input id="b-email" name="email" type="email" maxlength="254" autocomplete="email"></p></div>
+<p><label for="b-company">Company name or website</label><input id="b-company" name="company" maxlength="120" autocomplete="organization"></p>
+<label class="consent"><input type="checkbox" name="time" value="yes"> <span>Someone here can give the team an hour a week.</span></label>
 <label class="consent"><input type="checkbox" name="consent"> <span>Pathwisse may email me about this brief.</span></label>
-<button class="pill green wide" type="submit">Send brief</button><p class="small">Don’t include confidential data. We agree terms before anything is shared with students.</p><p class="form-out" role="status" data-out></p></form>
-<aside class="preview-brief" aria-label="Preview of your brief"><p class="small">Preview</p><p class="who"><span data-v="format">Company project</span> \xB7 <span data-v="kind">Startup</span></p><h2 data-v="title">Your problem appears here</h2><h3>What happens today</h3><p data-v="problem">Not described yet.</p><h3>A good result</h3><p data-v="done">Not described yet.</p></aside></div><div class="tail"></div>`;
+<button class="pill green wide" type="submit">Send brief</button><p class="small">Don’t include confidential data. We agree terms before anything is shared with students.</p><p class="form-out" role="status" data-out></p><button class="pill line" type="button" data-copy hidden>Copy my brief</button></form>
+<aside class="preview-brief" aria-label="Preview of your brief"><p class="small">Preview</p><p class="who"><span data-v="format">Company project</span> \xB7 <span data-v="kind">Startup</span></p><h2 data-v="title">Your problem appears here</h2><h3>What happens today</h3><p data-v="problem">Not described yet.</p><h3>A good result</h3><p data-v="done">Not described yet.</p></aside></div>
+<section class="wrap sec faq"><div><h2>Before you decide</h2></div><div>${companyTerms.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section><div class="tail"></div>`;
   }
   function renderWorkPages(path, params = new URLSearchParams(), shell, { preview = false } = {}) {
     const page = (title, description, body2, noindex = false) => document_({ path, shell, title, description, noindex: noindex || params.size > 0, body: body2, css: "work", js: "work" });
     if (path === "/experience") return page("Experience", "Job simulations, company challenges and supervised company projects for students and working professionals.", hub());
     if (path === "/job-simulations") return page("Job simulations", "Work a ticket from your career map at a simulated desk, manage a budget and update your manager.", simulations());
-    if (path === "/experience/companies") return page("For companies", "Share a problem for a supervised student project or an open challenge.", companies());
+    if (path === "/experience/companies") return page("Student project teams for startups and growing businesses", "Hand one contained problem to a supervised student team: internal tools, dashboards, AI assistants, prototypes, research and testing.", companies());
     if (path === "/challenges") {
       const c = challenges.find((x) => x.id === params.get("id"));
       return page(c ? c.title : "Company challenges", "Challenge statements from companies, with context, deliverables and judging.", c ? challengeDetail(c, preview ? params.get("state") : "") : challengeList(), Boolean(c));
