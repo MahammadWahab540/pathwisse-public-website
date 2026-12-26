@@ -73,6 +73,95 @@
     .footer .brand-accent{color:#1B57F0}
     .footer p{font-size:13px;color:#55565E;margin-top:8px}
     @media(max-width:850px){.footer-inner{grid-template-columns:repeat(2,1fr)}}
+    /* Testimonials Carousel (adapted to Pathwisse design tokens) */
+    .pw-testimonials-section{
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(60% 55% at 12% 85%, rgba(238,243,255,0.95) 0%, rgba(238,243,255,0) 70%),
+        radial-gradient(50% 50% at 92% 20%, rgba(238,243,255,0.8) 0%, rgba(238,243,255,0) 70%),
+        #FAF9F5;
+    }
+    .pw-testi-stage{position:relative;padding:0 76px}
+    .pw-testi-nav{
+      position:absolute;top:50%;transform:translateY(-50%);z-index:20;
+      width:44px;height:44px;border-radius:999px;
+      display:inline-flex;align-items:center;justify-content:center;
+      background:#FFFFFF;border:1px solid #E6E3DA;color:#16386B;
+      box-shadow:0 4px 12px rgba(19,43,79,0.06);
+      transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,opacity 150ms ease;
+      cursor:pointer;
+    }
+    .pw-testi-nav--prev{left:0}
+    .pw-testi-nav--next{right:0}
+    .pw-testi-nav:hover:not(:disabled){border-color:#1B57F0;color:#1B57F0;background:#FFFFFF}
+    .pw-testi-nav:disabled{opacity:0.42;cursor:not-allowed}
+    @media(max-width:639px){
+      .pw-testi-stage{padding:0 48px}
+      .pw-testi-nav{width:38px;height:38px}
+    }
+    .pw-testi-viewport{overflow:hidden;width:100%}
+    .pw-testi-rows{display:block}
+    .pw-testi-track{
+      display:flex;gap:24px;
+      transition:transform 320ms cubic-bezier(0.22,1,0.36,1);
+      will-change:transform;
+    }
+    .pw-testi-track--offset{margin-top:24px;margin-left:110px}
+    @media(max-width:1023px){
+      .pw-testi-track--offset{margin-left:56px}
+    }
+    @media(max-width:639px){
+      .pw-testi-track--offset{margin-left:0}
+    }
+    .pw-testi-card{
+      flex:0 0 460px;
+      width:460px;
+      height:280px;
+      padding:32px;
+      box-shadow:0 4px 16px rgba(19,43,79,0.04);
+    }
+    @media(max-width:1023px){
+      .pw-testi-card{flex:0 0 360px;width:360px;height:280px;padding:24px}
+    }
+    @media(max-width:639px){
+      .pw-testi-card{flex:0 0 100%;width:100%;height:auto;min-height:250px;padding:20px}
+    }
+    .pw-testi-quote{
+      font-family:Georgia,'Times New Roman',serif;
+      font-size:56px;line-height:0.65;
+      color:rgba(27,87,240,0.16);
+      user-select:none;
+      display:inline-block;
+      margin-top:8px;
+    }
+    .pw-testi-text{
+      font-size:15px;
+      line-height:1.55;
+      display:-webkit-box;
+      -webkit-line-clamp:4;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .pw-testi-avatar{
+      width:56px;height:56px;border-radius:999px;flex-shrink:0;
+      display:inline-flex;align-items:center;justify-content:center;
+      font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;
+      border:2px solid #E6E3DA;
+      overflow:hidden;
+    }
+    .pw-testi-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+    .pw-testi-avatar img.pw-testi-img-top{object-position:center 12%}
+    .pw-testi-avatar--blue{background:#EEF3FF;color:#1B57F0}
+    .pw-testi-avatar--violet{background:#F1EFFF;color:#5B4BF0}
+    .pw-testi-avatar--amber{background:#FFF6E5;color:#B45309}
+    .pw-testi-avatar--coral{background:#FFF0EC;color:#C2410C}
+    .pw-testi-dot{
+      width:6px;height:6px;border-radius:999px;border:0;padding:0;
+      background:rgba(22,56,107,0.22);cursor:pointer;
+      transition:width 200ms ease,background-color 200ms ease;
+    }
+    .pw-testi-dot.is-active{width:18px;background:#1B57F0}
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -413,7 +502,7 @@
             </div>
 
             <div class="col-span-12 lg:col-span-7 flex flex-col gap-xl">
-              <div class="flex flex-col gap-sm">
+              <div class="flex flex-col gap-md">
                 <span data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-brand-blue uppercase">WHAT'S INCLUDED</span>
                 <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-navy text-balance">Everything required to go from roadmap to shipped code</h2>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
@@ -533,6 +622,318 @@
               <span data-design-text-token="label-lg">Choose your roadmap</span>
               <span class="material-symbols-outlined pw-btn-arrow" aria-hidden="true">arrow_upward</span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6B. TESTIMONIALS CAROUSEL -->
+      <section id="testimonials" class="pw-testimonials-section py-section border-b border-light-outline" aria-labelledby="testimonials-heading">
+        <div class="max-w-7xl mx-auto px-2xl flex flex-col gap-2xl relative z-10">
+          <!-- Header row: Title + Subtitle -->
+          <div class="flex flex-wrap items-end justify-between gap-lg">
+            <div class="flex flex-col gap-xs max-w-2xl">
+              <h2 id="testimonials-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-navy text-balance">
+                What <span class="text-brand-blue">Our Learners</span> Say
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Hear directly from engineers building real-world projects on Pathwisse
+              </p>
+            </div>
+          </div>
+
+          <!-- Horizontal Track Viewport (2 zig-zag rows) with centered side arrows -->
+          <div class="pw-testi-stage">
+            <button type="button" id="pw-testi-prev" class="pw-testi-nav pw-testi-nav--prev" aria-label="Previous testimonial">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" id="pw-testi-next" class="pw-testi-nav pw-testi-nav--next" aria-label="Next testimonial">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div class="pw-testi-viewport" id="pw-testi-viewport">
+            <div class="pw-testi-rows">
+              <div class="pw-testi-track" id="pw-testi-track">
+              <!-- Card 1 -->
+              <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between">
+                    <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                  </div>
+                  <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                    Working in the integration pod turned textbook web concepts into real engineering habits—building reliable endpoints, handling edge cases, and getting constructive code reviews throughout the internship.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-sm">
+                  <div class="pw-testi-avatar pw-testi-avatar--blue"><img src="/images/pallerla_mahalaxmi.jpeg" alt="Pallerla Mahalaxmi" loading="lazy"></div>
+                  <div class="flex flex-col">
+                    <span class="font-display text-title-md text-brand-navy">Pallerla Mahalaxmi</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Software Engineer</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between">
+                    <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                  </div>
+                  <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                    From experimenting with model pipelines to wiring them into backend services, this internship gave me hands-on exposure to how production AI/ML systems are actually built and tested.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-sm">
+                  <div class="pw-testi-avatar pw-testi-avatar--violet"><img src="/images/chakkada_tejesh.jpeg" alt="Chakkada Tejesh" loading="lazy"></div>
+                  <div class="flex flex-col">
+                    <span class="font-display text-title-md text-brand-navy">Chakkada Tejesh</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">AI/ML Engineer</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between">
+                    <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                  </div>
+                  <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                    Designing real product screens and iterating directly with mentors sharpened my eye for spacing, hierarchy, and usability. Every review cycle made my UI/UX decisions much stronger.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-sm">
+                  <div class="pw-testi-avatar pw-testi-avatar--amber"><img src="/images/danthoju_praneeth.jpeg" alt="Danthoju Praneeth" loading="lazy"></div>
+                  <div class="flex flex-col">
+                    <span class="font-display text-title-md text-brand-navy">Danthoju Praneeth</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">UI/UX</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                <div class="flex flex-col gap-md">
+                  <div class="flex items-center justify-between">
+                    <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                  </div>
+                  <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                    Being part of the AI pod meant working on practical ML workflows every day instead of just theory. Regular feedback helped me turn rough prototypes into clean, dependable solutions.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-sm">
+                  <div class="pw-testi-avatar pw-testi-avatar--coral"><img src="/images/budda_lahari.jpeg" alt="Budda Lahari" loading="lazy"></div>
+                  <div class="flex flex-col">
+                    <span class="font-display text-title-md text-brand-navy">Budda Lahari</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">AI/ML Engineer</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 5 -->
+              <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                  </div>
+                  <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                    Crafting user flows and responsive screens for live features taught me how design translates into engineering. The mentorship and design critiques during the internship were invaluable.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-sm">
+                  <div class="pw-testi-avatar pw-testi-avatar--blue"><img src="/images/palnati_charan_reddy.jpeg" alt="Palnati Charan Reddy" class="pw-testi-img-top" loading="lazy"></div>
+                  <div class="flex flex-col">
+                    <span class="font-display text-title-md text-brand-navy">Palnati Charan Reddy</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">UI/UX</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 6 -->
+              <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                  </div>
+                  <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                    In the integration pod, I learned how different services communicate in real products—writing clean modules, debugging payload issues, and shipping updates with confidence.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-sm">
+                  <div class="pw-testi-avatar pw-testi-avatar--violet"><img src="/images/kasam_sanjuna.jpeg" alt="Kasam Sanjuna" class="pw-testi-img-top" loading="lazy"></div>
+                  <div class="flex flex-col">
+                    <span class="font-display text-title-md text-brand-navy">Kasam Sanjuna</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Software Developer</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 7 -->
+              <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                  </div>
+                  <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                    Building in the frontend pod bridged the gap between knowing syntax and shipping polished interfaces. Daily collaboration and review feedback helped me grow fast as a software engineer.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-sm">
+                  <div class="pw-testi-avatar pw-testi-avatar--amber"><img src="/images/gellaboyena_vijay_kumar_yadav.jpeg" alt="Gellaboyena Vijay Kumar Yadav" loading="lazy"></div>
+                  <div class="flex flex-col">
+                    <span class="font-display text-title-md text-brand-navy">Gellaboyena Vijay Kumar Yadav</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Software Engineer</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+              <!-- Row 2 (staggered zig-zag offset) -->
+              <div class="pw-testi-track pw-testi-track--offset" id="pw-testi-track-2">
+                <!-- Card 5 -->
+                <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                  <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                    </div>
+                    <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                      Managing timelines, coordinating across pods, and keeping client deliverables aligned gave me real ownership during the internship. I learned how structured communication keeps teams moving.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-sm">
+                    <div class="pw-testi-avatar pw-testi-avatar--violet"><img src="/images/sunkesula_irshad.jpeg" alt="Sunkesula Irshad" loading="lazy"></div>
+                    <div class="flex flex-col">
+                      <span class="font-display text-title-md text-brand-navy">Sunkesula Irshad</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Project Management</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                  <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                    </div>
+                    <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                      Working on backend services taught me how to structure APIs, validate data, and handle failure cases cleanly. Every task felt like real industry work rather than a classroom assignment.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-sm">
+                    <div class="pw-testi-avatar pw-testi-avatar--blue"><img src="/images/pareddy_jaswanth_reddy.jpeg" alt="Pareddy Jaswanth Reddy" loading="lazy"></div>
+                    <div class="flex flex-col">
+                      <span class="font-display text-title-md text-brand-navy">Pareddy Jaswanth Reddy</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Backend</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 7 -->
+                <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                  <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                    </div>
+                    <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                      Coordinating backend milestones and tracking sprint progress showed me how technical and product priorities fit together. The internship gave me genuine confidence leading team workflows.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-sm">
+                    <div class="pw-testi-avatar pw-testi-avatar--coral"><img src="/images/tamanna_khan.jpeg" alt="Tamanna Khan" loading="lazy"></div>
+                    <div class="flex flex-col">
+                      <span class="font-display text-title-md text-brand-navy">Tamanna Khan</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Project Management</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 8 -->
+                <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                  <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                    </div>
+                    <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                      Contributing across frontend interfaces and backend integrations gave me a complete picture of how full-stack products ship. The hands-on mentorship made every sprint rewarding.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-sm">
+                    <div class="pw-testi-avatar pw-testi-avatar--amber"><img src="/images/s_balaji.jpeg" alt="S Balaji" class="pw-testi-img-top" loading="lazy"></div>
+                    <div class="flex flex-col">
+                      <span class="font-display text-title-md text-brand-navy">S Balaji</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Full-Stack Developer</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 12 -->
+                <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                  <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                    </div>
+                    <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                      Shaping platform requirements, writing clear specs, and collaborating with engineering pods made this internship feel like a true product role from day one.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-sm">
+                    <div class="pw-testi-avatar pw-testi-avatar--blue"><img src="/images/shaik_arshiya_rahmath.jpeg" alt="Shaik Arshiya Rahmath" loading="lazy"></div>
+                    <div class="flex flex-col">
+                      <span class="font-display text-title-md text-brand-navy">Shaik Arshiya Rahmath</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Product Management</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 13 -->
+                <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                  <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                    </div>
+                    <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                      This internship pushed me to write maintainable code, test integrations thoroughly, and think about reliability before shipping—skills I never got from passive coursework.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-sm">
+                    <div class="pw-testi-avatar pw-testi-avatar--violet"><img src="/images/radhika_maradapakaa.jpeg" alt="Radhika Maradapakaa" loading="lazy"></div>
+                    <div class="flex flex-col">
+                      <span class="font-display text-title-md text-brand-navy">Radhika Maradapakaa</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Software Developer</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 14 -->
+                <article class="pw-testi-card rounded-2xl bg-light-surface-container border border-light-outline flex flex-col justify-between gap-sm">
+                  <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="pw-testi-quote" aria-hidden="true">&ldquo;</span>
+                    </div>
+                    <p class="pw-testi-text font-body text-light-on-surface-variant text-pretty">
+                      Moving from fundamentals to building backend features in a real team environment was a huge leap. Structured reviews and clear milestones made every week of the internship count.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3 pt-sm">
+                    <div class="pw-testi-avatar pw-testi-avatar--amber"><img src="/images/kolipaka_anvitha.jpeg" alt="Kolipaka Anvitha" loading="lazy"></div>
+                    <div class="flex flex-col">
+                      <span class="font-display text-title-md text-brand-navy">Kolipaka Anvitha</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Software Engineer</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- Pagination dots -->
+          <div class="flex items-center justify-center gap-2" id="pw-testi-dots" role="tablist" aria-label="Testimonial pages">
+            <button type="button" class="pw-testi-dot is-active" data-testi-dot="0" aria-label="Show testimonial 1" aria-selected="true"></button>
+            <button type="button" class="pw-testi-dot" data-testi-dot="1" aria-label="Show testimonial 2" aria-selected="false"></button>
+            <button type="button" class="pw-testi-dot" data-testi-dot="2" aria-label="Show testimonial 3" aria-selected="false"></button>
+            <button type="button" class="pw-testi-dot" data-testi-dot="3" aria-label="Show testimonial 4" aria-selected="false"></button>
+            <button type="button" class="pw-testi-dot" data-testi-dot="4" aria-label="Show testimonial 5" aria-selected="false"></button>
+            <button type="button" class="pw-testi-dot" data-testi-dot="5" aria-label="Show testimonial 6" aria-selected="false"></button>
           </div>
         </div>
       </section>
@@ -1031,6 +1432,63 @@
           if (e.target === dialog) dialog.close();
         });
       }
+    })();
+  </script>
+  <script>
+    (() => {
+      const viewport = document.getElementById('pw-testi-viewport');
+      const track = document.getElementById('pw-testi-track');
+      const track2 = document.getElementById('pw-testi-track-2');
+      const prevBtn = document.getElementById('pw-testi-prev');
+      const nextBtn = document.getElementById('pw-testi-next');
+      const dots = Array.from(document.querySelectorAll('[data-testi-dot]'));
+      if (!viewport || !track) return;
+
+      const cards = Array.from(track.children);
+      let index = 0;
+
+      function getStepPx() {
+        if (!cards.length) return 0;
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '24') || 24;
+        return cardWidth + gap;
+      }
+
+      function getMaxIndex() {
+        const step = getStepPx();
+        if (!step) return cards.length - 1;
+        const visible = Math.max(1, Math.floor(viewport.getBoundingClientRect().width / step));
+        return Math.max(0, cards.length - visible);
+      }
+
+      function render() {
+        const maxIndex = getMaxIndex();
+        if (index > maxIndex) index = maxIndex;
+        if (index < 0) index = 0;
+        const offset = index * getStepPx();
+        track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+        if (track2) track2.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+        dots.forEach((dot, i) => {
+          const active = i === index;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (prevBtn) prevBtn.disabled = index === 0;
+        if (nextBtn) nextBtn.disabled = index >= maxIndex;
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { index = Math.max(0, index - 1); render(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { const m = getMaxIndex(); index = Math.min(m, index + 1); render(); });
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          index = Number(dot.dataset.testiDot || 0);
+          render();
+        });
+      });
+
+      window.addEventListener('resize', render);
+      render();
     })();
   </script>
 </body>
