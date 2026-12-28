@@ -42,7 +42,7 @@ Set these on the host. Never commit them.
 
 1. Create a PostgreSQL database and set the variables above.
 2. Run `npm run cms:setup` and `npm run cms:create-admin` once against it. Setup can be repeated safely and never overwrites content.
-3. Deploy. Cloudflare: `npm run deploy`. Node: `npm run build`, then `npm start`. Lambda: `src/lambda.mjs`.
+3. Deploy. Cloudflare: see [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md). Node: `npm run build`, then `npm start`. Lambda: `src/lambda.mjs`.
 4. Sign in at `/admin`. In **Settings**, add your postal address (newsletters need it) and where notices should go.
 
 `amplify.yml` publishes only the static pages in `dist/`. Static hosting alone cannot run the studio, search or forms, so point it at a running service or move to one of the hosts above.

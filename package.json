@@ -12,7 +12,8 @@
     "cms:create-admin": "node scripts/cms.mjs create-admin",
     "cms:reset-password": "node scripts/cms.mjs reset-password",
     "test": "node --test tests/*.test.mjs",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && wrangler deploy --env=\"\"",
+    "deploy:preview": "npm run build && wrangler deploy --env preview",
     "test:browser": "npm run build:admin && node tests/browser/studio.mjs"
   },
   "dependencies": {

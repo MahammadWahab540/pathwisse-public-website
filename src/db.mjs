@@ -6,7 +6,7 @@
 const open = new Map();
 
 export function pgOptions(url, env = {}) {
-  const u = new URL(url), local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+  const u = new URL(url), local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname) || u.hostname.endsWith('.hyperdrive.local');
   const mode = u.searchParams.get('sslmode');
   u.searchParams.delete('sslmode');
   // Managed databases often present a certificate signed by their own authority. Give that
