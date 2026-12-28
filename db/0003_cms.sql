@@ -144,4 +144,17 @@ do $$ declare t text; r text; begin
     end loop;
   end loop;
 end $$;
+-- Supabase opens new tables to its public API roles. Close the earlier tables there too: they hold enquiries and
+-- waitlist addresses. Published content stays readable where 0001 added a policy for it.
+do $$ declare t text; r text; begin
+  foreach r in array array['anon','authenticated'] loop
+    if exists (select 1 from pg_roles where rolname = r) then
+      for t in select tablename from pg_tables where schemaname = 'public' and tablename like 'pw\_public\_%' loop
+        execute format('alter table public.%I enable row level security', t);
+        execute format('revoke insert, update, delete, truncate, references, trigger on public.%I from %I', t, r);
+        if t <> 'pw_public_content' then execute format('revoke all on public.%I from %I', t, r); end if;
+      end loop;
+    end if;
+  end loop;
+end $$;
 commit;

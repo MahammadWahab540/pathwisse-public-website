@@ -1,5 +1,8 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+import { fromPglite } from '../src/db.mjs';
 import { cms } from './helpers.mjs';
 import { migrate, seed } from '../src/cms/setup.mjs';
 import { scheduled } from '../src/service.mjs';
@@ -140,3 +143,25 @@ test('dashboard, previews and activity answer', async () => {
   assert.match((await editor.post('preview', { kind: 'post', data: article() })).body.html, /Visitors cannot see this/); assert.match((await editor.post('preview', { kind: 'newsletter', data: { subject: 'S', body: text('<b>x</b>') } })).body.html, /&lt;b&gt;x/);
 });
 test('the site keeps working when the database is down', async () => { const down = { query: async () => { throw Object.assign(Error('down'), { code: 'ECONNREFUSED' }); }, tx: async () => { throw Error('down'); } }; const { site } = await import('./helpers.mjs'); const go = site({ DB: down, DATABASE_URL: 'down' }); assert.equal((await go('/')).status, 200); assert.equal((await go('/health')).status, 503); });
+
+test('on Supabase, the public API roles can read none of the tables', { skip: !!process.env.TEST_DATABASE_URL && 'creates roles' }, async () => {
+  const lite = new PGlite(); await lite.waitReady;
+  await lite.exec(`create role anon; create role authenticated; alter default privileges in schema public grant all on tables to anon, authenticated;`);
+  const db = fromPglite(lite), sql = f => readFile(new URL('../db/' + f, import.meta.url), 'utf8'), files = { base: await sql('0002_aws_postgres.sql'), cms: await sql('0003_cms.sql') };
+  await migrate(db, files); await seed(db); await migrate(db, files);
+  await db.query(`insert into pw_public_waitlist(email, programme) values ('a@example.com', 'Test')`);
+  const { rows } = await db.query(`select tablename as t, rowsecurity as on from pg_tables where schemaname = 'public'`);
+  assert.ok(rows.length > 20);
+  for (const { t, on } of rows) {
+    assert.ok(on, t + ' has row-level security');
+    for (const role of ['anon', 'authenticated']) {
+      const { rows: [p] } = await db.query(`select has_table_privilege($1, $2, 'insert,update,delete,truncate') as write`, [role, 'public.' + t]);
+      assert.equal(p.write, false, `${role} cannot change ${t}`);
+      await lite.exec(`set role ${role}`);
+      const seen = await lite.query(`select count(*)::int as n from public.${t}`).then(r => r.rows[0].n, e => e.code);
+      await lite.exec('reset role');
+      assert.ok(seen === 0 || seen === '42501', `${role} reads nothing from ${t}`);
+    }
+  }
+  await db.close();
+});

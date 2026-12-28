@@ -27,7 +27,7 @@ Sign-up is double opt-in. Consent wording, source and time are recorded. Sending
 - Every write checks the origin. Sign-in and public forms are rate limited in the database. Roles are checked on the server.
 - Uploads are identified by their bytes. Only JPEG, PNG, WebP and GIF are accepted. Saved content is escaped, and unsafe links are removed.
 - Content-Security-Policy allows scripts only from the site itself. Studio pages are not indexed.
-- The CMS tables have row-level security on and no grants to public API roles, so they cannot be read through Supabase's public API.
+- On Supabase, every table has row-level security on and the public API roles can write to none of them. Only published entries of the earlier content table can be read, and only where `0001` set that up.
 
 ## Kept from the earlier site
 
