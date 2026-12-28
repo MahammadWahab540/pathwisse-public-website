@@ -16,6 +16,8 @@ Use the Workers Paid plan. Checking a password takes more processor time than th
 npx wrangler secret put DATABASE_URL --env=""
 ```
 
+If the database is on Neon, [NEON.md](NEON.md) covers picture storage and AI suggestions too.
+
 Hyperdrive is optional and makes connections faster. Create it with `--caching-disabled`, because its default cache would show editors old content, then add it to `wrangler.jsonc` as the `HYPERDRIVE` binding.
 
 ## Email and address

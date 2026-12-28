@@ -7,6 +7,7 @@ import { requestDatabase } from './db.mjs';
 type Env = {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DATABASE_URL?: string; DATABASE_SSL_CA?: string; HYPERDRIVE?: { connectionString: string };
+  NEON_STUDIO_URL?: string; NEON_STUDIO_SECRET?: string;
   SUPABASE_URL?: string; SUPABASE_PUBLISHABLE_KEY?: string; SUPABASE_SERVICE_ROLE_KEY?: string; ENABLE_INQUIRIES?: string;
   INQUIRY_RATE_LIMIT?: { limit(input: { key: string }): Promise<{ success: boolean }> };
   RESEND_API_KEY?: string; MAIL_FROM?: string; SITE_URL?: string; ALLOWED_ORIGIN?: string; CRON_SECRET?: string;

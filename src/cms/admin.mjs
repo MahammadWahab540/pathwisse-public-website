@@ -9,6 +9,7 @@ import { createUser, checkNew } from './setup.mjs';
 import { postFrom, taxonomies, forget } from './content.mjs';
 import { letter, sendMail, mailReady, mailMode, startNewsletter, runNewsletters } from './mail.mjs';
 import { imageInfo } from './images.mjs';
+import { neonOn, putFile, getFile, dropFile, suggest } from './neon.mjs';
 
 /** The CMS API under /api/admin. Editors write and publish. Admins also manage people, settings, subscribers and sending. */
 const json = (v, status = 200, headers = {}) => Response.json(v, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -49,7 +50,7 @@ async function session(c) {
   let users;
   try { users = (await c.db.query('select 1 from pw_cms_users limit 1')).rows.length; }
   catch (e) { if (e.code === '42P01') return json({ configured: true, ready: false }); throw e; }
-  return json({ configured: true, ready: users > 0, user: c.user && person(c.user), mail: mailMode(c.env) });
+  return json({ configured: true, ready: users > 0, user: c.user && person(c.user), mail: mailMode(c.env), ai: neonOn(c.env) });
 }
 async function login(c) {
   const b = await readJson(c.req, 2000), email = String(b.email || '').trim().toLowerCase(), password = String(b.password || '').slice(0, 300);
@@ -264,7 +265,7 @@ const mediaUrl = r => `/media/${r.id}/${r.name}`;
 const mediaRow = r => ({ id: r.id, name: r.name, alt: r.alt, mime: r.mime, size: r.size, width: r.width, height: r.height, url: mediaUrl(r), createdAt: iso(r.created_at), by: r.by });
 async function body(req, max) { const b = new Uint8Array(await req.arrayBuffer()); if (b.length > max) fail(413, 'That picture is over 4 MB. Choose a smaller one.'); return b; }
 async function media(c, [id, action]) {
-  const { db, req, method, q } = c;
+  const { db, req, method, q, env } = c;
   if (!id && method === 'GET') {
     const page = Math.max(1, Number(q.get('page')) || 1), find = '%' + (q.get('q') || '').slice(0, 80).replace(/[%_\\]/g, '\\$&') + '%';
     const { rows } = await db.query(`select m.id, m.name, m.alt, m.mime, m.size, m.width, m.height, m.created_at, u.name as by, count(*) over()::int as total from pw_cms_media m left join pw_cms_users u on u.id = m.created_by where m.name ilike $1 or m.alt ilike $1 order by m.created_at desc limit 30 offset ${(page - 1) * 30}`, [find]);
@@ -276,23 +277,33 @@ async function media(c, [id, action]) {
     let name = ''; try { name = decodeURIComponent(req.headers.get('x-name') || ''); } catch { /* unnamed */ }
     const file = (slugify(name.replace(/\.[^.]*$/, '')).slice(0, 60) || 'picture') + '.' + info.mime.split('/')[1].replace('jpeg', 'jpg');
     let alt = ''; try { alt = decodeURIComponent(req.headers.get('x-alt') || ''); } catch { /* none */ }
-    const { rows } = await db.query('insert into pw_cms_media(name, alt, mime, size, width, height, bytes, created_by) values ($1, $2, $3, $4, $5, $6, $7, $8) returning id, name, alt, mime, size, width, height, created_at', [file, text(alt, 240, 'The description'), info.mime, b.length, info.width, info.height, bin(b), c.user.id]);
+    alt = text(alt, 240, 'The description');
+    const key = crypto.randomUUID(), away = neonOn(env) ? `/media/${key}/${file}` : null;
+    if (away) await putFile(env, away, b, info.mime);
+    const { rows } = await db.query('insert into pw_cms_media(id, name, alt, mime, size, width, height, bytes, file, created_by) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id, name, alt, mime, size, width, height, created_at', [key, file, alt, info.mime, b.length, info.width, info.height, away ? null : bin(b), away, c.user.id]).catch(async e => { if (away) await dropFile(env, away); throw e; });
     return json(mediaRow(rows[0]), 201);
   }
   if (!uuidOk(id)) return null;
-  if (action === 'small' && method === 'PUT') { const b = await body(req, 600000), info = imageInfo(b); if (info?.mime !== 'image/webp') fail(415, 'The small copy must be WebP.'); await db.query('update pw_cms_media set small = $2 where id = $1', [id, bin(b)]); return json({ ok: true }); }
+  if (action === 'small' && method === 'PUT') { const b = await body(req, 600000), info = imageInfo(b); if (info?.mime !== 'image/webp') fail(415, 'The small copy must be WebP.'); 
+    if (!(await db.query('select 1 from pw_cms_media where id = $1', [id])).rows.length) return null;
+    const away = neonOn(env) ? `/media/${id}/640.webp` : null;
+    if (away) await putFile(env, away, b, 'image/webp');
+    await db.query('update pw_cms_media set small = $2, small_file = $3 where id = $1', [id, away ? null : bin(b), away]); return json({ ok: true });
+  }
   if (action === 'uses') return json({ items: await uses(db, id) });
   if (method === 'PUT') { const b = await readJson(req, 2000), { rows } = await db.query('update pw_cms_media set alt = $2 where id = $1 returning id, name, alt, mime, size, width, height, created_at', [id, text(b.alt, 240, 'The description')]); return rows[0] ? json(mediaRow(rows[0])) : null; }
-  if (method === 'DELETE') { const used = await uses(db, id); if (used.length) fail(409, `This picture is used in ${used.slice(0, 3).map(u => `“${u}”`).join(', ')}${used.length > 3 ? ` and ${used.length - 3} more` : ''}. Replace it there first.`); const { rows } = await db.query('delete from pw_cms_media where id = $1 returning name', [id]); if (rows[0]) await log(c, 'Deleted a picture', rows[0].name); return json({ ok: true }); }
+  if (method === 'DELETE') { const used = await uses(db, id); if (used.length) fail(409, `This picture is used in ${used.slice(0, 3).map(u => `“${u}”`).join(', ')}${used.length > 3 ? ` and ${used.length - 3} more` : ''}. Replace it there first.`); const { rows } = await db.query('delete from pw_cms_media where id = $1 returning name, file, small_file', [id]); if (rows[0]) { for (const f of [rows[0].file, rows[0].small_file]) if (f && neonOn(env)) await dropFile(env, f); await log(c, 'Deleted a picture', rows[0].name); } return json({ ok: true }); }
   return null;
 }
 const bin = b => typeof Buffer === 'undefined' ? b : Buffer.from(b.buffer, b.byteOffset, b.byteLength);
 const uses = async (db, id) => { const like = `%/media/${id}/%`; return (await db.query(`select title from pw_cms_posts where data::text like $1 or live::text like $1 union select title from pw_cms_pages where data::text like $1 or live::text like $1 union select title from pw_cms_newsletters where data::text like $1 union select name from pw_cms_authors where photo::text like $1`, [like])).rows.map(r => r.title || 'Untitled'); };
-export async function serveMedia(db, path, params) {
+export async function serveMedia(db, path, params, env) {
   const id = path.split('/')[2];
   if (!db || !uuidOk(id)) return null;
-  const small = params.get('w') === '640', { rows } = await db.query(`select mime, ${small ? 'coalesce(small, bytes) as bytes, small is not null as resized' : 'bytes, false as resized'} from pw_cms_media where id = $1`, [id]);
-  return rows[0] ? new Response(rows[0].bytes, { headers: { 'Content-Type': rows[0].resized ? 'image/webp' : rows[0].mime, 'Cache-Control': 'public, max-age=31536000, immutable' } }) : null;
+  const small = params.get('w') === '640', { rows: [m] } = await db.query(`select mime, file, small_file, ${small ? 'coalesce(small, case when small_file is null then bytes end) as bytes, (small is not null or small_file is not null) as resized' : 'bytes, false as resized'} from pw_cms_media where id = $1`, [id]);
+  if (!m) return null;
+  const body = m.bytes || await getFile(env, m.resized ? m.small_file : m.file);
+  return body && new Response(body, { headers: { 'Content-Type': m.resized ? 'image/webp' : m.mime, 'Cache-Control': 'public, max-age=31536000, immutable' } });
 }
 
 /* ---------- Small lists: authors, categories, tags, reading paths, banners and calls to action, redirects ---------- */
@@ -481,13 +492,22 @@ async function preview(c) {
   const path = pathOk(b.path) ? b.path : '/', { data } = cleanPage(b.data || {});
   return json({ html: renderSite(path, undefined, content, { preview: 'Visitors cannot see this version yet.', page: data, mark: true }).html });
 }
+/** POST /suggest: a search title and description for the article being written. */
+async function writing(c) {
+  if (c.method !== 'POST' || !neonOn(c.env)) return null;
+  const b = await readJson(c.req, 400000), body = plainText(cleanDoc(b.body));
+  if (body.length < 200) fail(400, 'Write a little more of the article first. A suggestion needs about 200 characters to go on.');
+  await limit(c.db, 'suggest', c.user.id, 20, 60);
+  const v = await suggest(c.env, { title: String(b.title || ''), text: body });
+  return json({ title: v.title.slice(0, 120), description: v.description.slice(0, 320) });
+}
 /** GET /admin/preview/post/:id and /admin/preview/page?path= in a tab of its own, for signed-in people. */
 export async function previewPage(c, parts) {
   if (parts[0] === 'post') { const r = await getPost(c, parts[1]); return renderSite(liveUrl(r.data), undefined, c.content, { preview: 'Only signed-in editors can open this page.', post: postFrom({ ...r, published_at: r.published_at || new Date() }, r.data, await taxonomies(c.db)) }).html; }
   const p = await getPage(c, c.q.get('path')); return renderSite(p.path, undefined, c.content, { preview: 'Only signed-in editors can open this page.', page: p.data }).html;
 }
 
-const routes = { posts, pages, media, newsletters, subscribers, inbox, demos, users, settings, dashboard, preview, redirects: moves };
+const routes = { posts, pages, media, newsletters, subscribers, inbox, demos, users, settings, dashboard, preview, suggest: writing, redirects: moves };
 export async function adminApi({ req, env, db, content, url, ip, path }) {
   const parts = path.split('/').filter(Boolean).slice(2), [area, ...rest] = parts, method = req.method === 'HEAD' ? 'GET' : req.method;
   const c = { req, env, db, content, ip, method, q: url.searchParams, user: null };

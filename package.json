@@ -17,6 +17,7 @@
     "test:browser": "npm run build:admin && node tests/browser/studio.mjs"
   },
   "dependencies": {
+    "aws4fetch": "^1.0.20",
     "hono": "4.13.28",
     "pg": "^8.23.1"
   },
@@ -25,6 +26,7 @@
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.1",
     "@fontsource/plus-jakarta-sans": "^6.0.1",
+    "@neon/config": "^1.20.0",
     "@tiptap/core": "^3.35.3",
     "@tiptap/extension-image": "^3.35.3",
     "@tiptap/pm": "^3.35.3",

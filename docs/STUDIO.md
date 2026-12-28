@@ -8,6 +8,8 @@ Open `/admin` and sign in. Work saves by itself. Nothing is public until you pub
 
 **Media.** Drop pictures in. They are resized for you. Describe each one, because articles cannot be published without descriptions. A picture in use cannot be deleted.
 
+**Suggest from the article.** Under **Search and sharing**, this writes a search title and description from your article. Check it, change it, then choose **Use this text**. Nothing is saved until you do. The article's text goes to an AI model through Neon. Each person can ask 20 times an hour. The button shows only when Neon is connected.
+
 **Organise.** Categories, tags, authors and reading paths.
 
 **Banners and buttons.** Announcements across the top, with optional start and end times and pages. Calls to action are written once here and placed on pages with the “Saved call to action” section.

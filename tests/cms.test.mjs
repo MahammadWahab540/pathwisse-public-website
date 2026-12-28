@@ -7,6 +7,7 @@ import { cms } from './helpers.mjs';
 import { migrate, seed } from '../src/cms/setup.mjs';
 import { scheduled } from '../src/service.mjs';
 import { imageInfo } from '../src/cms/images.mjs';
+import { studio } from '../functions/studio.mjs';
 
 let x, admin, editor;
 before(async () => { x = await cms(); admin = await x.admin(); editor = await x.editor(); });
@@ -82,6 +83,38 @@ test('media: real pictures only, served, and protected while in use', async () =
   const f = await x.go(r.body.url); assert.equal(f.headers.get('content-type'), 'image/png'); assert.match(f.headers.get('cache-control'), /immutable/); assert.equal((await f.arrayBuffer()).byteLength, png.length);
   const id = (await editor.post('posts', article({ title: 'With picture', cover: { src: r.body.url, alt: 'A' } }))).body.id;
   assert.equal((await editor.del('media/' + r.body.id)).status, 409); await admin.del('posts/' + id); assert.equal((await editor.del('media/' + r.body.id)).status, 200);
+});
+test('with Neon: pictures live in the bucket, the function refuses strangers, and suggestions are only offered', async () => {
+  const bucket = new Map(), asked = []; let mode = 'ok';
+  const net = async (r, init) => {
+    if (r instanceof Request) { // Object storage
+      assert.match(r.headers.get('authorization'), /^AWS4-HMAC-SHA256 .*us-east-2\/s3/); const key = new URL(r.url).pathname;
+      if (mode === 'store-down') return new Response('', { status: 500 });
+      if (r.method === 'PUT') { bucket.set(key, { type: r.headers.get('content-type'), body: Buffer.from(await r.arrayBuffer()) }); return new Response(''); }
+      if (r.method === 'DELETE') { bucket.delete(key); return new Response(null, { status: 204 }); }
+      const f = bucket.get(key); return f ? new Response(f.body, { headers: { 'content-type': f.type } }) : new Response('', { status: 404 });
+    }
+    asked.push(JSON.parse(init.body));
+    return mode === 'no-credit' ? Response.json({ error: { unavailable_reason: 'paid_plan_required' } }, { status: 403 }) : Response.json({ choices: [{ message: { content: '```json\n{"title":"Marking","description":"How reviewers read."}\n```' } }] });
+  };
+  const run = studio({ STUDIO_SECRET: 's3cret', AWS_ACCESS_KEY_ID: 'a', AWS_SECRET_ACCESS_KEY: 'b', AWS_REGION: 'us-east-2', AWS_ENDPOINT_URL_S3: 'https://store.test', NEON_AI_GATEWAY_BASE_URL: 'https://ai.test', NEON_AI_GATEWAY_TOKEN: 't', AI_MODEL: 'm' }, net);
+  for (const h of [{}, { 'x-secret': 'wrong' }]) assert.equal((await run(new Request('https://f.test/status', { headers: h }))).status, 401);
+  assert.equal((await studio({}, net)(new Request('https://f.test/status', { headers: { 'x-secret': '' } }))).status, 401);
+  assert.equal((await run(new Request('https://f.test/media/../other', { headers: { 'x-secret': 's3cret' } }))).status, 404);
+  const y = await cms({ NEON_STUDIO_URL: 'https://f.test/', NEON_STUDIO_SECRET: 's3cret', FETCH: (u, i) => run(new Request(u, i)) }), ed = await y.editor();
+  try {
+    const r = await ed.post('media', new Uint8Array(png), { 'x-name': 'Team.png' }); assert.equal(r.status, 201); assert.deepEqual([...bucket.keys()], ['/uploads' + r.body.url]);
+    assert.equal((await y.db.query('select bytes from pw_cms_media')).rows[0].bytes, null);
+    for (const q of ['', '?w=640']) assert.deepEqual(Buffer.from(await (await y.go(r.body.url + q)).arrayBuffer()), png);
+    assert.equal((await ed.del('media/' + r.body.id)).status, 200); assert.equal(bucket.size, 0); assert.equal((await y.go(r.body.url)).status, 404);
+    mode = 'store-down'; assert.equal((await ed.post('media', new Uint8Array(png), { 'x-name': 'x.png' })).status, 503); assert.equal((await y.db.query('select count(*)::int as n from pw_cms_media')).rows[0].n, 0);
+    mode = 'ok'; const draft = { title: 'Marks', body: text('Reviewers read the decision first. '.repeat(10)) };
+    assert.equal((await ed.post('suggest', { title: 'x', body: text('Short') })).status, 400); assert.equal(asked.length, 0);
+    assert.deepEqual((await ed.post('suggest', draft)).body, { title: 'Marking', description: 'How reviewers read.' }); assert.match(asked[0].messages[1].content, /Reviewers read/);
+    mode = 'no-credit'; const off = await ed.post('suggest', draft); assert.equal(off.status, 503); assert.match(off.body.message, /credits/);
+    assert.equal((await y.post('/api/admin/suggest', draft)).status, 401);
+  } finally { await y.close(); }
+  assert.equal((await editor.get('session')).body.ai, false); assert.equal((await editor.post('suggest', {})).status, 404);
 });
 test('categories and authors in use cannot be removed', async () => { const c = (await editor.get('categories')).body.items.find(c => c.slug === 'careers' && c.collection === 'blog'); assert.equal((await editor.del('categories/' + c.id)).status, 409); const a = (await editor.get('authors')).body.items[0]; assert.equal((await editor.del('authors/' + a.id)).status, 409); });
 

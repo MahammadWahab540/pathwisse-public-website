@@ -11,3 +11,4 @@ Thumbs.db
 public/admin/admin.js
 public/admin/*.map
 test-output/
+.neon

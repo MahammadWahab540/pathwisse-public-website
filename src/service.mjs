@@ -81,7 +81,7 @@ async function route(req, env, asset, u, p) {
     const ok = await db.query('select 1').then(() => true, () => false);
     return json({ status: ok ? 'ok' : 'degraded', mode: 'postgres', database: ok ? 'connected' : 'error' }, ok ? 200 : 503);
   }
-  if (p.startsWith('/media/') && read) return await serveMedia(db, p, u.searchParams) || error(404, 'Not found');
+  if (p.startsWith('/media/') && read) return await serveMedia(db, p, u.searchParams, env) || error(404, 'Not found');
   if (p === '/api/cron') { const want = env.CRON_SECRET; if (!want || req.headers.get('authorization') !== 'Bearer ' + want) return error(404, 'Not found'); return json(await scheduled(env)); }
   if (p === '/api/public/inquiries' && req.method === 'POST' && !db) return supabaseInquiry(req, env, u);
 

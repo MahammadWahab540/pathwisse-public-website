@@ -8,5 +8,7 @@
   "triggers": { "crons": ["* * * * *"] },
   "observability": { "enabled": true },
   // A separate Worker for trying things out: npm run deploy:preview
-  "env": { "preview": { "name": "pathwisse-public-website-preview", "workers_dev": true, "preview_urls": false, "triggers": { "crons": [] }, "vars": { "NOINDEX": "1" } } }
+  "env": { "preview": { "name": "pathwisse-public-website-preview", "workers_dev": true, "preview_urls": false, "triggers": { "crons": [] }, "vars": { "NOINDEX": "1" },
+    // Keeps connections to the Neon database open near visitors. Caching is off, so editors never see old content.
+    "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "ebb2bc6b9efa41d09c4e24eb1ce4e7e7" }] } }
 }

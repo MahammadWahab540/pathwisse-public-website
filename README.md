@@ -30,9 +30,10 @@ Set these on the host. Never commit them.
 
 | Name | Needed for | Notes |
 | --- | --- | --- |
-| `DATABASE_URL` | Studio, forms, newsletter | PostgreSQL. Tested on 16. `DATABASE_SSL_CA` adds a private certificate. |
+| `DATABASE_URL` | Studio, forms, newsletter | PostgreSQL. Tested on 16 and on Neon 18. `DATABASE_SSL_CA` adds a private certificate. |
 | `SITE_URL` | Links in emails | Such as `https://pathwisse.com` |
 | `RESEND_API_KEY`, `MAIL_FROM` | Sending email | The sender domain must be verified in Resend. |
+| `NEON_STUDIO_URL`, `NEON_STUDIO_SECRET` | Neon picture storage and AI suggestions | Optional. Without them pictures are kept in PostgreSQL and the suggestion button is hidden. See [docs/NEON.md](docs/NEON.md). |
 | `CRON_SECRET` | Lambda or an outside timer | Call `POST /api/cron` with `Authorization: Bearer …` every minute. Node and Workers have their own timer. |
 | `TRUST_PROXY=1` | Node behind a proxy | Reads the visitor address from the proxy, for rate limits. |
 | `REBUILD_HOOK_URL` | Static hosting only | Called after each publish so the static pages are rebuilt. |

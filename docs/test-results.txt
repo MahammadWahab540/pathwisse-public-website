@@ -6,190 +6,204 @@ TAP version 13
 # Subtest: setup can run again without changing content
 ok 1 - setup can run again without changing content
   ---
-  duration_ms: 1496.849091
+  duration_ms: 1720.599735
   type: 'test'
   ...
 # Subtest: sign-in: wrong password, cookie flags, origin check, throttling, sign-out
 ok 2 - sign-in: wrong password, cookie flags, origin check, throttling, sign-out
   ---
-  duration_ms: 187.152161
+  duration_ms: 204.02607
   type: 'test'
   ...
 # Subtest: editors cannot do admin work
 ok 3 - editors cannot do admin work
   ---
-  duration_ms: 10.91139
+  duration_ms: 13.261308
   type: 'test'
   ...
 # Subtest: an article goes from draft to public, is edited, moved, archived and deleted
 ok 4 - an article goes from draft to public, is edited, moved, archived and deleted
   ---
-  duration_ms: 67.510233
+  duration_ms: 84.888139
   type: 'test'
   ...
 # Subtest: a scheduled article appears at its time
 ok 5 - a scheduled article appears at its time
   ---
-  duration_ms: 30.745909
+  duration_ms: 37.063247
   type: 'test'
   ...
 # Subtest: website pages: edit, publish, new page, restore the original
 ok 6 - website pages: edit, publish, new page, restore the original
   ---
-  duration_ms: 45.635344
+  duration_ms: 52.829108
   type: 'test'
   ...
 # Subtest: banners show only where and when they should
 ok 7 - banners show only where and when they should
   ---
-  duration_ms: 21.767825
+  duration_ms: 23.445327
   type: 'test'
   ...
 # Subtest: redirects never loop
 ok 8 - redirects never loop
   ---
-  duration_ms: 6.698187
+  duration_ms: 6.92646
   type: 'test'
   ...
 # Subtest: media: real pictures only, served, and protected while in use
 ok 9 - media: real pictures only, served, and protected while in use
   ---
-  duration_ms: 18.31538
+  duration_ms: 18.338738
+  type: 'test'
+  ...
+# {"event":"storage_put","status":500,"detail":""}
+# {"event":"ai_failed","status":403,"detail":"{\\"error\\":{\\"unavailable_reason\\":\\"paid_plan_required\\"}}"}
+# Subtest: with Neon: pictures live in the bucket, the function refuses strangers, and suggestions are only offered
+ok 10 - with Neon: pictures live in the bucket, the function refuses strangers, and suggestions are only offered
+  ---
+  duration_ms: 1285.394747
   type: 'test'
   ...
 # Subtest: categories and authors in use cannot be removed
-ok 10 - categories and authors in use cannot be removed
+ok 11 - categories and authors in use cannot be removed
   ---
-  duration_ms: 6.084602
+  duration_ms: 6.347671
   type: 'test'
   ...
 # Subtest: subscribing needs consent and a confirmation; unsubscribing takes one step
-ok 11 - subscribing needs consent and a confirmation; unsubscribing takes one step
+ok 12 - subscribing needs consent and a confirmation; unsubscribing takes one step
   ---
-  duration_ms: 27.486838
+  duration_ms: 22.136834
   type: 'test'
   ...
 # Subtest: a newsletter reaches each confirmed reader once
-ok 12 - a newsletter reaches each confirmed reader once
+ok 13 - a newsletter reaches each confirmed reader once
   ---
-  duration_ms: 63.939174
+  duration_ms: 37.824385
   type: 'test'
   ...
 # Subtest: Resend gets a stable key, so a repeat after a lost answer is not a second email
-ok 13 - Resend gets a stable key, so a repeat after a lost answer is not a second email
+ok 14 - Resend gets a stable key, so a repeat after a lost answer is not a second email
   ---
-  duration_ms: 1162.848732
+  duration_ms: 1247.864389
   type: 'test'
   ...
 # Subtest: demo requests take a free time once
-ok 14 - demo requests take a free time once
+ok 15 - demo requests take a free time once
   ---
-  duration_ms: 14.132272
+  duration_ms: 15.199652
   type: 'test'
   ...
 # Subtest: messages arrive in the inbox, and forms need our own origin
-ok 15 - messages arrive in the inbox, and forms need our own origin
+ok 16 - messages arrive in the inbox, and forms need our own origin
   ---
-  duration_ms: 7.660063
+  duration_ms: 8.074104
   type: 'test'
   ...
 # Subtest: people: new accounts must choose a password; access ends at once when removed
-ok 16 - people: new accounts must choose a password; access ends at once when removed
+ok 17 - people: new accounts must choose a password; access ends at once when removed
   ---
-  duration_ms: 71.955463
+  duration_ms: 78.209204
   type: 'test'
   ...
 # {"event":"content_unavailable","error":"Error","code":"ECONNREFUSED"}
 # Subtest: dashboard, previews and activity answer
-ok 17 - dashboard, previews and activity answer
+ok 18 - dashboard, previews and activity answer
   ---
-  duration_ms: 13.593266
+  duration_ms: 14.913803
   type: 'test'
   ...
 # Subtest: the site keeps working when the database is down
-ok 18 - the site keeps working when the database is down
+ok 19 - the site keeps working when the database is down
   ---
-  duration_ms: 1.666777
+  duration_ms: 1.777157
+  type: 'test'
+  ...
+# Subtest: on Supabase, the public API roles can read none of the tables
+ok 20 - on Supabase, the public API roles can read none of the tables
+  ---
+  duration_ms: 1260.517968
   type: 'test'
   ...
 # Subtest: logo wall uses checked-in SVG assets and no fabricated inline marks
-ok 19 - logo wall uses checked-in SVG assets and no fabricated inline marks
+ok 21 - logo wall uses checked-in SVG assets and no fabricated inline marks
   ---
-  duration_ms: 9.574042
+  duration_ms: 12.86618
   type: 'test'
   ...
 # Subtest: every page renders once, with one h1, unique ids and links that lead somewhere
-ok 20 - every page renders once, with one h1, unique ids and links that lead somewhere
+ok 22 - every page renders once, with one h1, unique ids and links that lead somewhere
   ---
-  duration_ms: 80.278569
+  duration_ms: 98.312799
   type: 'test'
   ...
 # Subtest: earlier addresses still work
-ok 21 - earlier addresses still work
+ok 23 - earlier addresses still work
   ---
-  duration_ms: 44.024009
+  duration_ms: 66.546951
   type: 'test'
   ...
 # Subtest: missing pages answer 404
-ok 22 - missing pages answer 404
+ok 24 - missing pages answer 404
   ---
-  duration_ms: 1.138354
+  duration_ms: 1.327408
   type: 'test'
   ...
 # Subtest: shipped pages pass the same checks as pages saved in the CMS
-ok 23 - shipped pages pass the same checks as pages saved in the CMS
+ok 25 - shipped pages pass the same checks as pages saved in the CMS
   ---
-  duration_ms: 2.348544
+  duration_ms: 3.133941
   type: 'test'
   ...
 # Subtest: files the pages ask for exist and are served
-ok 24 - files the pages ask for exist and are served
+ok 26 - files the pages ask for exist and are served
   ---
-  duration_ms: 60.523244
+  duration_ms: 66.240248
   type: 'test'
   ...
 # Subtest: search text is escaped
-ok 25 - search text is escaped
+ok 27 - search text is escaped
   ---
-  duration_ms: 3.671484
+  duration_ms: 4.749541
   type: 'test'
   ...
 # Subtest: search finds pieces by meaning and says when nothing matches
-ok 26 - search finds pieces by meaning and says when nothing matches
+ok 28 - search finds pieces by meaning and says when nothing matches
   ---
-  duration_ms: 3.722164
+  duration_ms: 5.47267
   type: 'test'
   ...
 # Subtest: catalogue API
-ok 27 - catalogue API
+ok 29 - catalogue API
   ---
-  duration_ms: 1.069658
+  duration_ms: 1.289258
   type: 'test'
   ...
 # Subtest: forms refuse plainly when nothing is connected
-ok 28 - forms refuse plainly when nothing is connected
+ok 30 - forms refuse plainly when nothing is connected
   ---
-  duration_ms: 1.421643
+  duration_ms: 1.966088
   type: 'test'
   ...
 # Subtest: search engines and security headers
-ok 29 - search engines and security headers
+ok 31 - search engines and security headers
   ---
-  duration_ms: 47.598848
+  duration_ms: 69.582595
   type: 'test'
   ...
 # Subtest: the earlier Supabase set-up still accepts enquiries
-ok 30 - the earlier Supabase set-up still accepts enquiries
+ok 32 - the earlier Supabase set-up still accepts enquiries
   ---
-  duration_ms: 1.832769
+  duration_ms: 1.902685
   type: 'test'
   ...
-1..30
-# tests 30
+1..32
+# tests 32
 # suites 0
-# pass 30
+# pass 32
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3367.377542
+# duration_ms 6272.927464

@@ -33,6 +33,8 @@ create table if not exists public.pw_cms_media (
   bytes bytea not null, small bytea,
   created_by uuid references public.pw_cms_users(id) on delete set null, created_at timestamptz not null default now()
 );
+-- A picture is either here in bytes, or in object storage under these names.
+alter table public.pw_cms_media alter column bytes drop not null, add column if not exists file text, add column if not exists small_file text;
 create table if not exists public.pw_cms_authors (
   id uuid primary key default gen_random_uuid(), slug text unique not null, name text not null, role text not null default '', bio text not null default '',
   standard text not null default '', kind text not null default 'person' check (kind in ('person','desk')), photo jsonb, position integer not null default 0
