@@ -70,3 +70,7 @@ test('the earlier Supabase set-up still accepts enquiries', async () => {
     assert.equal((await (await handle(new Request('https://pathwisse.com/api/public/content/blog'), env(true), asset)).json()).items.length, 1);
   } finally { globalThis.fetch = original; }
 });
+test('only demo pages carry the posting animation', async () => {
+  for (const p of ['/business/demo', '/institutions/demo']) { const t = await (await get(p)).text(); assert.match(t, /\/post\.js/, p); assert.match(t.slice(t.indexOf('class="head-end"'), t.indexOf('class="burger"')), /post-i/, p); }
+  for (const p of ['/', '/business', '/contact']) assert.doesNotMatch(await (await get(p)).text(), /\/post\.js|post-i/, p);
+});

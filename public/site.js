@@ -141,10 +141,11 @@
     $('[data-back]', step1).addEventListener('click', () => { go(0); $('input', form).focus(); });
     book.addEventListener('click', async () => {
       const d = new FormData(form); busy(book, true, 'Sending…'); say(out, '');
+      const letter = window.pwPost?.(demo, 'Sending your request.');
       try {
         await send('/api/public/demos', { audience: demo.dataset.demo, name: d.get('name'), email: d.get('email'), phone: d.get('phone'), jobTitle: d.get('jobTitle'), organisation: d.get('organisation'), size: d.get('size'), interests: d.getAll('interests'), message: d.get('message'), website: d.get('website'), consent: true, slot, zone: zoneName });
-        $('[data-summary]', step2).replaceChildren(...[['Date', time(slot, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], ['Time', `${time(slot, { hour: '2-digit', minute: '2-digit' })}, ${zoneName.replace(/_/g, ' ')}`], ['Email', d.get('email')]].flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])); go(2); step2.focus();
-      } catch (x) { if (x.status === 409) { say(out, 'Someone just took that time. Choose another.', 'bad'); slot = null; await load(); } else say(out, failure(x, 'Everything you entered'), 'bad'); }
+        $('[data-summary]', step2).replaceChildren(...[['Date', time(slot, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], ['Time', `${time(slot, { hour: '2-digit', minute: '2-digit' })}, ${zoneName.replace(/_/g, ' ')}`], ['Email', d.get('email')]].flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])); await letter?.deliver(); go(2); step2.focus(); letter?.reveal();
+      } catch (x) { await letter?.back(); if (x.status === 409) { say(out, 'Someone just took that time. Choose another.', 'bad'); slot = null; await load(); } else say(out, failure(x, 'Everything you entered'), 'bad'); }
       busy(book, false); book.disabled = !slot;
     });
   }

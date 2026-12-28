@@ -109,3 +109,8 @@
 
 .hero-scene.left .shade{background:linear-gradient(90deg,rgba(9,22,66,.62),rgba(9,22,66,.3) 48%,transparent 76%),linear-gradient(rgba(9,22,66,.34),transparent 60%)}.hero-copy .ticks li{align-items:center}.hero-copy .ticks svg{margin-top:0}
 @media(max-width:760px){.hero-scene:not(.left):not(.grid) .m-main{padding-bottom:84px}}
+
+/* Demo request posted as a letter (post.js) */
+.post-scene{--shell:#3D6BF0;--trim:#16307F;--in:#0A1838;--floor:#24449F;position:absolute;z-index:20;pointer-events:none;user-select:none}.t-blue .post-scene{--shell:#1C3A66;--trim:#0B1A33;--in:#071020;--floor:#2A4A7D}
+.post-scene .mailbox{position:absolute;left:0;width:100%;overflow:visible;opacity:0}.post-scene .shell{fill:var(--shell)}.post-scene .rimline{stroke:var(--trim);stroke-width:1.7;stroke-linejoin:round}.post-scene .trim{fill:var(--trim)}.post-scene .inside{fill:var(--in)}.post-scene .floor{fill:var(--floor)}.post-scene .rim,.post-scene .edge{fill:none;stroke:var(--trim);stroke-width:6;stroke-linejoin:round}.post-scene .edge{stroke:var(--shell);stroke-width:3.2}
+.post-scene .paper{position:absolute;left:0;top:50%;width:100%;background:#fff;will-change:transform;opacity:0}.post-scene .folds{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.post-scene .seal{position:absolute;left:50%;top:63%;width:64px;height:64px;margin:-32px 0 0 -32px;overflow:visible}.post-scene i{position:absolute;inset:0 0 auto;height:0;border-radius:inherit;background:linear-gradient(rgba(7,16,32,.2),rgba(7,16,32,.12) 70%,transparent)}

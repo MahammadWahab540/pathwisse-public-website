@@ -19,7 +19,7 @@ const page = (value, status = 200, cache = 'public, max-age=0, s-maxage=30, stal
 const safeInt = (s, d, min, max) => { if (s === null) return d; const n = Number(s); return Number.isInteger(n) && n >= min && n <= max ? n : null; };
 const validSlug = s => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length <= 100;
 const PLATFORM = 'https://app.pathwisse.com';
-const ASSETS = /^\/(?:(?:tokens|home|base|site|article|work)\.css|(?:global-logo-wall|microfrontend|site|pricing|work|resources)\.js|favicon\.(?:ico|svg)|(?:brand|logos)\/[a-z0-9-]+\.svg|resources\/art\/[a-z]+\.svg|resources\/og\/[a-z-]+\.png|fonts\/[a-zA-Z0-9-]+\.woff2|images\/[a-zA-Z0-9-]+\.(?:webp|png)|admin\/[a-zA-Z0-9.-]+\.(?:css|js))$/;
+const ASSETS = /^\/(?:(?:tokens|home|base|site|article|work)\.css|(?:global-logo-wall|microfrontend|site|pricing|work|resources|post)\.js|favicon\.(?:ico|svg)|(?:brand|logos)\/[a-z0-9-]+\.svg|resources\/art\/[a-z]+\.svg|resources\/og\/[a-z-]+\.png|fonts\/[a-zA-Z0-9-]+\.woff2|images\/[a-zA-Z0-9-]+\.(?:webp|png)|admin\/[a-zA-Z0-9.-]+\.(?:css|js))$/;
 
 const csp = admin => ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", `img-src 'self' data: https:${admin ? ' blob:' : ''}`, "font-src 'self'", `connect-src 'self' ${PLATFORM}`, "frame-ancestors 'none'", "base-uri 'none'", "form-action 'self'", "object-src 'none'"].join('; ');
 export async function handle(request, env, asset) {

@@ -48,7 +48,7 @@ export function renderSite(path, params = new URLSearchParams(), content = fileC
   const ctx = { path, params, crumbs: list, posts: c.posts, blocks: c.blocks, settings: c.settings };
   return out({
     title: page.seoTitle || page.title, description: page.description, audience: page.audience || audienceOf(path), noindex: page.noindex || [...params.keys()].some(k => ['q', 'page', 'category'].includes(k)), image: page.image || undefined, crumbs: list, schema: sectionSchema(page.sections),
-    body: renderSections(page.sections, ctx, mark),
+    js: page.sections.some(s => s.type === 'demo_form' && !s.hidden) ? ['post'] : [], body: renderSections(page.sections, ctx, mark),
   });
 }
 

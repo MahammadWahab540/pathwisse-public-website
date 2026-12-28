@@ -17,6 +17,8 @@ Tokens and components live in `public/base.css`. The studio (`public/admin/admin
 
 **Buttons.** `b-solid` for the one main action in a view, `b-line` for others, `b-ghost` on pictures. They press down by 3px. Controls are at least 44px tall on the public site.
 
-**Motion.** 180 to 300ms, for feedback and changes of state. Colour fields drift slowly. All of it stops when the visitor asks for reduced motion.
+**Motion.** 180 to 300ms, for feedback and changes of state. Colour fields drift slowly. The demo request below is the one long sequence. All of it stops when the visitor asks for reduced motion.
+
+**Posting a demo request.** `public/post.js`, on pages with a demo form only: the card folds into a sealed envelope and goes into a mailbox (about 6 seconds). It waits at the seal until the booking is saved and unfolds again on an error. The header button on those pages and the booking button carry `postIcon`, which plays on hover and keyboard focus. Ported from Matthias Ölschlegel’s Framer component “Motion Submit Button”.
 
 **Words.** Say what the thing does. Buttons name the action. Errors say what happened and what to do next. Sample data is labelled as illustrative. No invented customers, numbers or promises.
