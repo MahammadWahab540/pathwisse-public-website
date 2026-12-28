@@ -8,7 +8,7 @@ Use the Workers Paid plan. Checking a password takes more processor time than th
 
 ## Database
 
-1. Create a PostgreSQL database. On Supabase, use the **session pooler** connection string.
+1. Create a PostgreSQL database. On Neon, use the pooled connection string and end it with `sslmode=verify-full`. On Supabase, use the **session pooler** connection string.
 2. From a trusted computer, with `DATABASE_URL` set to it, run `npm run cms:setup` and then `npm run cms:create-admin`.
 3. Give the Worker the same address. Type it at the prompt, never into a file:
 
