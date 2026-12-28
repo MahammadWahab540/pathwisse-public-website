@@ -1,34 +1,57 @@
-# Pathwisse public website — runnable implementation baseline
+# Pathwisse website and content studio
 
-A separate public website built from the supplied homepage with 120 rendered routes, a shared visual system, interactive experiences, public API handlers and proposed Supabase schema. This is a candidate implementation, not a production-certified release.
+The public website, and the studio at `/admin` where the team edits it. One service renders both. It runs on Node, Cloudflare Workers or AWS Lambda, with PostgreSQL behind it.
 
-## Run locally (Node 22+)
+## Run it
+
+Node 22 or later.
 
 ```sh
-npm run dev
-# Open http://127.0.0.1:4173
-npm test
-npm run build
+npm ci
+export DATABASE_URL=pglite:./.data/db MAIL_MODE=outbox   # a local database in a folder; emails are kept, not sent
+npm run cms:setup          # creates the tables and loads the current site content
+npm run cms:create-admin   # asks for an email, a name and a password
+npm run dev                # http://127.0.0.1:4173, studio at /admin
 ```
 
-The local preview, tests and static build do not require npm install. Use the Node server rather than double-clicking HTML: it serves assets, query-based catalogue filters, dynamic pages and API responses. `dist/` is the generated static output; a static-only host cannot execute server search and contact endpoints.
+Without `DATABASE_URL` the website still works from the content in the code. The studio, forms and newsletter then say they are not connected.
 
-## Integration
-Copy this folder into the existing repository as a separate public-site application, after reviewing `ARCHITECTURE.md`. The existing learner app remains unchanged. Review root `DESIGN.md` and `SITEMAP.md`. To deploy, first install exact declared dependencies and generate a lockfile, then run the Worker validation and deployment steps in an authorized environment. Do not deploy as-is to production. The local server intentionally disables live CMS and contact submissions.
+```sh
+npm test               # pages, links, SEO, API, permissions, publishing, newsletters
+npm run test:browser   # the studio and the public forms in a real browser (needs Playwright)
+npm run build          # studio bundle and static pages in dist/
+```
 
-Cloudflare Worker bindings: `ASSETS`, optional `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, server secret `SUPABASE_SERVICE_ROLE_KEY`; if approved, set `ENABLE_INQUIRIES=true` and configure `INQUIRY_RATE_LIMIT` binding. Do not expose the service role secret or enable the contact form without approved privacy and retention rules. API upstream is fixed to `https://app.pathwisse.com` and requires live verification. The schema is a proposal, not an applied migration.
+`TEST_DATABASE_URL=postgres://…` runs `tests/cms.test.mjs` on an **empty** PostgreSQL database instead of the embedded one.
 
-## Browser verification
-`python tests/browser.py` requires Python Playwright and Chromium. Set executable path in the script if different. Chromium is policy-blocked in the authoring environment; the suite was not completed. No claim of end-to-end production readiness is made.
+## Settings
 
-## Publication status
-Role, project, simulation and community examples are illustrative. Current pricing, legal language, startup listings, live mentorship and verification must be populated or approved by the owner. No fake testimonials or placement promises. Do not publish draft legal pages. No GitHub commit, live deployment, migration or account change has been performed.
+Set these on the host. Never commit them.
 
-## Experience, Pricing and Resources
+| Name | Needed for | Notes |
+| --- | --- | --- |
+| `DATABASE_URL` | Studio, forms, newsletter | PostgreSQL. Tested on 16. `DATABASE_SSL_CA` adds a private certificate. |
+| `SITE_URL` | Links in emails | Such as `https://pathwisse.com` |
+| `RESEND_API_KEY`, `MAIL_FROM` | Sending email | The sender domain must be verified in Resend. |
+| `CRON_SECRET` | Lambda or an outside timer | Call `POST /api/cron` with `Authorization: Bearer …` every minute. Node and Workers have their own timer. |
+| `TRUST_PROXY=1` | Node behind a proxy | Reads the visitor address from the proxy, for rate limits. |
+| `REBUILD_HOOK_URL` | Static hosting only | Called after each publish so the static pages are rebuilt. |
+| `ALLOWED_ORIGIN` | Forms on another domain | One extra allowed origin. |
 
-`src/experience/engine.mjs` is a portable, Fetch-style engine ported from the Resources preview artifact. It renders `/experience`, `/job-simulations`, `/challenges`, `/projects`, `/experience/companies`, `/pricing`, `/pricing/checkout`, `/contact` and the whole `/resources` publication (articles, perspectives, research, playbooks, reading paths, topics, authors, search, saved library, newsletter, sign-in). `src/experience/index.mjs` wires it into the site with the shared header and footer. Detail pages such as `/job-simulations/:slug` still fall through to the existing renderer.
+## Go live
 
-- Reads work everywhere. The content store is a read-only seed, so every write (newsletter, feedback, stories, save to account, studio) answers 503 "not available yet" instead of pretending to save.
-- The editorial studio (`/resources/studio`) needs a signed-in editor. No auth is configured, so it redirects to sign-in and its API answers 401.
-- `/pricing/status` and challenge submitted states are preview-only and return 404 here.
-- Sample content is labelled illustrative; there are no testimonials.
+1. Create a PostgreSQL database and set the variables above.
+2. Run `npm run cms:setup` and `npm run cms:create-admin` once against it. Setup can be repeated safely and never overwrites content.
+3. Deploy. Cloudflare: `npm run deploy`. Node: `npm run build`, then `npm start`. Lambda: `src/lambda.mjs`.
+4. Sign in at `/admin`. In **Settings**, add your postal address (newsletters need it) and where notices should go.
+
+`amplify.yml` publishes only the static pages in `dist/`. Static hosting alone cannot run the studio, search or forms, so point it at a running service or move to one of the hosts above.
+
+## Before you publish
+
+- The privacy policy, terms and refund policy are holding text. They need approved wording.
+- Payments are not open. Checkout says so.
+- Product illustrations, example companies and sample challenges are labelled as illustrative.
+- Entries from the earlier `pw_public_content` table arrive as blog drafts, because they had no article text.
+
+More: [ARCHITECTURE.md](ARCHITECTURE.md), [DESIGN.md](DESIGN.md), [SITEMAP.md](SITEMAP.md), [the team guide](docs/STUDIO.md).

@@ -1,14 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
-import { fromPglite } from '../src/db.mjs';
+import { fromPglite, database } from '../src/db.mjs';
 import { migrate, seed, createUser } from '../src/cms/setup.mjs';
 import { handle } from '../src/service.mjs';
 
-export const asset = async path => { try { return new Response(await readFile(new URL('../public' + path, import.meta.url))); } catch { return new Response('Not found', { status: 404 }); } };
+const types = { css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+export const asset = async path => { try { return new Response(await readFile(new URL('../public' + path, import.meta.url)), { headers: { 'Content-Type': types[path.split('.').pop()] || 'application/octet-stream' } }); } catch { return new Response('Not found', { status: 404 }); } };
 export const site = (env = {}) => (path, init) => handle(new Request('http://localhost' + path, init), env, asset);
 export async function cms(extra = {}) {
-  const lite = new PGlite(); await lite.waitReady;
-  const db = fromPglite(lite), sql = f => readFile(new URL('../db/' + f, import.meta.url), 'utf8');
+  // Embedded Postgres by default. TEST_DATABASE_URL points the same tests at an empty database on a real server.
+  const lite = !process.env.TEST_DATABASE_URL && new PGlite(); if (lite) await lite.waitReady;
+  const db = lite ? fromPglite(lite) : await database({ DATABASE_URL: process.env.TEST_DATABASE_URL }), sql = f => readFile(new URL('../db/' + f, import.meta.url), 'utf8');
   const files = { base: await sql('0002_aws_postgres.sql'), cms: await sql('0003_cms.sql') };
   await migrate(db, files); await seed(db);
   await createUser(db, { email: 'admin@example.com', name: 'Asha', password: 'three quiet rivers', role: 'admin' });

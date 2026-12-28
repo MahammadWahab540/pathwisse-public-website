@@ -109,7 +109,7 @@ test('a newsletter reaches each confirmed reader once', async () => {
   assert.equal((await x.go('/api/resources/newsletter/unsubscribe?token=' + key, { method: 'POST', body: 'List-Unsubscribe=One-Click' })).status, 200);
   assert.equal((await admin.get('subscribers?status=active')).body.total, 0);
 });
-test('Resend gets a stable key, so a repeat after a lost answer is not a second email', async () => {
+test('Resend gets a stable key, so a repeat after a lost answer is not a second email', { skip: !!process.env.TEST_DATABASE_URL && 'needs a second database' }, async () => {
   const y = await cms({ MAIL_MODE: undefined, RESEND_API_KEY: 'test', MAIL_FROM: 'P <p@example.com>' }), keys = []; let broken = true;
   y.env.FETCH = async (u, i) => { keys.push(i.headers['Idempotency-Key']); if (broken) throw Error('lost'); return Response.json({}); };
   await y.db.query(`insert into pw_cms_subscribers(email, status, unsubscribe_token) values ('a@example.com', 'active', 'aaa')`); await y.db.query(`insert into pw_cms_newsletters(title, data, status, send_at) values ('T', $1, 'scheduled', now())`, [JSON.stringify({ subject: 'T', body: text('Hi') })]);
@@ -137,6 +137,6 @@ test('people: new accounts must choose a password; access ends at once when remo
 });
 test('dashboard, previews and activity answer', async () => {
   assert.equal((await editor.get('dashboard')).body.growth.length, 30); assert.ok((await admin.get('activity')).body.items.length > 5);
-  assert.match((await editor.post('preview', { kind: 'post', data: article() })).body.html, /Preview\. Visitors cannot/); assert.match((await editor.post('preview', { kind: 'newsletter', data: { subject: 'S', body: text('<b>x</b>') } })).body.html, /&lt;b&gt;x/);
+  assert.match((await editor.post('preview', { kind: 'post', data: article() })).body.html, /Visitors cannot see this/); assert.match((await editor.post('preview', { kind: 'newsletter', data: { subject: 'S', body: text('<b>x</b>') } })).body.html, /&lt;b&gt;x/);
 });
 test('the site keeps working when the database is down', async () => { const down = { query: async () => { throw Object.assign(Error('down'), { code: 'ECONNREFUSED' }); }, tx: async () => { throw Error('down'); } }; const { site } = await import('./helpers.mjs'); const go = site({ DB: down, DATABASE_URL: 'down' }); assert.equal((await go('/')).status, 200); assert.equal((await go('/health')).status, 503); });

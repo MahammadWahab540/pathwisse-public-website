@@ -82,11 +82,12 @@ const image = (v, label) => { const problems = [], r = cleanField({ t: 'image' }
 const linkField = (v, label) => { const problems = [], r = cleanField({ t: 'link' }, v, problems, label); if (problems.length) fail(400, problems[0]); return r; };
 function cleanPost(d) {
   const m = d.meta || {}, slug = slugify(d.slug || d.title);
+  // Until someone types an address or publishes, it follows the title.
   if (!['blog', 'resources'].includes(d.collection)) fail(400, 'Choose Blog or Resources.');
   return {
     collection: d.collection, slug: slug || 'untitled-' + token(4).toLowerCase().replace(/[^a-z0-9]/g, 'x'), title: text(d.title, 200, 'The title'), excerpt: text(d.excerpt, 400, 'The summary'), body: cleanDoc(d.body),
     category: slugOk(d.category) ? d.category : '', format: text(d.format, 40, 'The type label'), author: slugOk(d.author) ? d.author : '', cover: image(d.cover, 'Featured image'),
-    tags: lines(d.tags).filter(slugOk), featured: d.featured === true, reviewed: d.reviewed !== false, updatedAt: new Date().toISOString(),
+    autoSlug: !d.slug, tags: lines(d.tags).filter(slugOk), featured: d.featured === true, reviewed: d.reviewed !== false, updatedAt: new Date().toISOString(),
     meta: {
       ...emptyMeta, question: text(m.question, 200, 'The question'), takeaway: text(m.takeaway, 600, 'The key point'), counter: text(m.counter, 1200, 'The case against'), changeMind: text(m.changeMind, 600, 'What would change our mind'), method: text(m.method, 1500, 'The method'), produces: text(m.produces, 400, 'What it produces'), template: text(m.template, 8000, 'The template'),
       audience: lines(m.audience).filter(x => ['student', 'working', 'switching', 'curious'].includes(x)), careers: lines(m.careers).filter(slugOk), skills: lines(m.skills).filter(slugOk),
@@ -110,7 +111,7 @@ function readyPost(d, tax) {
 const effective = r => r.status === 'scheduled' && r.published_at && new Date(r.published_at) <= new Date() ? 'published' : r.status;
 const postRow = r => ({ id: r.id, title: r.title || 'Untitled', status: effective(r), collection: r.collection, slug: r.slug, category: r.data.category, author: r.data.author, cover: r.data.cover, publishedAt: iso(r.published_at), updatedAt: iso(r.updated_at), by: r.by, version: r.version, url: r.live ? postUrl({ collection: r.live.collection, slug: r.live.slug, category: { slug: r.live.category } }) : '', changed: !!r.live && JSON.stringify({ ...r.data, updatedAt: 0 }) !== JSON.stringify({ ...r.live, updatedAt: 0 }) });
 const getPost = async (c, id) => (uuidOk(id) && (await c.db.query('select p.*, u.name as by from pw_cms_posts p left join pw_cms_users u on u.id = p.updated_by where p.id = $1', [id])).rows[0]) || fail(404, 'That article is not here.');
-const full = r => ({ ...postRow(r), data: { ...r.data, meta: { ...emptyMeta, ...r.data.meta } } });
+const full = r => ({ ...postRow(r), data: { ...r.data, slug: r.data.autoSlug ? '' : r.data.slug, meta: { ...emptyMeta, ...r.data.meta } } });
 const taken = e => { if (e.code === '23505') fail(409, 'Another article already uses that web address. Change it and save again.'); throw e; };
 const liveUrl = d => postUrl({ collection: d.collection, slug: d.slug, category: { slug: d.category } });
 
@@ -164,7 +165,7 @@ async function posts(c, [id, action, sub]) {
     const at = when(b.at, 'The publishing time'), later = at && +at > Date.now() + 30000;
     if (later && r.live && effective(r) === 'published') fail(409, 'This article is already public. Publish the changes now, or unpublish it first to schedule it.');
     const date = later ? at : at || (r.live && effective(r) === 'published' ? r.published_at : new Date());
-    const live = { ...r.data, updatedAt: new Date().toISOString() }, from = r.live && liveUrl(r.live), to = liveUrl(live);
+    const live = { ...r.data, autoSlug: false, updatedAt: new Date().toISOString() }, from = r.live && liveUrl(r.live), to = liveUrl(live);
     await db.tx(async t => {
       await t.query(`update pw_cms_posts set status = $2, live = $3, live_slug = $4, live_collection = $5, published_at = $6, data = $3, updated_by = $7, updated_at = now(), version = version + 1 where id = $1`, [id, later ? 'scheduled' : 'published', JSON.stringify(live), live.slug, live.collection, date, c.user.id]);
       await t.query('delete from pw_cms_redirects where source = $1', [to]);
@@ -179,7 +180,7 @@ async function posts(c, [id, action, sub]) {
     if (r.status !== 'archived') fail(409, 'This article is not archived.');
     await db.query(`update pw_cms_posts set status = 'draft', updated_by = $2, updated_at = now(), version = version + 1 where id = $1`, [id, c.user.id]);
   } else if (action === 'duplicate') {
-    const d = { ...r.data, title: `${r.data.title} (copy)`.slice(0, 200), slug: `${r.data.slug.slice(0, 80)}-copy-${token(3).toLowerCase().replace(/[^a-z0-9]/g, 'x')}`, featured: false };
+    const d = { ...r.data, title: `${r.data.title} (copy)`.slice(0, 200), slug: `${r.data.slug.slice(0, 80)}-copy-${token(3).toLowerCase().replace(/[^a-z0-9]/g, 'x')}`, autoSlug: false, featured: false };
     const { rows } = await db.query('insert into pw_cms_posts(collection, slug, title, data, created_by, updated_by) values ($1, $2, $3, $4, $5, $5) returning id', [d.collection, d.slug, d.title, JSON.stringify(d), c.user.id]);
     return json(full(await getPost(c, rows[0].id)), 201);
   } else return null;
@@ -476,14 +477,14 @@ async function dashboard(c) {
 async function preview(c) {
   const b = await readJson(c.req, 900000), { env, content } = c;
   if (b.kind === 'newsletter') return json({ html: letter(cleanLetter(b.data || {}), { content, env }).html });
-  if (b.kind === 'post') { const d = cleanPost(b.data || {}), tax = await taxonomies(c.db); return json({ html: renderSite(liveUrl(d), undefined, content, { preview: 'Preview. Visitors cannot see this version yet.', post: postFrom({ id: 'preview', status: 'draft', published_at: b.publishedAt || new Date() }, { ...d, title: d.title || 'Untitled' }, tax) }).html }); }
+  if (b.kind === 'post') { const d = cleanPost(b.data || {}), tax = await taxonomies(c.db); return json({ html: renderSite(liveUrl(d), undefined, content, { preview: 'Visitors cannot see this version yet.', post: postFrom({ id: 'preview', status: 'draft', published_at: b.publishedAt || new Date() }, { ...d, title: d.title || 'Untitled' }, tax) }).html }); }
   const path = pathOk(b.path) ? b.path : '/', { data } = cleanPage(b.data || {});
-  return json({ html: renderSite(path, undefined, content, { preview: 'Preview. Visitors cannot see this version yet.', page: data, mark: true }).html });
+  return json({ html: renderSite(path, undefined, content, { preview: 'Visitors cannot see this version yet.', page: data, mark: true }).html });
 }
 /** GET /admin/preview/post/:id and /admin/preview/page?path= in a tab of its own, for signed-in people. */
 export async function previewPage(c, parts) {
-  if (parts[0] === 'post') { const r = await getPost(c, parts[1]); return renderSite(liveUrl(r.data), undefined, c.content, { preview: 'Preview. Only signed-in editors can open this page.', post: postFrom({ ...r, published_at: r.published_at || new Date() }, r.data, await taxonomies(c.db)) }).html; }
-  const p = await getPage(c, c.q.get('path')); return renderSite(p.path, undefined, c.content, { preview: 'Preview. Only signed-in editors can open this page.', page: p.data }).html;
+  if (parts[0] === 'post') { const r = await getPost(c, parts[1]); return renderSite(liveUrl(r.data), undefined, c.content, { preview: 'Only signed-in editors can open this page.', post: postFrom({ ...r, published_at: r.published_at || new Date() }, r.data, await taxonomies(c.db)) }).html; }
+  const p = await getPage(c, c.q.get('path')); return renderSite(p.path, undefined, c.content, { preview: 'Only signed-in editors can open this page.', page: p.data }).html;
 }
 
 const routes = { posts, pages, media, newsletters, subscribers, inbox, demos, users, settings, dashboard, preview, redirects: moves };

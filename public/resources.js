@@ -13,7 +13,7 @@
     if (!r.ok) throw Object.assign(Error(v.error || 'That did not go through. Try again.'), { status: r.status });
     return v;
   }
-  const track = (type, slug) => api('events', 'POST', { type, slug }).catch(() => {});
+  const track = (type, slug) => document.querySelector('.preview-bar') ? Promise.resolve() : api('events', 'POST', { type, slug }).catch(() => {});
 
   /* The library lives in this browser, and on the account when signed in. */
   let saved = get('saved', []), done = get('done', []);

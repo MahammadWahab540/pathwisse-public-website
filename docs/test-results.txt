@@ -3,79 +3,193 @@
 > node --test tests/*.test.mjs
 
 TAP version 13
-# Subtest: every public route renders and internal route links resolve
-ok 1 - every public route renders and internal route links resolve
+# Subtest: setup can run again without changing content
+ok 1 - setup can run again without changing content
   ---
-  duration_ms: 29.238485
+  duration_ms: 1496.849091
   type: 'test'
   ...
-# Subtest: missing route returns 404 not a silent homepage redirect
-ok 2 - missing route returns 404 not a silent homepage redirect
+# Subtest: sign-in: wrong password, cookie flags, origin check, throttling, sign-out
+ok 2 - sign-in: wrong password, cookie flags, origin check, throttling, sign-out
   ---
-  duration_ms: 26.435552
+  duration_ms: 187.152161
   type: 'test'
   ...
-# Subtest: catalog search, filtering, page and escaping
-ok 3 - catalog search, filtering, page and escaping
+# Subtest: editors cannot do admin work
+ok 3 - editors cannot do admin work
   ---
-  duration_ms: 0.364884
+  duration_ms: 10.91139
   type: 'test'
   ...
-# Subtest: API validation and pagination
-ok 4 - API validation and pagination
+# Subtest: an article goes from draft to public, is edited, moved, archived and deleted
+ok 4 - an article goes from draft to public, is edited, moved, archived and deleted
   ---
-  duration_ms: 2.75739
+  duration_ms: 67.510233
   type: 'test'
   ...
-# Subtest: service fails closed when integrations unavailable
-ok 5 - service fails closed when integrations unavailable
+# Subtest: a scheduled article appears at its time
+ok 5 - a scheduled article appears at its time
   ---
-  duration_ms: 1.399491
+  duration_ms: 30.745909
   type: 'test'
   ...
-# Subtest: SEO and security headers
-ok 6 - SEO and security headers
+# Subtest: website pages: edit, publish, new page, restore the original
+ok 6 - website pages: edit, publish, new page, restore the original
   ---
-  duration_ms: 1.495569
+  duration_ms: 45.635344
   type: 'test'
   ...
-# Subtest: inquiry is not accepted without correct origin and rate limiter
-ok 7 - inquiry is not accepted without correct origin and rate limiter
+# Subtest: banners show only where and when they should
+ok 7 - banners show only where and when they should
   ---
-  duration_ms: 1.220415
+  duration_ms: 21.767825
   type: 'test'
   ...
-# Subtest: prototype property is not a page
-ok 8 - prototype property is not a page
+# Subtest: redirects never loop
+ok 8 - redirects never loop
   ---
-  duration_ms: 1.041129
+  duration_ms: 6.698187
   type: 'test'
   ...
-# Subtest: CMS publishes only escaped text through page renderer
-ok 9 - CMS publishes only escaped text through page renderer
+# Subtest: media: real pictures only, served, and protected while in use
+ok 9 - media: real pictures only, served, and protected while in use
   ---
-  duration_ms: 0.543365
+  duration_ms: 18.31538
   type: 'test'
   ...
-# Subtest: configured CMS read and inquiry path with mocked upstream
-ok 10 - configured CMS read and inquiry path with mocked upstream
+# Subtest: categories and authors in use cannot be removed
+ok 10 - categories and authors in use cannot be removed
   ---
-  duration_ms: 4.091844
+  duration_ms: 6.084602
   type: 'test'
   ...
-1..10
-# tests 10
+# Subtest: subscribing needs consent and a confirmation; unsubscribing takes one step
+ok 11 - subscribing needs consent and a confirmation; unsubscribing takes one step
+  ---
+  duration_ms: 27.486838
+  type: 'test'
+  ...
+# Subtest: a newsletter reaches each confirmed reader once
+ok 12 - a newsletter reaches each confirmed reader once
+  ---
+  duration_ms: 63.939174
+  type: 'test'
+  ...
+# Subtest: Resend gets a stable key, so a repeat after a lost answer is not a second email
+ok 13 - Resend gets a stable key, so a repeat after a lost answer is not a second email
+  ---
+  duration_ms: 1162.848732
+  type: 'test'
+  ...
+# Subtest: demo requests take a free time once
+ok 14 - demo requests take a free time once
+  ---
+  duration_ms: 14.132272
+  type: 'test'
+  ...
+# Subtest: messages arrive in the inbox, and forms need our own origin
+ok 15 - messages arrive in the inbox, and forms need our own origin
+  ---
+  duration_ms: 7.660063
+  type: 'test'
+  ...
+# Subtest: people: new accounts must choose a password; access ends at once when removed
+ok 16 - people: new accounts must choose a password; access ends at once when removed
+  ---
+  duration_ms: 71.955463
+  type: 'test'
+  ...
+# {"event":"content_unavailable","error":"Error","code":"ECONNREFUSED"}
+# Subtest: dashboard, previews and activity answer
+ok 17 - dashboard, previews and activity answer
+  ---
+  duration_ms: 13.593266
+  type: 'test'
+  ...
+# Subtest: the site keeps working when the database is down
+ok 18 - the site keeps working when the database is down
+  ---
+  duration_ms: 1.666777
+  type: 'test'
+  ...
+# Subtest: logo wall uses checked-in SVG assets and no fabricated inline marks
+ok 19 - logo wall uses checked-in SVG assets and no fabricated inline marks
+  ---
+  duration_ms: 9.574042
+  type: 'test'
+  ...
+# Subtest: every page renders once, with one h1, unique ids and links that lead somewhere
+ok 20 - every page renders once, with one h1, unique ids and links that lead somewhere
+  ---
+  duration_ms: 80.278569
+  type: 'test'
+  ...
+# Subtest: earlier addresses still work
+ok 21 - earlier addresses still work
+  ---
+  duration_ms: 44.024009
+  type: 'test'
+  ...
+# Subtest: missing pages answer 404
+ok 22 - missing pages answer 404
+  ---
+  duration_ms: 1.138354
+  type: 'test'
+  ...
+# Subtest: shipped pages pass the same checks as pages saved in the CMS
+ok 23 - shipped pages pass the same checks as pages saved in the CMS
+  ---
+  duration_ms: 2.348544
+  type: 'test'
+  ...
+# Subtest: files the pages ask for exist and are served
+ok 24 - files the pages ask for exist and are served
+  ---
+  duration_ms: 60.523244
+  type: 'test'
+  ...
+# Subtest: search text is escaped
+ok 25 - search text is escaped
+  ---
+  duration_ms: 3.671484
+  type: 'test'
+  ...
+# Subtest: search finds pieces by meaning and says when nothing matches
+ok 26 - search finds pieces by meaning and says when nothing matches
+  ---
+  duration_ms: 3.722164
+  type: 'test'
+  ...
+# Subtest: catalogue API
+ok 27 - catalogue API
+  ---
+  duration_ms: 1.069658
+  type: 'test'
+  ...
+# Subtest: forms refuse plainly when nothing is connected
+ok 28 - forms refuse plainly when nothing is connected
+  ---
+  duration_ms: 1.421643
+  type: 'test'
+  ...
+# Subtest: search engines and security headers
+ok 29 - search engines and security headers
+  ---
+  duration_ms: 47.598848
+  type: 'test'
+  ...
+# Subtest: the earlier Supabase set-up still accepts enquiries
+ok 30 - the earlier Supabase set-up still accepts enquiries
+  ---
+  duration_ms: 1.832769
+  type: 'test'
+  ...
+1..30
+# tests 30
 # suites 0
-# pass 10
+# pass 30
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 157.81389
-
-> @pathwisse/public-website@0.1.0 build
-> node src/build.mjs
-
-Generated 69 HTML routes.
-
-Browser test: BLOCKED — Chromium returned net::ERR_BLOCKED_BY_ADMINISTRATOR on local navigation; no browser assertions executed.
+# duration_ms 3367.377542
