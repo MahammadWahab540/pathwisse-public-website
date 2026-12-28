@@ -8,5 +8,5 @@
   "triggers": { "crons": ["* * * * *"] },
   "observability": { "enabled": true },
   // A separate Worker for trying things out: npm run deploy:preview
-  "env": { "preview": { "name": "pathwisse-public-website-preview", "workers_dev": true, "triggers": { "crons": [] } } }
+  "env": { "preview": { "name": "pathwisse-public-website-preview", "workers_dev": true, "preview_urls": false, "triggers": { "crons": [] }, "vars": { "NOINDEX": "1" } } }
 }

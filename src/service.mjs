@@ -34,6 +34,7 @@ export async function handle(request, env, asset) {
     }
   }
   const h = new Headers(response.headers);
+  if (env.NOINDEX) h.set('X-Robots-Tag', 'noindex, nofollow');
   h.set('X-Request-Id', requestId); h.set('X-Content-Type-Options', 'nosniff'); h.set('Referrer-Policy', 'strict-origin-when-cross-origin'); h.set('X-Frame-Options', 'DENY');
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'); h.set('Content-Security-Policy', csp(p.startsWith('/admin')));
   if (u.protocol === 'https:') h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
