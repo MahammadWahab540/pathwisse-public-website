@@ -2,13 +2,11 @@
 (() => {
   'use strict';
   const __path = () => location.pathname + location.search;
-  const __go = url => location.assign(url);
   const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem('pw:res:' + k)) ?? d; } catch { return d; } };
   const put = (k, v) => { try { localStorage.setItem('pw:res:' + k, JSON.stringify(v)); } catch { /* private mode */ } };
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const press = (buttons, chosen) => buttons.forEach(b => b.setAttribute('aria-pressed', String(b === chosen)));
-  const signedIn = document.body.dataset.signedIn === '1';
   async function api(path, method = 'GET', body) {
     const r = await fetch('/api/resources/' + path, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
     const v = await r.json().catch(() => ({}));
@@ -41,30 +39,16 @@
       $('[data-complete]', journey).hidden = !!next;
     }
   };
-  const merge = v => { saved = v.saved; done = v.completed; put('saved', saved); put('done', done); paint(); renderLibrary(); };
   function setSaved(slug, on) {
     saved = on ? [...new Set([...saved, slug])] : saved.filter(s => s !== slug);
     put('saved', saved); paint(); renderLibrary();
     if (on) track('save', slug);
-    if (signedIn) api('library', 'PUT', on ? { save: [slug] } : { remove: [slug] }).then(merge).catch(() => {});
   }
 
-  const dialog = $('[data-save-dialog]');
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-save]');
-    if (!b) return;
-    const slug = b.dataset.save, on = !saved.includes(slug);
-    // First save by a visitor: say where it will be kept before keeping it.
-    if (on && !signedIn && !get('deviceOk', false) && dialog?.showModal) {
-      $('[data-dialog-signin]', dialog).href = `/resources/sign-in?next=${encodeURIComponent(__path())}&save=${slug}`;
-      dialog.dataset.slug = slug; dialog.showModal(); return;
-    }
-    setSaved(slug, on);
+    if (b) setSaved(b.dataset.save, !saved.includes(b.dataset.save));
   });
-  if (dialog) {
-    $('[data-dialog-device]', dialog).addEventListener('click', () => { put('deviceOk', true); setSaved(dialog.dataset.slug, true); dialog.close(); });
-    $('[data-dialog-close]', dialog).addEventListener('click', () => dialog.close());
-  }
 
   /* Saved page */
   function renderLibrary() {
@@ -196,59 +180,6 @@
     });
   }
 
-  /* Topic tabs with arrow keys */
-  for (const t of $$('[data-tabs]')) {
-    const tabs = $$('[role=tab]', t), panels = $$('[role=tabpanel]', t);
-    const show = (tab, focus) => {
-      tabs.forEach(x => { x.setAttribute('aria-selected', String(x === tab)); x.tabIndex = x === tab ? 0 : -1; });
-      panels.forEach(p => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => show(tab));
-      tab.addEventListener('keydown', ev => {
-        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
-        const to = ev.key === 'Home' ? tabs[0] : ev.key === 'End' ? tabs.at(-1) : step ? tabs[(i + step + tabs.length) % tabs.length] : null;
-        if (to) { ev.preventDefault(); show(to, true); }
-      });
-    });
-    show(tabs[0]);
-  }
-
-  /* The guide remembers where you are and puts matching questions first. */
-  const questions = $('.r-questions'), preview = $('[data-preview]');
-  const order = stage => {
-    if (!questions || !stage) return;
-    const fits = li => li.dataset.audience.split(' ').includes(stage);
-    questions.append(...$$('li', questions).sort((x, y) => fits(y) - fits(x)));
-  };
-  const starts = $$('[data-guide] details');
-  starts.forEach(d => d.addEventListener('toggle', () => {
-    if (!d.open) return;
-    starts.forEach(x => { if (x !== d) x.open = false; });
-    put('lens', d.dataset.stage); order(d.dataset.stage);
-  }));
-  const mine = starts.find(d => d.dataset.stage === get('lens', ''));
-  if (mine) mine.open = true;
-  if (questions) {
-    const items = $$('li', questions);
-    const show = a => {
-      $('img', preview).src = a.dataset.art; $('[data-ptake]', preview).textContent = a.dataset.take; $('[data-plabel]', preview).textContent = a.dataset.label;
-      items.forEach(li => li.classList.toggle('on', li.contains(a)));
-    };
-    $$('a', questions).forEach(a => { a.addEventListener('mouseenter', () => show(a)); a.addEventListener('focus', () => show(a)); });
-  }
-  const surprise = $('[data-surprise]');
-  if (surprise) {
-    surprise.hidden = false;
-    surprise.addEventListener('click', () => {
-      const all = surprise.dataset.links.split(' ');
-      const unread = all.filter(u => !done.includes(u.split('/').pop()));
-      const pool = unread.length ? unread : all;
-      __go(pool[Math.floor(Math.random() * pool.length)]);
-    });
-  }
-
   for (const w of $$('[data-weekly]')) {
     const buttons = $$('[data-side]', w);
     buttons.forEach(b => b.addEventListener('click', () => { press(buttons, b); $('[data-reply]', w).textContent = b.dataset.against; }));
@@ -293,7 +224,6 @@
       // Finished means the reader scrolled and reached the end of the text, not merely opened a short page.
       if (p >= 1 && scrollY > 0 && !done.includes(slug)) {
         done = [...done, slug]; put('done', done); paint(); track('complete', slug);
-        if (signedIn) api('library', 'PUT', { complete: [slug] }).catch(() => {});
       }
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
@@ -334,13 +264,6 @@
     buttons.forEach(b => { b.disabled = true; }); status.textContent = 'Working…';
     try { await fn(ev); } catch (err) { status.textContent = err.message; } finally { buttons.forEach(b => { b.disabled = false; }); }
   });
-  $$('[data-newsletter]').forEach(form => {
-    const status = $('[data-news-status]', form);
-    submit(form, status, async () => {
-      await api('newsletter', 'POST', { email: form.elements.email.value, consent: form.elements.consent.checked });
-      form.reset(); status.textContent = 'Check your inbox and confirm. Nothing is sent until you do.';
-    });
-  });
   $$('[data-token]').forEach(form => {
     const status = $('[data-form-status]', form), kind = form.dataset.token;
     submit(form, status, async () => {
@@ -354,20 +277,5 @@
     await api('stories', 'POST', { ...d, consent: story.elements.consent.checked });
     story.reset(); $('[data-form-status]', story).textContent = 'Received. An editor will write to you before anything is used.';
   });
-  const signin = $('[data-signin]');
-  if (signin) submit(signin, $('[data-form-status]', signin), async ev => {
-    const v = await api('session', 'POST', { email: signin.elements.email.value, password: signin.elements.password.value, create: ev.submitter?.name === 'create' });
-    if (v.pending) { $('[data-form-status]', signin).textContent = 'Check your email to confirm the account, then sign in.'; return; }
-    const slug = signin.dataset.saveSlug;
-    await api('library', 'PUT', { save: [...new Set([...saved, ...(slug ? [slug] : [])])].slice(-200), complete: done.slice(-200) }).then(merge).catch(() => {});
-    __go(signin.dataset.next);
-  });
-  $$('[data-signout]').forEach(b => b.addEventListener('click', async () => {
-    await api('session', 'DELETE').catch(() => {});
-    // The account's library should not stay behind on a shared computer.
-    put('saved', []); put('done', []); __go('/resources');
-  }));
-
   paint(); renderLibrary();
-  if (signedIn) api('library').then(merge).catch(() => {});
 })();

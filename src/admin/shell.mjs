@@ -1,0 +1,3 @@
+/** The one HTML page of the CMS. Everything else is public/admin/admin.js, built from src/admin. */
+export const adminShell = () => `<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pathwisse content studio</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/admin/admin.css"></head><body class="cms"><div id="app"><p class="cms-boot" role="status">Opening the content studio…</p></div><noscript><p class="cms-boot">The content studio needs JavaScript.</p></noscript><script type="module" src="/admin/admin.js"></script></body></html>`;

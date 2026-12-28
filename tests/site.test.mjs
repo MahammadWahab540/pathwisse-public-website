@@ -1,12 +1,72 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {routes,sections,searchCatalog} from '../src/catalog.mjs';import {renderPage,renderHome,sitemap} from '../src/render.mjs';import {handle} from '../src/service.mjs';
-const asset=async()=>new Response('home');const req=(path,options)=>handle(new Request('http://localhost'+path,options),{},asset);
-test('every public route renders and internal route links resolve',async()=>{const home=renderHome(await readFile(new URL('../src/home.html',import.meta.url),'utf8'));for(const path of routes){const result=path==='/'?{status:200,html:home}:await(async()=>{const r=await req(path);return {status:r.status,html:await r.text()};})();assert.equal(result.status,200,path);assert.match(result.html,/<title>/);for(const m of result.html.matchAll(/href="(\/[a-z][^"?#]*)(?:[^" ]*)"/g)){if(/\.(css|js|xml|ico|svg|md|png)$/.test(m[1]))continue;assert.ok(routes.includes(m[1]),`${path}: ${m[1]}`);}}});
-test('missing route returns 404 not a silent homepage redirect',async()=>{assert.equal((await req('/career-paths/not-a-role')).status,404);assert.equal((await req('/fake')).status,404);});
-test('catalog search, filtering, page and escaping',()=>{assert.ok(searchCatalog('career-paths','product').items.some(x=>x.slug==='product-manager'));assert.equal(searchCatalog('career-paths','','Technology').total,4);assert.equal(searchCatalog('skills','','',1,2).items.length,2);assert.match(renderPage('/skills',new URLSearchParams({q:'<script>'})).html,/&lt;script&gt;/);});
-test('API validation and pagination',async()=>{let r=await req('/api/public/catalog/skills?limit=2&page=2');assert.equal(r.status,200);let b=await r.json();assert.equal(b.items.length,2);assert.equal(b.page,2);assert.equal((await req('/api/public/catalog/skills?limit=999')).status,400);assert.equal((await req('/api/public/catalog/constructor')).status,404);});
-test('service fails closed when integrations unavailable',async()=>{assert.equal((await req('/api/public/inquiries',{method:'POST',body:'{}'})).status,503);assert.equal((await req('/api/public/content/blog')).status,503);assert.equal((await req('/api/public/platform/catalog/invalid')).status,404);});
-test('SEO and security headers',async()=>{assert.match(sitemap(),/https:\/\/pathwisse.com\/roadmaps\/ai-engineer/);assert.doesNotMatch(sitemap(),/refund-policy/);const r=await req('/career-paths');assert.equal(r.headers.get('X-Frame-Options'),'DENY');assert.ok(r.headers.get('X-Request-Id'));assert.match(await r.text(),/rel="canonical"/);});
-test('inquiry is not accepted without correct origin and rate limiter',async()=>{const env={SUPABASE_URL:'https://example.com',SUPABASE_SERVICE_ROLE_KEY:'example',ENABLE_INQUIRIES:'true',INQUIRY_RATE_LIMIT:{limit:async()=>({success:false})}};let r=await handle(new Request('https://pathwisse.com/api/public/inquiries',{method:'POST',headers:{Origin:'https://evil.example','Content-Type':'application/json'},body:'{}'}),env,asset);assert.equal(r.status,403);r=await handle(new Request('https://pathwisse.com/api/public/inquiries',{method:'POST',headers:{Origin:'https://pathwisse.com','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:'{}'}),env,asset);assert.equal(r.status,429);});
-test('prototype property is not a page',async()=>{assert.equal((await req('/constructor')).status,404);});
-test('CMS publishes only escaped text through page renderer',()=>{const r=renderPage('/blog',new URLSearchParams(),[{title:'<script>',description:'<img src=x onerror=alert(1)>'}]);assert.match(r.html,/&lt;script&gt;/);assert.doesNotMatch(r.html,/<img src=x onerror=alert/);});
-test('configured CMS read and inquiry path with mocked upstream',async()=>{const original=globalThis.fetch;let written=false;globalThis.fetch=async(input,init)=>{const u=new URL(input);if(u.pathname.endsWith('pw_public_content'))return Response.json([{slug:'one',title:'Published note',description:'Approved copy',status:'guide'}]);if(u.pathname.endsWith('pw_public_inquiries')){written=JSON.parse(init.body).consent===true;return new Response(null,{status:201});}throw Error('unexpected upstream');};try{const env={SUPABASE_URL:'https://example.com',SUPABASE_PUBLISHABLE_KEY:'example',SUPABASE_SERVICE_ROLE_KEY:'example',ENABLE_INQUIRIES:'true',INQUIRY_RATE_LIMIT:{limit:async()=>({success:true})}};const r=await handle(new Request('https://pathwisse.com/blog'),env,asset);assert.match(await r.text(),/Published note/);const inquiry=await handle(new Request('https://pathwisse.com/api/public/inquiries',{method:'POST',headers:{Origin:'https://pathwisse.com','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify({email:'test@example.com',topic:'General',message:'Test inquiry message',consent:true})}),env,asset);assert.equal(inquiry.status,201);assert.ok(written);}finally{globalThis.fetch=original;}});
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { site, asset } from './helpers.mjs';
+import { handle } from '../src/service.mjs';
+import { siteRoutes, sitemap, feed, renderSite } from '../src/site/index.mjs';
+import { defaultPages, redirects } from '../src/site/pages.mjs';
+import { cleanSections } from '../src/site/schema.mjs';
+import { searchCatalog } from '../src/catalog.mjs';
+
+const get = site(), routes = siteRoutes();
+// Every address the previous website answered, apart from those listed as redirects.
+const before = '/ /career-paths /career-paths/ai-engineer /career-paths/product-manager /career-paths/growth-marketing /roadmaps /roadmaps/ai-engineer /skills /job-simulations /job-simulations/growth-marketing /projects /labs /labs/vector-search /labs/experiment-lab /assessments /challenges /guides /library /blog /insights /tools /startups /updates /ideas /institutions /companies /education /about /contact /help /pricing /pricing/checkout /privacy /terms /refund-policy /community /mentorship /career-discovery /personalised-learning /login /signup /experience /experience/companies /resources /resources/articles /resources/perspectives /resources/future-of-work /resources/career-guides /resources/research /resources/playbooks /resources/community-stories /resources/reading-paths /resources/topics /resources/authors /resources/search /resources/saved /resources/sign-in /resources/newsletter /resources/newsletter/confirm /resources/newsletter/unsubscribe /resources/editorial-policy /resources/community-stories/share /resources/future-of-work/a-job-is-a-bundle-of-tasks /blog/build-proof'.split(' ');
+
+test('every page renders once, with one h1, unique ids and links that lead somewhere', async () => {
+  const known = new Set(routes);
+  for (const path of routes) {
+    const r = renderSite(path), h = r.html;
+    assert.equal(r.status, 200, path);
+    assert.equal((h.match(/<h1[ >]/g) || []).length, 1, `${path}: one h1`);
+    assert.doesNotMatch(h, /undefined|\[object |NaN/, path);
+    const ids = [...h.matchAll(/ id="([^"]*)"/g)].map(m => m[1]);
+    assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), [], `${path}: repeated ids`);
+    for (const m of h.matchAll(/<img(?![^>]* alt=)[^>]*>/g)) assert.fail(`${path}: picture without alt ${m[0]}`);
+    for (const m of h.matchAll(/href="(\/[^"?#]*)(?:[?#][^"]*)?"/g)) assert.ok(known.has(m[1]) || m[1] === '/admin' || /\.(css|js|svg|xml|md|webp|png|woff2)$/.test(m[1]), `${path} links to ${m[1]}`);
+  }
+});
+test('earlier addresses still work', async () => {
+  for (const path of before) { const r = await get(path); assert.ok(r.status === 200 || (r.status === 301 && routes.includes(r.headers.get('location'))), `${path} ${r.status}`); }
+  for (const [from, to] of Object.entries(redirects)) { assert.equal((await get(from)).status, 301, from); assert.ok(routes.includes(to), to); }
+  assert.equal((await get('/about/')).status, 308);
+  assert.equal((await get('/resources/studio')).headers.get('location'), '/admin');
+});
+test('missing pages answer 404', async () => { for (const p of ['/fake', '/constructor', '/career-paths/not-a-role', '/resources/nope', '/blog/nope', '/resources/topics/nope']) assert.equal((await get(p)).status, 404, p); });
+test('shipped pages pass the same checks as pages saved in the CMS', () => { for (const [path, p] of Object.entries(defaultPages)) { assert.deepEqual(cleanSections(p.sections).problems, [], path); assert.ok(p.description, path); } });
+test('files the pages ask for exist and are served', async () => {
+  const files = new Set(); for (const path of routes) for (const m of renderSite(path).html.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:css|js|svg|webp|png|woff2))[^"]*"/g)) files.add(m[1]);
+  for (const css of ['base', 'site', 'article', 'work']) for (const m of (await readFile(new URL(`../public/${css}.css`, import.meta.url), 'utf8')).matchAll(/url\(["']?(\/[^"')]+)/g)) files.add(m[1]);
+  for (const f of files) assert.equal((await get(f)).status, 200, f);
+  assert.equal((await get('/../package.json')).status, 404); assert.equal((await get('/images/../../package.json')).status, 404);
+});
+test('search text is escaped', async () => { for (const p of ['/skills?q=', '/resources/search?q=']) { const h = await (await get(p + encodeURIComponent('"><script>alert(1)</script>'))).text(); assert.doesNotMatch(h, /<script>alert/); } });
+test('search finds pieces by meaning and says when nothing matches', async () => { assert.match(await (await get('/resources/search?q=will+ai+replace+my+job')).text(), /a-job-is-a-bundle-of-tasks/); assert.match(await (await get('/resources/search?q=zzqx')).text(), /Nothing matches/); });
+test('catalogue API', async () => {
+  assert.ok(searchCatalog('career-paths', 'product').items.some(x => x.slug === 'product-manager'));
+  const r = await get('/api/public/catalog/skills?limit=2&page=2'), b = await r.json(); assert.equal(b.items.length, 2); assert.equal(b.page, 2);
+  assert.equal((await get('/api/public/catalog/skills?limit=999')).status, 400); assert.equal((await get('/api/public/catalog/constructor')).status, 404);
+  assert.equal((await get('/api/public/mfe/manifest.json')).headers.get('access-control-allow-origin'), '*');
+});
+test('forms refuse plainly when nothing is connected', async () => {
+  for (const p of ['/api/public/inquiries', '/api/public/demos', '/api/resources/newsletter']) { const r = await get(p, { method: 'POST', body: '{}' }); assert.equal(r.status, 503, p); assert.ok((await r.json()).message); }
+  assert.equal((await get('/api/public/content/blog')).status, 503); assert.equal((await get('/api/public/platform/catalog/invalid')).status, 404); assert.equal((await get('/api/admin/posts')).status, 503);
+});
+test('search engines and security headers', async () => {
+  assert.match(sitemap(), /\/roadmaps\/ai-engineer</); assert.match(sitemap(), /\/experience</); assert.doesNotMatch(sitemap(), /admin|resources\/saved|resources\/sign-in|pricing\/checkout|refund-policy/); assert.match(feed(), /<item>/);
+  const r = await get('/career-paths'), h = await r.text();
+  assert.equal(r.headers.get('x-frame-options'), 'DENY'); assert.ok(r.headers.get('x-request-id')); assert.doesNotMatch(r.headers.get('content-security-policy'), /script-src[^;]*unsafe/);
+  for (const x of [/rel="canonical"/, /og:image"/, /twitter:card/, /application\/ld\+json/]) assert.match(h, x);
+  for (const path of routes) for (const m of renderSite(path).html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  assert.doesNotMatch(h, /<script(?![^>]*(src=|type="application))/, 'no inline scripts');
+});
+test('the earlier Supabase set-up still accepts enquiries', async () => {
+  const original = globalThis.fetch; let written;
+  const env = ok => ({ SUPABASE_URL: 'https://example.com', SUPABASE_PUBLISHABLE_KEY: 'x', SUPABASE_SERVICE_ROLE_KEY: 'x', ENABLE_INQUIRIES: 'true', INQUIRY_RATE_LIMIT: { limit: async () => ({ success: ok }) } });
+  const send = (origin, ok, body = '{}') => handle(new Request('https://pathwisse.com/api/public/inquiries', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1' }, body }), env(ok), asset);
+  globalThis.fetch = async (u, init) => { if (new URL(u).pathname.endsWith('pw_public_content')) return Response.json([{ slug: 'one' }]); written = JSON.parse(init.body); return new Response(null, { status: 201 }); };
+  try {
+    assert.equal((await send('https://evil.example', true)).status, 403); assert.equal((await send('https://pathwisse.com', false)).status, 429);
+    assert.equal((await send('https://pathwisse.com', true, JSON.stringify({ email: 'test@example.com', topic: 'General', message: 'Test inquiry message', consent: true }))).status, 201); assert.equal(written.consent, true);
+    assert.equal((await (await handle(new Request('https://pathwisse.com/api/public/content/blog'), env(true), asset)).json()).items.length, 1);
+  } finally { globalThis.fetch = original; }
+});

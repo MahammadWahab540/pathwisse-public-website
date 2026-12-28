@@ -1,4 +1,4 @@
-import { handle } from './service.mjs';
+import { handle, scheduled } from './service.mjs';
 
 const notFoundAsset = async () => new Response('Not found', { status: 404 });
 
@@ -7,6 +7,8 @@ const notFoundAsset = async () => new Response('Not found', { status: 404 });
  * Routes /health and /api/* requests through the shared Web-Standard service handler.
  */
 export async function handler(event) {
+  // An EventBridge schedule calls the same function to send newsletters that are due.
+  if (event?.source === 'aws.events') return scheduled(process.env);
   const method = event?.requestContext?.http?.method || event?.httpMethod || 'GET';
   const rawPath = event?.rawPath || event?.path || '/';
   const rawQuery = event?.rawQueryString ? `?${event.rawQueryString}` : '';
@@ -26,18 +28,20 @@ export async function handler(event) {
   }
 
   const request = new Request(url, { method, headers, body });
-  const response = await handle(request, process.env, notFoundAsset);
-  const responseText = await response.text();
+  const response = await handle(request, { ...process.env, CLIENT_IP: sourceIp }, notFoundAsset);
+  const binary = /^image\//.test(response.headers.get('content-type') || '');
+  const bytes = Buffer.from(await response.arrayBuffer());
 
   const outHeaders = {};
   response.headers.forEach((value, key) => {
-    outHeaders[key] = value;
+    if (key !== 'set-cookie') outHeaders[key] = value;
   });
 
   return {
     statusCode: response.status,
     headers: outHeaders,
-    body: responseText,
-    isBase64Encoded: false,
+    cookies: response.headers.getSetCookie(),
+    body: bytes.toString(binary ? 'base64' : 'utf8'),
+    isBase64Encoded: binary,
   };
 }

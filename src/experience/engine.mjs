@@ -2034,6 +2034,7 @@ From Pathwisse Resources: https://pathwisse.com${pieceHref(p)}
   var tick = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5"/></svg>';
   var cell = (v) => v === true ? `<span class="yes">${tick}<span class="sr">Included</span></span>` : v === false ? '<span class="no"><span aria-hidden="true">\u2013</span><span class="sr">Not included</span></span>' : e2(v);
   function document_({ path, title, description, noindex, body: body2, shell, jsonLd, css = "pricing", js = "pricing" }) {
+    if (shell.document) return shell.document({ path, title, description, noindex, body: body2, jsonLd, css, js });
     const url = "https://pathwisse.com" + path;
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e2(title)} | Pathwisse</title>
 <meta name="description" content="${e2(description)}"><link rel="canonical" href="${url}"><meta property="og:title" content="${e2(title)} | Pathwisse"><meta property="og:description" content="${e2(description)}"><meta property="og:url" content="${url}">${noindex ? '<meta name="robots" content="noindex">' : ""}
@@ -2339,4 +2340,4 @@ ${block("rules", "Timeline and rules", `<ol class="time">${["Register and read t
     } };
   }
 
-  export { handleResources, renderPricingPages, renderWorkPages, memoryStore, seedData, seedSnapshot, outboxMailer, tables, resourceRoutes, indexableRoutes, sitemap as resourcesSitemap, feed, ORIGIN, pieceHref, sections as resourceSections, AppError };
+  export { render as renderMarkdown, widgets, widgetNames, handleResources, renderPricingPages, renderWorkPages, memoryStore, seedData, seedSnapshot, outboxMailer, tables, resourceRoutes, indexableRoutes, sitemap as resourcesSitemap, feed, ORIGIN, pieceHref, sections as resourceSections, AppError };

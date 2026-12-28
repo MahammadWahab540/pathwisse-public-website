@@ -6,3 +6,7 @@ dist/
 docs/*.png
 .DS_Store
 Thumbs.db
+
+.data/
+public/admin/admin.js
+public/admin/*.map

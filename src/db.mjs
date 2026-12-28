@@ -1,62 +1,65 @@
-import pg from 'pg';
+/**
+ * One small database interface for every host: { query(text, params), tx(fn), close() }.
+ * PostgreSQL through `pg` in production, PGlite (`DATABASE_URL=pglite:./.data/db`) for local work.
+ * Hosts may pass their own through env.DB, which the tests and the Cloudflare Worker do.
+ */
+const open = new Map();
 
-const { Pool } = pg;
-const pools = new Map();
-
-/** Returns a cached pg Pool for the given Postgres connection string. */
-export function getPool(databaseUrl) {
-  if (!databaseUrl) return null;
-  if (!pools.has(databaseUrl)) {
-    const cleanUrl = databaseUrl.replace(/([?&])sslmode=[^&]+&?/i, '$1').replace(/[?&]$/, '');
-    pools.set(
-      databaseUrl,
-      new Pool({
-        connectionString: cleanUrl,
-        ssl: { rejectUnauthorized: false },
-        max: 4,
-        idleTimeoutMillis: 15000,
-        connectionTimeoutMillis: 5000,
-      }),
-    );
-  }
-  return pools.get(databaseUrl);
+export function pgOptions(url, env = {}) {
+  const u = new URL(url), local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+  const mode = u.searchParams.get('sslmode');
+  u.searchParams.delete('sslmode');
+  // Managed databases often present a certificate signed by their own authority. Give that
+  // certificate in DATABASE_SSL_CA to have it checked; without it traffic is encrypted only.
+  const ssl = mode === 'disable' || (local && !mode) ? false : env.DATABASE_SSL_CA ? { ca: env.DATABASE_SSL_CA.replace(/\\n/g, '\n'), rejectUnauthorized: true } : { rejectUnauthorized: mode === 'verify-full' };
+  return { connectionString: u.toString(), ssl, connectionTimeoutMillis: 5000 };
 }
-
-/** Reads published CMS entries for a given section from pw_public_content. */
-export async function queryContent(databaseUrl, section) {
-  const pool = getPool(databaseUrl);
-  if (!pool) return null;
-  const { rows } = await pool.query(
-    'select slug, title, description, status from public.pw_public_content where section = $1 and published = true order by title asc limit 500',
-    [section],
-  );
-  return rows;
+async function pool(url, env) {
+  const { default: pg } = await import('pg');
+  const p = new pg.Pool({ ...pgOptions(url, env), max: 4, idleTimeoutMillis: 15000 });
+  p.on('error', () => {});
+  return {
+    query: (text, params) => p.query(text, params),
+    async tx(fn) {
+      const c = await p.connect();
+      try { await c.query('begin'); const out = await fn(c); await c.query('commit'); return out; }
+      catch (e) { await c.query('rollback').catch(() => {}); throw e; }
+      finally { c.release(); }
+    },
+    close: () => p.end(),
+  };
 }
-
-/** Inserts a validated public inquiry into pw_public_inquiries. */
-export async function insertInquiry(databaseUrl, { email, message, topic }) {
-  const pool = getPool(databaseUrl);
-  if (!pool) throw new Error('Database not configured');
-  await pool.query(
-    'insert into public.pw_public_inquiries (email, message, topic, consent) values ($1, $2, $3, true)',
-    [email, message, topic],
-  );
+export const fromPglite = lite => ({
+  query: async (text, params) => { const r = await lite.query(text, params); return { rows: r.rows, rowCount: r.affectedRows || r.rows.length }; },
+  tx: fn => lite.transaction(t => fn({ query: async (text, params) => { const r = await t.query(text, params); return { rows: r.rows, rowCount: r.affectedRows || r.rows.length }; } })),
+  exec: sql => lite.exec(sql),
+  close: () => lite.close(),
+});
+async function local(url) {
+  const name = '@electric-sql/pglite', { PGlite } = await import(name);
+  const dir = url.slice('pglite:'.length);
+  if (dir) { const fs = 'node:fs'; (await import(fs)).mkdirSync(dir, { recursive: true }); }
+  const lite = new PGlite(dir || undefined);
+  await lite.waitReady;
+  return fromPglite(lite);
 }
-
-/** Inserts or updates a programme waitlist signup in pw_public_waitlist. */
-export async function insertWaitlist(databaseUrl, { email, programme, role }) {
-  const pool = getPool(databaseUrl);
-  if (!pool) throw new Error('Database not configured');
-  await pool.query(
-    'insert into public.pw_public_waitlist (email, programme, role) values ($1, $2, $3) on conflict (email, programme) do update set role = excluded.role',
-    [email, programme, role],
-  );
+/** The database for this environment, or null when none is configured. */
+export async function database(env) {
+  if (env.DB) return env.DB;
+  const url = env.DATABASE_URL;
+  if (!url) return null;
+  if (!open.has(url)) open.set(url, (url.startsWith('pglite:') ? local(url) : pool(url, env)).catch(e => { open.delete(url); throw e; }));
+  return open.get(url);
 }
-
-/** Checks Postgres connectivity for /health. */
-export async function pingDatabase(databaseUrl) {
-  const pool = getPool(databaseUrl);
-  if (!pool) return false;
-  await pool.query('select 1');
-  return true;
+/** One connection for one request, opened on first use. Cloudflare Workers cannot share sockets between requests. */
+export function requestDatabase(url, env = {}) {
+  let ready;
+  const client = () => ready ||= (async () => { const { default: pg } = await import('pg'); const c = new pg.Client(pgOptions(url, env)); await c.connect(); return c; })();
+  let queue = Promise.resolve();
+  const alone = fn => { const run = queue.then(fn, fn); queue = run.catch(() => {}); return run; };
+  return {
+    query: (text, params) => alone(async () => (await client()).query(text, params)),
+    tx: fn => alone(async () => { const c = await client(); await c.query('begin'); try { const out = await fn(c); await c.query('commit'); return out; } catch (e) { await c.query('rollback').catch(() => {}); throw e; } }),
+    close: async () => { if (ready) await (await ready).end().catch(() => {}); },
+  };
 }

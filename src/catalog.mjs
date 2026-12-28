@@ -1,18 +1,30 @@
-import {resourceRoutes} from './experience/engine.mjs';
 import { previews } from './preview-data.mjs';
 export const slug = s => s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 export const roles = [
- ['product-manager','Product Manager','Business & product','Product management','pm','preview'],
- ['growth-marketing','Growth & Marketing','Business & product','Growth','growth','preview'],
- ['ai-engineer','AI Engineer','Technology','AI engineering','ai','preview'],
- ['forward-deployed-engineer','Forward Deployed Engineer','Technology','AI engineering',null,'upcoming'],
- ['ai-agents-developer','AI Agents Developer','Technology','AI engineering',null,'upcoming'],
- ['ai-system-design-engineer','AI System Design Engineer','Technology','AI engineering',null,'upcoming']
-].map(([slug,title,domain,family,key,status])=>({slug,title,domain,family,key,status,description:key?previews[key].description:'Explore the role; published curriculum availability has not been confirmed.'}));
+ // slug, title, domain, family, preview key, status, weeks, labs, projects, line
+ ['forward-deployed-engineer','Forward Deployed Engineer','Technology','Customer engineering',null,'open',10,7,4,'Ship customer integrations, connectors and live prototypes.'],
+ ['ai-system-design-engineer','System Design','Technology','Backend engineering',null,'open',9,6,4,'Design distributed storage, caching tiers and queues.'],
+ ['ai-engineer','AI Engineer','Technology','AI engineering','ai','soon',8,6,4,'Build hybrid retrieval, structured outputs and evals.'],
+ ['ai-agents-developer','Agentic AI','Technology','AI engineering',null,'soon',8,5,4,'Build agents that use tools, with approvals and guardrails.'],
+ ['product-manager','Product Manager','Business & product','Product management','pm','preview',null,null,null,previews.pm.description],
+ ['growth-marketing','Growth & Marketing','Business & product','Growth','growth','preview',null,null,null,previews.growth.description]
+].map(([slug,title,domain,family,key,status,weeks,labs,projects,description])=>({slug,title,domain,family,key,status,weeks,labs,projects,description,category:domain}));
 const item=(slug,title,description,status='preview',extra={})=>({slug,title,description,status,...extra});
-export const skills = [...new Map(roles.filter(r=>r.key).flatMap(r=>previews[r.key].skills.map(s=>[slug(s),item(slug(s),s,`Practice ${s.toLowerCase()} in the context of a career.`, 'preview',{category:r.domain})]))).values(), ...['Structured Problem Solving','Data Storytelling','AI & Systems','Experimentation'].map(s=>item(slug(s),s,`Explore the foundations of ${s.toLowerCase()}.`))];
-export const projects=roles.filter(r=>r.key).map(r=>item(r.slug,previews[r.key].project,previews[r.key].description,'preview',{role:r.slug,category:r.domain}));
-export const simulations=roles.filter(r=>r.key).map(r=>item(r.slug,`${r.title} incident`,previews[r.key].sim.prompt,'preview',{role:r.slug,category:r.domain}));
+const path=slug=>[roles.find(r=>r.slug===slug).title,'/career-paths/'+slug];
+/** Skills shown in the design first, then the ones taught inside the interactive previews. */
+export const skills = [
+ item('sql','SQL','Ask clear questions of real tables, and check the answer before you share it.','open',{icon:'database',paths:[path('ai-system-design-engineer')],topics:['Joins that keep the right rows','Grouping and window functions','Reading a query plan','Checking a number before you share it']}),
+ item('product-strategy','Product Strategy','Choose what to build, say what you will not build, and explain why.','open',{icon:'paths',paths:[path('product-manager')],topics:['Framing the problem','Choosing between options','Writing the trade-off down','Deciding what to measure']}),
+ item('system-design','System Design','Design software that keeps working as more people use it.','open',{icon:'system',paths:[path('ai-system-design-engineer'),path('forward-deployed-engineer')],topics:['Data models and storage','Caching tiers','Queues and back-pressure','Failure and recovery']}),
+ item('apis-and-webhooks','APIs & Webhooks','Connect two systems so messages arrive once, in order and signed.','open',{icon:'webhook',paths:[path('forward-deployed-engineer'),path('ai-engineer')],topics:['Signing each request','Handling repeats safely','Rate limits and retries','Explaining a failure to a customer']}),
+ item('distributed-systems','Distributed Systems','Keep data right when machines, networks and timing go wrong.','open',{icon:'nodes',paths:[path('ai-system-design-engineer')],topics:['Partitioning and keys','Replication and consistency','Timeouts and retries','Tracing a slow request']}),
+ item('hybrid-retrieval-and-evals','Hybrid Retrieval & Evals','Find the right passage, then prove the answer is good enough.','soon',{icon:'retrieval',paths:[path('ai-engineer')],topics:['Keyword and vector search together','Chunking that keeps meaning','Building a small test set','Measuring answers, not demos']}),
+ item('agent-guardrails','Agent Guardrails','Let software act on its own, with limits a person can check.','soon',{icon:'guard',paths:[path('ai-agents-developer')],topics:['Tool permissions','Approval steps','Stopping conditions','Reading an agent’s log']}),
+ ...[...new Map(roles.filter(r=>r.key).flatMap(r=>previews[r.key].skills.map(s=>[slug(s),item(slug(s),s,`Practise ${/^[A-Z]{2}/.test(s)||s==='Python'?s:s.toLowerCase()} the way it is used in ${r.title==='AI Engineer'?'an AI engineer’s':r.key==='pm'?'a product manager’s':'a growth marketer’s'} week.`,'preview',{category:r.domain,icon:'document',paths:[path(r.slug)]})]))).values()],
+ ...[['Structured Problem Solving','Break an unclear problem into parts you can test.'],['Data Storytelling','Turn a finding into something a busy person acts on.'],['AI & Systems','See where AI fits inside a working system, and where it does not.'],['Experimentation','Test an idea at a size that gives a real answer.']].map(([s,d])=>item(slug(s),s,d,'preview',{icon:'book',paths:[]}))
+].map(s=>({category:'Technology',...s}));
+export const projects=roles.filter(r=>r.key).map(r=>item(r.slug,previews[r.key].project,previews[r.key].description,'preview',{role:r.slug,preview:r.key,category:r.domain}));
+export const simulations=roles.filter(r=>r.key).map(r=>item(r.slug,`${r.title} incident`,previews[r.key].sim.prompt,'preview',{role:r.slug,preview:r.key,category:r.domain}));
 export const labs=[item('vector-search','Vector search explorer','Adjust a query and inspect similarity scores.'),item('experiment-lab','Experiment sizing','Explore how traffic and conversion assumptions change expected outcomes.')];
 export const guides=[item('choose-a-role','Choose a role, not a course','Compare work, skill requirements and deliverables.','guide'),item('build-proof','Build evidence of your skills','Use a rubric, document decisions and show the work.','guide'),item('learning-pace','Plan a realistic learning week','Set weekly capacity before committing to a roadmap.','guide')];
 export const blogPosts=[
@@ -42,41 +54,7 @@ export const blogPosts=[
   {id:'evidence-ledger',heading:'Structure every project as an evidence record',body:'Document the problem, constraints, alternatives considered, and test results against an explicit rubric.'}
  ]})
 ];
-export const sections={
- experience:['Experience','Get experience before the job title.','Job simulations, company challenges and real projects.'],
- 'career-paths':['Career paths','Discover the work you want to do.','Explore roles through their skills, learning experiences and evidence.',roles],
- roadmaps:['Roadmaps','A direction, then a plan.','Explore how foundations connect to practice and proof.',roles],
- skills:['Skills','Build a skill with a purpose.','Follow skills into the careers and projects where they matter.',skills],
- 'job-simulations':['Job simulations','Make the decision. See the consequence.','Practice realistic situations in a safe, clearly labelled simulation.',simulations],
- projects:['Real-world projects','Build something worth showing.','Explore illustrative briefs and their expected deliverables.',projects],
- labs:['Interactive labs','Understand by changing the system.','Manipulate inputs and see their consequences immediately.',labs],
- assessments:['Capability assessments','Find out what you understand.','Try a sample knowledge check; no certification is awarded.',roles.filter(r=>r.key)],
- challenges:['Practical challenges','Small problems. Concrete evidence.','Use an incident or brief as a focused practice challenge.',simulations],
- community:['Community','A community that grows with you.','Explore the workspace community; public membership activity is not yet verified.'],
- mentorship:['Mentorship','Get a second perspective.','Review your work with a structured feedback checklist. Live availability is not confirmed.'],
- resources:['Resources','Useful things, connected.','Find guides, tools, articles and learning resources.'],
- guides:['Career guides','Make the next decision clearer.','Read practical guidance about choosing, learning and showing your skills.',guides],
- library:['Knowledge library','A library for understanding.','Browse reference material and practical learning notes.',guides],
- blog:['Blog','Ideas worth working through.','Original editorial previews; no attributed or fabricated articles.',blogPosts],
- insights:['Industry insights','Understand the changing work.','Explore how roles, skills and capability relate; no unverified market statistics.',guides],
- tools:['Professional tools','Make your thinking visible.','Use the planning and systems tools in the interactive labs.',labs],
- startups:['Startup directory','Discover the companies building tomorrow.','No verified startup listings have been published yet.',[]],
- updates:['Product updates','Follow what changes.','Only verified releases will be published here.',[]],
- ideas:['Community ideas','Suggest what should come next.','Collect your thoughts locally or contact the team when submissions are enabled.'],
- institutions:['Institutions','Connect learning to demonstrated capability.','Explore an institution partnership conversation, not a promise of placement.'],
- companies:['Companies','Discover capability through evidence.','Explore project-based collaboration and hiring conversations.'],
- about:['About Pathwisse','Potential is everywhere. Proof changes everything.','Pathwisse connects career discovery, practical learning, work and evidence.'],
- contact:['Contact','Start a conversation.','Send an inquiry when the contact service is configured.'],
- help:['Help centre','Find your next step.','Explore frequently asked questions and workspace links.'],
- pricing:['Pricing','Choose a membership with clarity.','Current membership prices and entitlements must be confirmed in the billing workspace.'],
- login:['Log in','Pick up where you left off.','Continue to the existing Pathwisse authentication service.'],
- signup:['Sign up','Start building your capability.','Create an account in the existing Pathwisse authentication service.'],
- privacy:['Privacy policy','Privacy policy','The approved privacy policy has not been supplied. This draft site is not a substitute for it.'],
- terms:['Terms of service','Terms of service','The approved terms have not been supplied.'],
- 'refund-policy':['Refund policy','Refund policy','The approved refund policy has not been supplied. Confirm terms before purchase.'],
- 'personalised-learning':['Personalised learning','A learning plan that fits your life.','Change your weekly capacity and see the illustrative schedule respond.'],
- 'career-discovery':['Career discovery','What kind of work energises you?','Compare your interests with sample career directions. This is a heuristic, not a psychometric assessment.']
-};
-export const dynamic=['career-paths','roadmaps','skills','job-simulations','projects','labs','blog'];
-export const routes=[...new Set(['/',...Object.keys(sections).map(k=>'/'+k),...dynamic.flatMap(k=>sections[k][3].map(x=>`/${k}/${x.slug}`)),'/pricing/checkout','/experience/companies',...resourceRoutes()])];
-export function searchCatalog(type,q='',category='',page=1,limit=9){const list=Object.hasOwn(sections,type)?sections[type][3]||[]:[];const query=q.trim().toLowerCase();const matched=list.filter(x=>(!query||`${x.title} ${x.description} ${x.domain||''}`.toLowerCase().includes(query))&&(!category||(x.domain||x.category||x.status)===category));return {items:matched.slice((page-1)*limit,page*limit),total:matched.length,page,limit};}
+/** Every catalogue with items, by the first part of its address. */
+export const catalogues={'career-paths':roles,roadmaps:roles,skills,'job-simulations':simulations,projects,labs,assessments:roles.filter(r=>r.key),challenges:simulations,guides,library:guides,blog:blogPosts,insights:guides,tools:labs,startups:[],updates:[]};
+export const dynamic=['career-paths','roadmaps','skills','job-simulations','projects','labs'];
+export function searchCatalog(type,q='',category='',page=1,limit=9){const list=Object.hasOwn(catalogues,type)?catalogues[type]:[];const query=q.trim().toLowerCase();const matched=list.filter(x=>(!query||`${x.title} ${x.description} ${x.domain||''}`.toLowerCase().includes(query))&&(!category||(x.domain||x.category||x.status)===category));return {items:matched.slice((page-1)*limit,page*limit),total:matched.length,page,limit};}

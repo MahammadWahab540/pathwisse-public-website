@@ -1,2 +1,21 @@
-import {mkdir,writeFile,readFile,cp} from 'node:fs/promises';import {routes} from './catalog.mjs';import {renderHome,renderPage,sitemap} from './render.mjs';import {experienceResponse} from './experience/index.mjs';
-await mkdir('dist',{recursive:true});await cp('public','dist',{recursive:true});await writeFile('dist/index.html',renderHome(await readFile('src/home.html','utf8')));for(const route of routes.filter(r=>r!=='/')){await mkdir('dist'+route,{recursive:true});const x=await experienceResponse(new Request('https://pathwisse.com'+route),sitemap);const page=x&&x.status===200&&x.headers.get('content-type')?.startsWith('text/html')?await x.text():renderPage(route).html;await writeFile('dist'+route+'/index.html',page);}await writeFile('dist/sitemap.xml',sitemap());await writeFile('dist/404.html',renderPage('/not-found').html);await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://pathwisse.com/sitemap.xml\n');console.log(`Generated ${routes.length} HTML routes.`);
+import { mkdir, writeFile, cp, rm, readFile } from 'node:fs/promises';
+import { siteRoutes, renderSite, sitemap, feed, robots } from './site/index.mjs';
+import { loadContent } from './cms/content.mjs';
+import { adminShell } from './admin/shell.mjs';
+import { database } from './db.mjs';
+
+// Static copy of the site for hosts that serve files. With DATABASE_URL set it holds what the CMS has published.
+const content = await loadContent(process.env), routes = siteRoutes(content);
+if (process.env.DATABASE_URL && content.source !== 'cms') throw Error('DATABASE_URL is set but the CMS content could not be read. Run npm run cms:setup, then build again.');
+await rm('dist', { recursive: true, force: true }); await cp('public', 'dist', { recursive: true });
+const put = async (path, body) => { await mkdir('dist' + path, { recursive: true }); await writeFile(`dist${path}/index.html`, body); };
+let count = 0;
+for (const path of routes) { const r = renderSite(path, undefined, content); if (r.status !== 200) throw Error(`${path} answered ${r.status}`); await put(path === '/' ? '' : path, r.html); count++; }
+for (const [from, to] of Object.entries(content.redirects)) if (!routes.includes(from)) await put(from, `<!doctype html><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="https://pathwisse.com${to}"><meta http-equiv="refresh" content="0;url=${to}"><a href="${to}">This page has moved</a>`);
+for (const p of content.posts.filter(x => x.meta.template)) { await mkdir('dist/resources/downloads', { recursive: true }); await writeFile(`dist/resources/downloads/${p.slug}.md`, `# ${p.title}\n\n${p.meta.template}\n`); }
+await put('/admin', adminShell());
+await writeFile('dist/404.html', renderSite('/not-found', undefined, content).html);
+await writeFile('dist/sitemap.xml', sitemap(content)); await writeFile('dist/feed.xml', feed(content)); await writeFile('dist/robots.txt', robots);
+await readFile('dist/admin/admin.js').catch(() => { throw Error('The content studio is not built. Run npm run build:admin first.'); });
+console.log(`Generated ${count} pages.`);
+if (process.env.DATABASE_URL) await (await database(process.env)).close();
